@@ -191,6 +191,19 @@ byId("attention-horizon").value = "5";
   .forEach(([id, action]) => byId(id).addEventListener("change", action));
 byId("case-prev").addEventListener("click", () => { casePage--; renderCaseList(); });
 byId("case-next").addEventListener("click", () => { casePage++; renderCaseList(); });
+const samePeriod = data.samePeriodComparison;
+const legacyNote = samePeriod.baselineMatchesArchive
+  ? "기존 조합 재집계가 당시 6개월 집계와 일치했습니다."
+  : "이 표의 교체 전 수치는 같은 날짜의 공개 목록을 다시 집계한 값입니다. 당시 보관 수치와 일부 차이가 있습니다.";
+byId("same-period-note").textContent = samePeriod.start + " ~ " + samePeriod.end
+  + " · 매체별 기사 목록 " + samePeriod.newsDays + "일 확인 · " + legacyNote;
+const samePeriodRows = [
+  ["미디어오늘 포함", samePeriod.baseline[4]],
+  ["동아일보 포함", samePeriod.replacement[4]],
+].flatMap(([label, rows]) => [2, 3].map((group) =>
+  [label, groups[group], dayCount(rows[group][1], rows[group][0]), dayCount(rows[group][2], rows[group][0])]
+));
+table("same-period-table", ["매체 구성", "기사·검색", "주가 상승", "업종을 앞섬"], samePeriodRows);
 const sourceStudy = data.sourceComparison;
 table("outlet-sample", ["매체", "집계 범위", "확인 일수", "전체 기사", "반도체 기사"],
   ["미디어오늘", "동아일보", "한국경제", "연합뉴스", "이투데이"].map((name) => {
