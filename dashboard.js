@@ -22,7 +22,11 @@ function table(id, headers, rows) {
   const body = grid.createTBody();
   for (const values of rows) {
     const row = body.insertRow();
-    for (const value of values) row.insertCell().textContent = value ?? "—";
+    for (const value of values) {
+      const cell = row.insertCell();
+      cell.textContent = value ?? "—";
+      if (/^[+-]?\d+(?:\.\d+)?%p?$/.test(cell.textContent)) cell.className = "number";
+    }
   }
   byId(id).replaceChildren(grid);
 }
@@ -86,12 +90,18 @@ function renderDirection() {
   const horizon = byId("direction-horizon").value;
   const scope = byId("scope").value;
   const results = data.directions[horizon][scope];
-  const agreement = (label) => eventCount(results.find((row) => row["판정"] === label)?.["방향 일치"]);
-  byId("direction-answer").textContent = `발표일 다음 거래일부터 ${horizon}거래일 · ${scope === "전체" ? "전체 사건" : scope}`;
+  const agreement = (label) => results.find((row) => row["판정"] === label)?.["방향 일치"];
+  const positive = agreement("긍정");
+  const negative = agreement("부정");
+  const up = positive ? `호재 ${eventCount(positive)}에서 주가가 올랐습니다.` : null;
+  const down = negative ? `악재 ${eventCount(negative)}에서 내렸습니다.` : null;
+  byId("direction-title").textContent = [up, down].filter(Boolean).join(" ")
+    || "선택한 범위의 주가 비교 자료가 부족합니다.";
   byId("direction-cards").replaceChildren(
-    countCard("호재 뒤 주가 상승", agreement("긍정"), "하이닉스 종가가 시가보다 높았던 사건"),
-    countCard("악재 뒤 주가 하락", agreement("부정"), "하이닉스 종가가 시가보다 낮았던 사건")
+    countCard("호재 뒤 주가 상승", eventCount(positive), "하이닉스 종가가 시작 시가보다 높았던 사건"),
+    countCard("악재 뒤 주가 하락", eventCount(negative), "하이닉스 종가가 시작 시가보다 낮았던 사건")
   );
+  byId("direction-window").textContent = `발표 다음 거래일 시가부터 ${horizon}번째 거래일 종가까지 · ${scope === "전체" ? "전체 사건" : scope}`;
   table("direction-table", ["판정", "사건", "주가 확인", "방향 일치", "평균 수익률", "업종 대비"],
     results.map((row) => [row["판정"], row["사건 수"], row["주가 확인"],
       row["방향 일치"] ? eventCount(row["방향 일치"]) : "—",
@@ -108,8 +118,8 @@ function renderCase() {
   const [stock, , excess] = item.returns[4];
   byId("case-meta").textContent = `${item.date} · ${item.label}`;
   byId("case-title").textContent = item.title;
-  byId("case-answer").textContent = stock == null ? "5거래일 수익률 비교 자료가 부족합니다."
-    : `5거래일 주가 수익률 ${percent(stock)}${excess == null ? "" : ` · 업종 대비 ${percent(excess, "%p")}`}`;
+  byId("case-stock").textContent = stock == null ? "자료 부족" : percent(stock);
+  byId("case-excess").textContent = excess == null ? "자료 부족" : percent(excess, "%p");
   byId("case-reason").textContent = item.reason;
   const link = byId("case-source");
   link.hidden = !item.url;
@@ -123,7 +133,6 @@ function renderCase() {
   const values = item.returns.map(([stock, sector, excess, kospi], i) =>
     [`${i + 1}일`, percent(stock), percent(sector), percent(kospi), percent(excess, "%p")]
   );
-  table("case-summary", headers, [values[0], values[4]]);
   table("case-table", headers, values);
   for (const button of byId("case-picker").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.index) === caseIndex));

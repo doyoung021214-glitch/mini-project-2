@@ -51,14 +51,21 @@ summary { cursor: pointer; color: var(--accent); font-weight: 720; }
 .table { min-width: 0; max-width: 100%; overflow-x: auto; margin: .55rem 0; }
 table { width: 100%; border-collapse: collapse; background: white; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-th { background: #e8f1eb; }
+th { background: #e8f1eb; word-break: keep-all; }
+.number { white-space: nowrap; }
 td:first-child { font-weight: 660; }
 .case-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; }
 .case-layout > * { min-width: 0; }
 .selected-case { background: white; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; }
 .case-meta { color: var(--muted); margin: 0; font-size: .88rem; }
-.case-table table { table-layout: fixed; }
+.case-period { margin: .8rem 0 .35rem; font-size: .92rem; }
+.case-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0; }
+.case-metrics div { background: #edf7f1; border: 1px solid #bad4c7; border-radius: .55rem; padding: .45rem .55rem; }
+.case-metrics dt { color: var(--ink); font-size: .86rem; font-weight: 650; word-break: keep-all; }
+.case-metrics dd { margin: .1rem 0 0; color: var(--accent); font-size: clamp(1.1rem, 4.7vw, 1.65rem); font-weight: 760; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-table table { min-width: 27rem; }
 .case-table th, .case-table td { padding: .44rem .3rem; font-size: clamp(.75rem, 1.55vw, .95rem); }
+.table-hint { display: none; }
 .case-browser h3 { margin-top: 0; }
 #case-picker { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 #case-picker button { display: block; width: 100%; padding: .45rem .6rem; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
@@ -70,15 +77,23 @@ footer { border-top: 1px solid var(--line); padding: .8rem 0; font-size: .86rem;
 footer a { margin-left: .35rem; }
 :focus-visible { outline: 3px solid #9c4a1c; outline-offset: 2px; }
 
+@media (max-width: 52rem) {
+  .case-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 37.5rem) {
   .shell { width: calc(100% - 1.25rem); }
   .masthead { padding: .5rem 0; }
   nav { gap: .15rem; padding: .45rem 0; }
   nav a { font-size: .88rem; padding: .33rem .38rem; }
   main { padding-top: .75rem; }
-  .cards, .case-layout { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .cards { gap: .45rem; }
   .card .figure { font-size: clamp(1.7rem, 8.5vw, 2.1rem); }
   .takeaway { margin-bottom: .6rem; }
   .selected-case { padding: .65rem; }
+}
+
+@media (max-width: 30rem) {
+  .table-hint { display: block; }
 }
