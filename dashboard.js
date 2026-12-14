@@ -223,6 +223,14 @@ table("week-table", ["주 시작일", "매체", "반도체 기사", "전체 기�
     count < 0 ? "—" : count, count > 0 ? `${(related / count * 100).toFixed(1)}%` : "—"]));
 table("signals", ["기간", "진입 방식", "거래 수", "비용 차감 수익률", "최대 낙폭"],
   data.signals.map(([period, rule, n, net, drawdown]) => [period, rule, n, percent(net), percent(drawdown)]));
+for (const {date, direction, title, reason, publisher, url} of data.directionSources) {
+  const item = document.createElement("li");
+  const source = document.createElement("a");
+  source.href = url;
+  source.textContent = publisher;
+  item.append(`${date} · ${direction} · ${title}. ${reason} `, source);
+  byId("direction-sources").append(item);
+}
 renderAttention();
 renderDirection();
 filterCases();
