@@ -65,6 +65,7 @@ function renderAttention() {
     ? `기사와 검색이 함께 늘어난 날의 5거래일 뒤 주가 상승은 ${absolute}.`
     : "두 그룹을 비교할 표본이 부족합니다.";
   byId("period-note").textContent = `${period.start} ~ ${period.end} · 기준일 종가보다 5거래일 뒤 하이닉스 종가가 높았던 날짜를 셌습니다.`;
+  byId("period-note").append(" · " + period.publishers.join("·"));
   byId("cards").replaceChildren(...attentionCards(1, "하이닉스 주가 상승", both, neither));
   byId("relative-answer").textContent = relative
     ? `기사와 검색이 함께 늘어난 날에 업종을 앞선 경우는 ${relative}.`
@@ -190,6 +191,21 @@ byId("attention-horizon").value = "5";
   .forEach(([id, action]) => byId(id).addEventListener("change", action));
 byId("case-prev").addEventListener("click", () => { casePage--; renderCaseList(); });
 byId("case-next").addEventListener("click", () => { casePage++; renderCaseList(); });
+const sourceStudy = data.sourceComparison;
+table("outlet-sample", ["매체", "집계 범위", "확인 일수", "전체 기사", "반도체 기사"],
+  ["미디어오늘", "동아일보", "한국경제", "연합뉴스", "이투데이"].map((name) => {
+    const row = sourceStudy.sources[name];
+    return [name, row.section, row.days + "/" + row.expected_days + "일",
+      row.articles.toLocaleString("ko-KR"), row.related.toLocaleString("ko-KR")];
+  })
+);
+table("outlet-impact", ["매체 구성", "함께 증가 후 상승", "둘 다 늘지 않은 뒤 상승", "비교한 날짜"],
+  Object.entries(sourceStudy.variants).map(([label, row]) => {
+    const [n1, count1] = row.counts[4][2];
+    const [n2, count2] = row.counts[4][3];
+    return [label, dayCount(count1, n1), dayCount(count2, n2), row.days + "일"];
+  })
+);
 table("week-table", ["주 시작일", "매체", "반도체 기사", "전체 기사", "기사 비중"],
   data.weekly.map(({week, publisher, count, related}) => [week, publisher, related < 0 ? "—" : related,
     count < 0 ? "—" : count, count > 0 ? `${(related / count * 100).toFixed(1)}%` : "—"]));
