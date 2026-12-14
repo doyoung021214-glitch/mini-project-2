@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=7">
-<script src="research-data.js?v=8" defer></script>
-<script src="dashboard.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="research-data.js?v=9" defer></script>
+<script src="dashboard.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -81,6 +81,24 @@
     <div class="cards" id="direction-cards"></div>
     <p class="count-rule" id="direction-window"></p>
     <p class="evidence">같은 기간의 다른 뉴스나 업종 움직임도 주가에 반영됩니다.</p>
+    <details id="reviewed-direction">
+      <summary>별도 검토 14건 · 대상별 결과</summary>
+      <p class="evidence">2026년 6월 8일~12월 6일에 공개된 사건 중 판정 근거가 분명한 14건을 별도로 집계했습니다.</p>
+      <div class="controls">
+        <label>분석 대상 <select id="reviewed-target">
+          <option value="hynix">SK하이닉스</option>
+          <option value="industry">국내 반도체 업종</option>
+          <option value="peers">다른 반도체 기업</option>
+        </select></label>
+      </div>
+      <p class="count-rule" id="reviewed-counts" aria-live="polite"></p>
+      <div class="cards" id="reviewed-cards"></div>
+      <p class="evidence">공개 다음 거래일 시가부터 1번째 또는 5번째 거래일 종가까지 봤습니다. 브로드컴에는 미국 거래일을 적용했습니다. 함께 나온 다른 뉴스 영향은 구분하기 어렵습니다.</p>
+      <details>
+        <summary>선별 사건과 출처</summary>
+        <ul class="reviewed-list" id="reviewed-cases"></ul>
+      </details>
+    </details>
     <details>
       <summary>기간·사건 범위 바꾸기</summary>
       <div class="controls">

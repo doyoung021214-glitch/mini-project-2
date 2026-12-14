@@ -108,6 +108,40 @@ function renderDirection() {
       percent(row["하이닉스 평균 (%)"]), percent(row["지수 초과 평균 (%p)"], "%p")]));
 }
 
+function renderReviewedDirection() {
+  const { priceLabel, cases } = data.reviewedDirection[byId("reviewed-target").value];
+  const positives = cases.filter((item) => item.label === "호재").length;
+  byId("reviewed-counts").textContent = `호재 ${positives}건 · 악재 ${cases.length - positives}건 · ${priceLabel} 기준`;
+  const makeCard = (label, period) => {
+    const observed = cases.filter((item) => item[period] != null);
+    const matches = observed.filter((item) => item.label === "호재" ? item[period] > 0 : item[period] < 0).length;
+    return countCard(label, eventCount(observed.length ? `${matches}/${observed.length}` : null), "호재 뒤 상승 또는 악재 뒤 하락");
+  };
+  byId("reviewed-cards").replaceChildren(makeCard("1거래일 방향 일치", "day1"), makeCard("5거래일 방향 일치", "day5"));
+  byId("reviewed-cases").replaceChildren(...cases.map((item) => {
+    const row = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const meta = document.createElement("p");
+    meta.className = "case-meta";
+    meta.textContent = `${item.date} · ${item.target} · ${item.label}`;
+    const returns = document.createElement("p");
+    for (const [label, value] of [["1거래일", item.day1], ["5거래일", item.day5]]) {
+      const result = document.createElement("span");
+      result.className = "number";
+      result.textContent = `${label} ${percent(value)}`;
+      returns.append(result, " ");
+    }
+    const reason = document.createElement("p");
+    const source = document.createElement("a");
+    source.href = item.url;
+    source.textContent = item.source;
+    reason.append(`${item.reason} `, source);
+    row.append(meta, title, returns, reason);
+    return row;
+  }));
+}
+
 const pageSize = 5;
 let casePage = 0;
 let caseIndex = 0;
@@ -194,7 +228,7 @@ function navigate() {
 for (let day = 1; day <= 5; day++) option(byId("attention-horizon"), day, `${day}거래일`);
 byId("attention-horizon").value = "5";
 [["period", renderAttention], ["attention-horizon", renderAttention], ["direction-horizon", renderDirection],
-  ["scope", renderDirection], ["case-label", filterCases]]
+  ["scope", renderDirection], ["reviewed-target", renderReviewedDirection], ["case-label", filterCases]]
   .forEach(([id, action]) => byId(id).addEventListener("change", action));
 byId("case-prev").addEventListener("click", () => { casePage--; renderCaseList(); });
 byId("case-next").addEventListener("click", () => { casePage++; renderCaseList(); });
@@ -241,6 +275,7 @@ for (const {date, direction, title, reason, publisher, url} of data.directionSou
 }
 renderAttention();
 renderDirection();
+renderReviewedDirection();
 filterCases();
 navigate();
 window.addEventListener("hashchange", navigate);

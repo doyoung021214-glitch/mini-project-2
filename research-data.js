@@ -2112,6 +2112,177 @@ globalThis.researchData = {
       ]
     }
   },
+  "reviewedDirection": {
+    "hynix": {
+      "priceLabel": "SK하이닉스 주가",
+      "cases": [
+        {
+          "date": "2026-06-10",
+          "target": "SK하이닉스",
+          "label": "악재",
+          "title": "청주 사업장 화학물질 누출로 작업자 2명 병원 이송",
+          "reason": "작업자 2명이 병원으로 이송된 안전사고입니다. 같은 주의 별도 화재는 관측 구간이 겹쳐 따로 세지 않았습니다.",
+          "source": "한국일보",
+          "url": "https://www.hankookilbo.com/news/article/A2026061017510005018",
+          "day1": 6.38,
+          "day5": 27.65
+        },
+        {
+          "date": "2026-08-03",
+          "target": "SK하이닉스",
+          "label": "호재",
+          "title": "무디스 신용등급 Baa1 → A3 상향",
+          "reason": "발행자·선순위 무담보채권의 등급이 상향됐습니다.",
+          "source": "무디스",
+          "url": "https://ratings.moodys.com/ratings-news/470348",
+          "day1": -2.65,
+          "day5": -12.35
+        },
+        {
+          "date": "2026-08-19",
+          "target": "SK하이닉스",
+          "label": "호재",
+          "title": "40조원 자기주식 취득·소각 이사회 결의",
+          "reason": "구체적 규모를 담은 주주환원 결정입니다. 같은 프로그램의 후속 집행 보도는 중복 집계에서 제외했습니다.",
+          "source": "SEC 공시",
+          "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526356133/d428222d6k.htm",
+          "day1": 4.84,
+          "day5": 4.65
+        },
+        {
+          "date": "2026-09-20",
+          "target": "SK하이닉스",
+          "label": "악재",
+          "title": "청주·이천 사업장 감독 결과와 처분 공개",
+          "reason": "청주 법 위반과 과태료, 이천 도급승인 취소가 공개된 별도 행정 조치입니다.",
+          "source": "고용노동부",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156782525",
+          "day1": -0.21,
+          "day5": -5.72
+        },
+        {
+          "date": "2026-10-28",
+          "target": "SK하이닉스",
+          "label": "호재",
+          "title": "3분기 현금배당 보통주 1주당 20,000원 결의",
+          "reason": "같은 날 실적·주주환원 발표를 하나의 관측으로 셌습니다. 배당만의 반응으로 해석하기 어려운 사례입니다.",
+          "source": "SEC 공시",
+          "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526435015/d236994d6k.htm",
+          "day1": 0.99,
+          "day5": -7.61
+        }
+      ]
+    },
+    "industry": {
+      "priceLabel": "KRX 반도체 지수",
+      "cases": [
+        {
+          "date": "2026-08-04",
+          "target": "국내 반도체 업종",
+          "label": "호재",
+          "title": "반도체 특별법 지원 시행령 국무회의 의결",
+          "reason": "클러스터 지원과 인허가 처리 근거를 구체화한 확정 조치입니다. 관측 기준은 공개 의결일이고 시행일인 8월 11일은 다시 세지 않았습니다.",
+          "source": "산업통상부",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172085/view",
+          "day1": -1.08,
+          "day5": -5.02
+        },
+        {
+          "date": "2026-10-01",
+          "target": "국내 반도체 업종",
+          "label": "호재",
+          "title": "9월 반도체 수출 첫 600억 달러 돌파 발표",
+          "reason": "전년 동월보다 262.8% 증가한 수출 실적입니다. 시장 예상보다 높았는지는 별도 확인이 필요합니다.",
+          "source": "산업통상부",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view",
+          "day1": -1.03,
+          "day5": -7.95
+        },
+        {
+          "date": "2026-12-01",
+          "target": "국내 반도체 업종",
+          "label": "호재",
+          "title": "11월 반도체 수출 629.8억 달러 발표",
+          "reason": "전년 동월 대비 264.9% 증가하며 종전 최고치를 넘어선 새 월간 실적입니다. 시장 예상과의 차이는 반영하지 않았습니다.",
+          "source": "산업통상부",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+          "day1": -0.66,
+          "day5": -4.79
+        }
+      ]
+    },
+    "peers": {
+      "priceLabel": "각 기업 주가",
+      "cases": [
+        {
+          "date": "2026-06-08",
+          "target": "한미반도체",
+          "label": "호재",
+          "title": "SK하이닉스에 HBM4용 TC본더 약 442억원 공급계약",
+          "reason": "계약 규모는 공시 기준 최근 매출의 7.66%입니다. 수주 효과를 공급사인 한미반도체에 귀속했습니다.",
+          "source": "공시 요약 · 20260608800436",
+          "url": "https://dartbrief.com/disclosures/20260608800436",
+          "day1": 2.79,
+          "day5": 29.0
+        },
+        {
+          "date": "2026-06-10",
+          "target": "디아이",
+          "label": "호재",
+          "title": "삼성전자와 검사장비 약 725억원 공급계약",
+          "reason": "최근 매출 대비 16.8% 규모입니다. 같은 날 나온 삼성 쑤저우 법인과의 약 210억원 계약은 추가 관측으로 세지 않았습니다.",
+          "source": "공시 요약 · 20260610800150",
+          "url": "https://dartbrief.com/disclosures/20260610800150",
+          "day1": 9.77,
+          "day5": 10.15
+        },
+        {
+          "date": "2026-06-17",
+          "target": "디아이",
+          "label": "호재",
+          "title": "삼성전자 시안 법인에 검사장비 약 223억원 공급계약",
+          "reason": "6월 10일 계약과 상대방이 다른 신규 수주입니다. 첫 사건의 5거래일 창 마지막 날에 공시돼 독립 표본처럼 해석하기 어렵습니다.",
+          "source": "공시 요약 · 20260617800094",
+          "url": "https://dartbrief.com/disclosures/20260617800094",
+          "day1": 0.69,
+          "day5": -17.33
+        },
+        {
+          "date": "2026-10-06",
+          "target": "한미반도체",
+          "label": "호재",
+          "title": "삼성전기에 약 245억원 규모 장비 공급계약",
+          "reason": "최근 매출 대비 4.24% 규모의 별도 신규 수주입니다.",
+          "source": "공시 요약 · 20261006800023",
+          "url": "https://dartbrief.com/disclosures/20261006800023",
+          "day1": -3.29,
+          "day5": -20.48
+        },
+        {
+          "date": "2026-10-29",
+          "target": "삼성전자",
+          "label": "호재",
+          "title": "3분기 현금배당 주당 4,601원 발표",
+          "reason": "보통주·우선주에 지급하는 30조원 규모 배당입니다. 이미 체결한 메모리 장기공급계약 공개와 같은 날이어서 하나로 셌습니다.",
+          "source": "삼성전자 뉴스룸",
+          "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C",
+          "day1": 0.67,
+          "day5": -9.84
+        },
+        {
+          "date": "2026-11-02",
+          "target": "브로드컴",
+          "label": "악재",
+          "title": "한국 대법원, 약 186억원 과징금 확정 보도",
+          "reason": "기존 과징금의 최종 확정입니다. 법원 결정일과 공개 보도일이 달라 확인한 공개일을 사용했습니다.",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261102166400004",
+          "day1": 0.96,
+          "day5": -2.88
+        }
+      ]
+    }
+  },
   "directionSources": [
     {
       "date": "2026-06-10",
