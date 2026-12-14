@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="research-data.js?v=4" defer></script>
-<script src="dashboard.js?v=4" defer></script>
+<script src="dashboard.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -22,13 +22,13 @@
   <a href="#cases" data-view="cases">개별 뉴스</a>
 </nav>
 <main class="shell" id="main" tabindex="-1">
-  <section id="attention" aria-labelledby="attention-title">
-    <h2 id="attention-title">관심이 늘면 주가도 오를까?</h2>
-    <p class="takeaway" id="attention-answer" aria-live="polite"></p>
+  <section id="attention" aria-labelledby="attention-answer">
+    <h2 id="attention-answer" class="attention-answer" aria-live="polite"></h2>
     <div class="cards" id="cards"></div>
+    <p class="count-rule"><strong>날짜를 센 기준</strong> 하이닉스의 5거래일 뒤 종가가 기준일 종가보다 높았던 날을 셌습니다.</p>
     <p class="evidence" id="period-note"></p>
 
-    <details>
+    <details id="industry-detail">
       <summary>업종 대비 결과</summary>
       <p id="relative-answer"></p>
       <div class="cards" id="relative-cards"></div>
@@ -39,13 +39,13 @@
       <div class="controls"><label>비교 기간 <select id="period"></select></label></div>
       <p class="evidence">동아일보를 포함한 6개월과 마지막 8주를 볼 수 있습니다. 당시 제출한 결과는 ‘교체 전’에 있습니다.</p>
     </details>
-    <details>
+    <details id="publisher-detail">
       <summary>같은 6개월의 교체 전후 비교</summary>
       <p id="same-period-note"></p>
       <div id="same-period-table" class="table" tabindex="0" role="region" aria-label="같은 6개월의 매체 교체 전후 비교"></div>
       <p class="evidence">두 조합에 같은 검색 지수와 시세를 사용했습니다. 수익률을 확인할 수 있는 날짜만 셌습니다.</p>
     </details>
-    <details>
+    <details id="publisher-review-detail">
       <summary>언론사 교체 비교</summary>
       <p>동아일보는 경제·IT 목록을 56일 모두 확인했습니다. 미디어오늘을 뺐을 때 5거래일 결과는 같았고, 동아일보를 넣어도 기사 비중과 검색이 함께 늘어난 날에 주가가 더 드물게 오르는 방향은 유지됐습니다.</p>
       <p class="evidence">기사 수를 합산해 비중을 내므로, 새 8주 분석에서는 동아일보 기사가 전체 분모의 약 78%를 차지합니다. 목록 확인 <a href="https://www.donga.com/news/sitemap?p1=2026&amp;p2=10&amp;p3=12">동아일보</a> · <a href="https://www.hankyung.com/sitemap/2026/10/12">한국경제</a> · <a href="https://www.yna.co.kr/sitemap/articles/2026-11">연합뉴스</a></p>

@@ -30,6 +30,10 @@ h2, h3 { word-break: keep-all; overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.3rem, 4vw, 1.85rem); margin: 0 0 .45rem; line-height: 1.3; }
 h3 { font-size: 1.08rem; margin: .7rem 0 .35rem; line-height: 1.4; }
 .takeaway { color: var(--ink); font-weight: 760; font-size: clamp(1.02rem, 2.2vw, 1.24rem); margin: .3rem 0 1rem; max-width: 52rem; word-break: keep-all; overflow-wrap: anywhere; }
+.attention-answer { max-width: 42rem; margin: 0 0 .85rem; color: var(--ink); line-height: 1.36; }
+.count-rule { color: var(--ink); margin: .85rem 0 .2rem; font-size: .95rem; word-break: keep-all; overflow-wrap: anywhere; }
+.count-rule strong { margin-right: .35rem; }
+#period-note { margin-top: .2rem; }
 .evidence { color: var(--muted); margin: .65rem 0 1rem; font-size: .92rem; max-width: 55rem; overflow-wrap: anywhere; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .75rem; padding: clamp(.7rem, 2vw, 1.1rem); }

@@ -43,8 +43,8 @@ function countCard(label, count, note) {
 
 function attentionCards(metric, note, both, neither) {
   return [
-    countCard("기사 비중과 검색 모두 증가", dayCount(both[metric], both[0]), note),
-    countCard("기사 비중과 검색 모두 늘지 않음", dayCount(neither[metric], neither[0]), note),
+    countCard("기사 비중과 검색이 모두 늘어난 날", dayCount(both[metric], both[0]), note),
+    countCard("둘 다 늘지 않은 날", dayCount(neither[metric], neither[0]), note),
   ];
 }
 
@@ -62,11 +62,10 @@ function renderAttention() {
   const absolute = comparison(1);
   const relative = comparison(2);
   byId("attention-answer").textContent = absolute
-    ? `기사와 검색이 함께 늘어난 날의 5거래일 뒤 주가 상승은 ${absolute}.`
+    ? `기사 비중과 검색이 함께 늘어난 날은 둘 다 늘지 않은 날보다 하이닉스 주가 상승이 ${absolute}.`
     : "두 그룹을 비교할 표본이 부족합니다.";
-  byId("period-note").textContent = `${period.start} ~ ${period.end} · 기준일 종가보다 5거래일 뒤 하이닉스 종가가 높았던 날짜를 셌습니다.`;
-  byId("period-note").append(" · " + period.publishers.join("·"));
-  byId("cards").replaceChildren(...attentionCards(1, "하이닉스 주가 상승", both, neither));
+  byId("period-note").textContent = period.start + " ~ " + period.end + " · " + period.publishers.join("·");
+  byId("cards").replaceChildren(...attentionCards(1, "5거래일 뒤 하이닉스 주가 상승", both, neither));
   byId("relative-answer").textContent = relative
     ? `기사와 검색이 함께 늘어난 날에 업종을 앞선 경우는 ${relative}.`
     : "두 그룹의 업종 대비 성과를 비교할 표본이 부족합니다.";
