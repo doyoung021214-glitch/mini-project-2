@@ -71,7 +71,7 @@ function renderAttention() {
   byId("period-note").textContent = period.start + " ~ " + period.end + " · " + period.publishers.join("·");
   byId("cards").replaceChildren(...attentionCards(1, "5거래일 뒤 하이닉스 주가 상승", both, neither));
   byId("relative-answer").textContent = relative
-    ? `기사와 검색이 함께 늘어난 날에 업종을 앞선 경우는 ${relative}.`
+    ? `기사 비중과 검색이 함께 늘어난 날은 둘 다 늘지 않은 날과 비교해 업종을 앞선 경우가 ${relative}.`
     : "두 그룹의 업종 대비 성과를 비교할 표본이 부족합니다.";
   byId("relative-cards").replaceChildren(...attentionCards(2, "KRX 반도체 지수보다 높은 수익률", both, neither));
   const horizon = Number(byId("attention-horizon").value);
@@ -191,7 +191,6 @@ function navigate() {
   });
 }
 
-Object.keys(data.attention).forEach((period) => option(byId("period"), period));
 for (let day = 1; day <= 5; day++) option(byId("attention-horizon"), day, `${day}거래일`);
 byId("attention-horizon").value = "5";
 [["period", renderAttention], ["attention-horizon", renderAttention], ["direction-horizon", renderDirection],

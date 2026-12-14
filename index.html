@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
 <link rel="stylesheet" href="style.css?v=7">
-<script src="research-data.js?v=6" defer></script>
-<script src="dashboard.js?v=7" defer></script>
+<script src="research-data.js?v=8" defer></script>
+<script src="dashboard.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -27,17 +27,18 @@
     <div class="cards" id="cards"></div>
     <p class="count-rule"><strong>날짜를 센 기준</strong> 하이닉스의 5거래일 뒤 종가가 기준일 종가보다 높았던 날을 셌습니다.</p>
     <p class="evidence" id="period-note"></p>
+    <div class="controls">
+      <label>비교 기간 <select id="period">
+        <option value="동아일보 포함 · 6개월" selected>6개월</option>
+        <option value="동아일보 포함 · 8주">8주</option>
+      </select></label>
+    </div>
 
     <details id="industry-detail">
       <summary>업종 대비 결과</summary>
       <p id="relative-answer"></p>
       <div class="cards" id="relative-cards"></div>
       <p class="evidence">하이닉스 주가가 내렸더라도 KRX 반도체 지수보다 덜 내리면 업종을 앞선 날에 포함합니다.</p>
-    </details>
-    <details>
-      <summary>비교 기간 바꾸기</summary>
-      <div class="controls"><label>비교 기간 <select id="period"></select></label></div>
-      <p class="evidence">동아일보를 포함한 6개월과 마지막 8주를 볼 수 있습니다. 당시 제출한 결과는 ‘교체 전’에 있습니다.</p>
     </details>
     <details id="publisher-detail">
       <summary>매체 교체 · 같은 6개월</summary>
@@ -60,13 +61,13 @@
       <h3>기사와 검색 변화에 따른 네 그룹</h3>
       <div class="controls"><label>이후 거래일 <select id="attention-horizon"></select></label></div>
       <div id="attention-table" class="table" tabindex="0" role="region" aria-label="기사·검색 그룹별 주가 비교"></div>
-      <h3>매체별 주간 반도체 기사 비중</h3>
+      <h3>최근 8주 매체별 반도체 기사 비중</h3>
       <div id="week-table" class="table" tabindex="0" role="region" aria-label="매체별 주간 기사 비중 표"></div>
     </details>
     <details>
       <summary>수집과 비교 기준</summary>
       <p>현재 수익률 비교는 SBS·동아일보·프레시안의 경제·IT 기사 비중과 네이버 ‘반도체’ 검색 관심도의 전날 대비 변화로 분류했습니다. 휴장일에는 직전 종가를 사용했습니다. 일별 집계와 수익률 구간이 겹칠 수 있습니다.</p>
-      <p>주간 기사 비중은 이투데이를 포함한 네 매체입니다. ‘교체 전’ 기간은 당시의 SBS·미디어오늘·프레시안 집계입니다.</p>
+      <p>주간 기사 비중은 선택한 기간과 관계없이 최근 8주이며 이투데이를 포함합니다. 미디어오늘은 매체 교체 비교에 사용했습니다.</p>
     </details>
     <details>
       <summary>부록 · 반도체 10종목 신호 검증</summary>
