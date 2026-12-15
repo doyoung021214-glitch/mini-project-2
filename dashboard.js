@@ -290,53 +290,67 @@ function showEvent(){
     a.textContent=s.title+' ↗';return a;
   }));
   byId('event-results').innerHTML=[['1일째 종가','1'],['5일째 종가','5'],['최고가','high'],['최저가','low']]
-    .map(([name,k])=>`<div>${name}<strong>${percent(e[k])}</strong></div>`).join('');
+    .map(([name,k])=>`<div>${name}<strong class="${tone(e[k])}">${percent(e[k])}</strong></div>`).join('');
 }
-function chartValues(rows,hs){
+let horizon=5;
+const tone=v=>v>0?'gain':v<0?'loss':'flat';
+function renderComparison(rows,labels){
   const mode=byId('return-mode').value;
-  const points=hs.map(h=>[1,-1].map(s=>{
-    const values=rows.filter(r=>r.sign===s && r[mode+h]!=null).map(r=>r[mode+h]);
-    return {n:values.length,v:values.reduce((a,b)=>a+b,0)/values.length};
-  }));
-  return points;
-}
-function studyChart(id,labels,hs,points,max){
-  const mode=byId('return-mode').value;
-  byId(id).innerHTML=points.map((pair,i)=>`<div class="study-row"><b>${Math.abs(hs[i])}거래일</b>${pair.map(({n,v},k)=>
-    `<div class="delta"><span>${labels[k]} ${n}건</span><div><i style="width:${Math.abs(v)*50/max}%;${v<0?'right:50%;background:#355dea':'left:50%;background:#d95242'}"></i></div><b>${percent(v,mode?'%p':'%')}</b></div>`).join('')}</div>`).join('');
+  const unit=mode?'%p':'%';
+  const prior=Number(byId('lookback').value);
+  const samples=labels.map((label,i)=>{
+    const all=rows.filter(r=>r.sign===(i?-1:1));
+    const paired=all.filter(r=>r[-prior]!=null && r[horizon]!=null);
+    const avg=h=>paired.reduce((total,r)=>total+r[mode+h],0)/paired.length;
+    return {label,n:paired.length,excluded:all.length-paired.length,values:[avg(-prior),avg(horizon)]};
+  });
+  const scale=Math.max(.01,...samples.flatMap(s=>s.values.map(Math.abs)));
+  byId('paired-bars').innerHTML=samples.map(({label,n,values})=>
+    `<section><h4>${label} <span>${n}건</span></h4>${values.map((v,i)=>
+      `<div class="pair ${tone(v)}"><span>${i?'후':'전'} ${i?horizon:prior}거래일</span><div class="axis"><i style="width:${50*Math.abs(v)/scale}%"></i></div><strong>${percent(v,unit)}</strong></div>`).join('')}</section>`
+  ).join('');
+  const {label,n,values:[pre,post],excluded}=samples[0];
+  const subject=label==='증가'?'영업이익이 늘어난':'호재로 분류한';
+  const message=prior===horizon && !mode && pre>0 && post>0 && pre/post>1.5 && pre/post<10
+    ? `${subject} ${n}건은 발표 전 평균 상승폭이 발표 후의 약 ${Number((pre/post).toFixed(1))}배였습니다.`
+    : `${subject} ${n}건의 ${mode?'업종 대비 평균 수익률':'평균 수익률'}은 발표 전 ${percent(pre,unit)}, 발표 후 ${percent(post,unit)}였습니다.`;
+  byId('matched-note').textContent=message;
+  const all=rows.filter(e=>e.sign===1);
+  const fullMean=percent(all.reduce((sum,e)=>sum+e[mode+horizon],0)/all.length,unit);
+  byId('sample-note').textContent=excluded?
+    `상장주식 수가 바뀐 ${excluded}건을 뺐습니다. ${label} 전체 ${all.length}건의 발표 후 평균은 ${fullMean}입니다.`:'발표 전후에 같은 사건을 비교했습니다.';
+  byId('study-rule').textContent=`2024. 12. 7. ~ 2026. 12. 6. 발표 기준 · 발표 전은 직전 거래일 종가까지, 발표 후는 다음 거래일 시가부터 ${horizon}거래일째 종가까지 계산했습니다.`+(mode?' 그래프는 종목 수익률에서 같은 기간의 지수 수익률을 뺀 값입니다.':'');
 }
 function renderStudy(reset=true){
   const key=byId('study-choice').value;
   byId('legacy').hidden=key!=='legacy';
-  byId('expanded').hidden=key==='legacy';
+  byId('expanded').hidden=byId('window-switch').hidden=key==='legacy';
   if(key==='legacy')return;
   const rows=studyRows(),profit=key==='profit',labels=profit?['증가','감소']:['호재','악재'];
-  const hits=(r,h)=>r.filter(e=>e[h]*e.sign>0).length;
-  const name={sk:'SK하이닉스',other:'다른 7개 기업',profit:'9개 기업의 영업이익'}[key];
-  byId('study-title').textContent=name+' · '+rows.length+'건 중 '+hits(rows,5)+'건에서 5거래일 뒤 주가 방향이 일치했습니다.';
-  byId('study-cards').replaceChildren(...[1,5].map(h=>{
-    const detail=labels.map((l,k)=>{
-      const g=rows.filter(e=>e.sign===(k?-1:1));
-      return l+' 후 '+(k?'하락 ':'상승 ')+g.length+'건 중 '+hits(g,h)+'건';
-    });
-    return countCard(h+'거래일 방향 일치',rows.length+'건 중 '+hits(rows,h)+'건',detail.join(' · '));
+  const hits=rows.filter(r=>r[horizon]*r.sign>0).length;
+  const base=rows.filter(r=>r[horizon]>0).length;
+  const diff=hits-base;
+  const signal=profit?'영업이익':'뉴스';
+  byId('study-title').textContent=`${signal} 방향 기준으로 ${diff?Math.abs(diff)+'건 '+(diff>0?'더':'덜')+' 맞혔습니다.':'결과가 같았습니다.'}`;
+  byId('study-cards').replaceChildren(...[hits,base].map((n,i)=>{
+    const card=countCard(i?'항상 상승 예상':signal+' 방향 기준',rows.length+'건 중 '+n+'건','방향 일치율 '+(100*n/rows.length).toFixed(1)+'%');
+    const bar=document.createElement('div');
+    bar.className='rate-bar';
+    bar.innerHTML=`<i style="width:${100*n/rows.length}%"></i>`;
+    card.append(bar);
+    return card;
   }));
-  byId('study-limit').textContent={
-    sk:'모든 날에 상승을 예상했다면 21건 중 11건이 맞습니다. 뉴스 방향을 따랐을 때는 2건 더 맞았지만, 기존 6개월보다 앞선 기간의 7건이 모두 호재라 예측력을 단정하기 어렵습니다.',
-    other:'호재 30건에 악재는 1건입니다. 악재 평균은 단 한 기업의 사례이므로 일반화할 수 없습니다.',
-    profit:'전년 동기보다 영업이익이 늘면 상승, 줄면 하락을 예상한 단순 비교입니다. 시장 기대치와의 차이는 반영하지 않았습니다.'
+  const detail=labels.map((l,k)=>{
+    const g=rows.filter(e=>e.sign===(k?-1:1));
+    return l+' 후 '+(k?'하락':'상승')+' '+g.length+'건 중 '+g.filter(r=>r[horizon]*r.sign>0).length+'건';
+  });
+  const note={
+    sk:'표본이 작고 초기 7건이 모두 호재여서 예측력을 단정하기 어렵습니다.',
+    other:'악재가 1건뿐이어서 악재 반응을 일반화하기 어렵습니다.',
+    profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
-  const before=[-10,-5,-3,-1],after=[1,5];
-  const pre=chartValues(rows,before),post=chartValues(rows,after);
-  const scale=Math.max(1,...[...pre,...post].flat().map(p=>Math.abs(p.v)));
-  studyChart('prior-chart',labels,before,pre,scale);
-  studyChart('after-chart',labels,after,post,scale);
-  const mode=byId('return-mode').value;
-  const matched=rows.filter(e=>e.sign===1 && e['-5']!=null);
-  const avg=h=>percent(matched.reduce((a,e)=>a+e[mode+h],0)/matched.length,mode?'%p':'%');
-  byId('matched-note').textContent=key==='sk'
-    ? `호재 13건 중 2건은 발표 전 상장주식 수가 바뀌었습니다. 같은 11건만 비교하면 5거래일 평균은 발표 전 ${avg(-5)}, 발표 후 ${avg(5)}입니다.`
-    : '두 그래프는 같은 눈금을 사용합니다. 발표 전후의 움직임만으로 뉴스의 영향을 단정할 수 없습니다.';
+  byId('study-limit').innerHTML=`<strong>${detail.join('　·　')}</strong><span>${note}</span>`;
+  renderComparison(rows,labels);
   if(reset){
     const select=byId('event-select');select.replaceChildren();
     rows.forEach((e,i)=>option(select,i,e.date+' · '+e.name+' · '+labels[e.sign>0?0:1]+' · '+e.title));
@@ -348,6 +362,13 @@ document.querySelectorAll('[data-study]').forEach(link=>link.addEventListener('c
   renderStudy();
 }));
 byId('study-choice').addEventListener('change',()=>renderStudy());
-byId('return-mode').addEventListener('change',()=>renderStudy(false));
+for(const id of ['return-mode','lookback'])byId(id).addEventListener('change',()=>renderStudy(false));
+const switches=document.querySelectorAll('#window-switch button');
+switches.forEach(button=>button.addEventListener('click',()=>{
+  horizon=Number(button.dataset.days);
+  switches.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  byId('lookback').value=String(horizon);
+  renderStudy(false);
+}));
 byId('event-select').addEventListener('change',showEvent);
 renderStudy();

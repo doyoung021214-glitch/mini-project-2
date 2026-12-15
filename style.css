@@ -134,14 +134,74 @@ h2,.attention-answer{margin-bottom:12px}.plots{margin:14px 0}.bar>div:first-chil
 #case-picker small{font-size:13px}
 #cases .controls{margin-bottom:18px}
 @media(max-width:840px){.case-browser{order:-1}#case-picker button{padding:6px 9px}#case-picker strong{font-size:14px}}
-#expanded .delta{grid-template-columns:76px minmax(0,1fr) 76px;font-variant-numeric:tabular-nums}
-#expanded .plots{align-items:start}
-#expanded #study-title{font-size:clamp(22px,3vw,29px);text-wrap:balance}
-.study-row{padding:10px 0;border-top:1px solid var(--line)}
 #event-links a{display:block;margin-bottom:10px}
 #event-results{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
 #event-results strong{display:block;font-size:1.25rem}
-#expanded select{width:100%;max-width:100%;text-overflow:ellipsis;min-width:0}
+:root{--muted:#535e70;--positive:#bd3d2b;--negative:#2157cc}
+main{padding-top:20px}
+.evidence,.count-rule,.card p,.bar,#relative-answer{font-size:16px;line-height:1.6}
+.study-tools,.chart-head,.chart-foot,#study-limit,.study-tools label,.chart-foot label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.study-tools label,.chart-foot label{color:var(--muted);font-weight:600}
+#window-switch{display:flex;padding:3px;background:#e5eaf4;border-radius:12px}
+#window-switch button{background:transparent;border:none;font-weight:700;color:#4b5a73;padding:7px 16px}
+#window-switch [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #18346020}
+#study-title{font-size:clamp(26px,3vw,34px);line-height:1.3;margin:18px 0;text-wrap:balance}
+#study-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#study-cards .card{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px;padding:20px 24px;border-radius:16px}
+#study-cards h3,#study-cards .rate-bar{grid-column:1/-1}
+#study-cards h3{font-size:17px;color:var(--muted)}
+#study-cards .figure{font-size:clamp(28px,3vw,38px);margin:0}
+#study-cards .card:first-child{background:#213e91;border-color:#213e91;color:white}
+#study-cards .card:first-child :is(.figure,h3,p){color:white}
+.rate-bar{background:#e6ebf4;height:8px;border-radius:8px;overflow:hidden;margin-top:11px}
+.rate-bar i{display:block;background:#73839e;height:100%;border-radius:inherit}
+.card:first-child .rate-bar{background:#4962a8}
+.card:first-child .rate-bar i{background:#7eead9}
+#study-limit{justify-content:flex-start;flex-wrap:wrap;margin:14px 0;gap:4px 18px;color:var(--muted);font-size:16px}
+#study-limit strong{color:var(--ink)}
+.comparison{margin:18px 0 10px}
+.chart-head h3{font-size:22px;margin:0}
+#paired-bars{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:15px 0}
+#paired-bars h4{margin:0 0 6px;font-size:18px}
+#paired-bars h4 span{color:var(--muted);font-size:16px;font-weight:500}
+.pair{display:grid;grid-template-columns:88px 1fr 90px;gap:8px;align-items:center;line-height:2.1;font-size:16px;font-variant-numeric:tabular-nums}
+.pair span{color:var(--muted)}
+.gain{color:var(--positive)}.loss{color:var(--negative)}.flat{color:var(--ink)}
+.pair strong{text-align:right;font-size:17px}
+.axis{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(50% - 1px),#b3bdcd calc(50% - 1px),#b3bdcd calc(50% + 1px),transparent calc(50% + 1px))}
+.axis i{position:absolute;left:50%;height:14px;top:4px;background:#e15b45;border-radius:3px}
+.loss .axis i{left:auto;right:50%;background:#3267da}
+#matched-note{background:#eef4ff;color:#203d80;padding:12px 16px;border-radius:10px;margin:12px 0;font-weight:700;font-size:17px}
+.chart-foot,#study-rule{color:var(--muted);font-size:15px}
+#study-rule{margin:0 0 14px;max-width:none}
+#event-select{min-width:0;width:100%;text-overflow:ellipsis}
 #expanded .controls label{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr)}
-#return-mode{max-width:260px!important}
-@media(max-width:600px){#event-results{grid-template-columns:repeat(2,minmax(0,1fr))}#expanded .delta{font-size:13px;gap:4px;grid-template-columns:65px minmax(0,1fr) 67px}}
+#event-results div{background:#f6f8fc}
+#event-links a{overflow-wrap:anywhere}
+@media(max-width:960px){
+#study-cards .card{grid-template-columns:1fr;padding:16px}
+#study-cards .card p{margin:0}
+#paired-bars{gap:18px}
+.pair{grid-template-columns:80px 1fr 78px;gap:4px}
+}
+@media(max-width:740px){
+#paired-bars{grid-template-columns:1fr;gap:12px}
+.chart-head,.chart-foot{align-items:flex-start;flex-direction:column}
+.chart-head h3{font-size:20px}
+#study-cards{gap:10px}
+#study-cards .card{padding:14px 12px;gap:5px}
+#study-cards .figure{font-size:clamp(19px,5.7vw,28px)}
+#study-cards h3,#study-cards .card p{font-size:clamp(14px,3.8vw,16px)}
+.rate-bar{margin-top:4px;height:6px}
+#study-title{font-size:clamp(23px,5.9vw,30px);margin:14px 0}
+#study-limit{font-size:15px;gap:6px}
+#study-limit strong{font-size:clamp(13px,3.8vw,16px)}
+.study-tools label{min-width:0;flex:1}
+.study-tools label span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.study-tools select{min-width:0;width:100%;padding:9px 4px;text-overflow:ellipsis}
+#window-switch button{padding:9px 7px;font-size:14px}
+#paired-bars section+section{border-top:1px solid var(--line);padding-top:10px}
+#matched-note{font-size:16px;padding:10px}
+#event-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){.study-tools select{font-size:14px}.study-tools{gap:4px}#study-cards .card{padding:12px 8px}}

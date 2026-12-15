@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=15">
-<script src="research-data.js?v=15" defer></script>
-<script src="dashboard.js?v=15" defer></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="research-data.js?v=16" defer></script>
+<script src="dashboard.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -51,22 +51,29 @@
   </section>
 
   <section id="direction" aria-label="뉴스 방향 분석" hidden>
-    <div class="controls"><label>분석 범위 <select id="study-choice">
+    <div class="study-tools"><label><span>분석 범위</span> <select id="study-choice">
       <option value="sk">2년 · SK하이닉스</option><option value="other">2년 · 다른 반도체 기업</option>
       <option value="profit">2년 · 영업이익 변화</option><option value="legacy">기존 6개월 · 14건</option>
-    </select></label></div>
+    </select></label>
+      <div id="window-switch" role="group" aria-label="발표 후 관찰 기간">
+        <button type="button" data-days="1" aria-pressed="false">1거래일</button>
+        <button type="button" data-days="5" aria-pressed="true">5거래일</button>
+      </div>
+    </div>
     <div id="expanded">
-      <small>2024. 12. 7. – 2026. 12. 6.　·　기업별 발표일 기준</small>
       <h2 id="study-title" aria-live="polite"></h2>
       <div class="cards" id="study-cards"></div>
-      <p id="study-limit" class="warning"></p>
-      <p class="evidence">방향 일치는 발표 다음 거래일 시가와 1·5거래일째 종가를 비교한 결과입니다. 아래 수익률 기준은 그래프에만 적용됩니다.</p>
-      <div class="controls"><label>수익률 기준 <select id="return-mode"><option value="">주가 등락률</option><option value="ex">KRX 반도체 지수 대비</option></select></label></div>
-      <p id="matched-note" class="evidence"></p>
-      <div class="plots">
-        <article class="panel"><h3>발표 전 평균 수익률</h3><div id="prior-chart"></div><p class="evidence">발표 직전 거래일 종가를 기준으로 각 기간의 상승률을 계산했습니다. 구간 중 상장주식 수가 달라지면 해당 구간만 뺐습니다.</p></article>
-        <article class="panel"><h3>발표 후 평균 수익률</h3><div id="after-chart"></div><p class="evidence">발표 다음 거래일 시가부터 1일째와 5일째 종가까지 측정했습니다. 업종 대비는 같은 기간의 지수 수익률을 뺀 값입니다.</p></article>
-      </div>
+      <p id="study-limit"></p>
+      <article class="panel comparison">
+        <div class="chart-head"><h3>발표 전후 주가는 어떻게 움직였을까?</h3>
+          <select id="return-mode" aria-label="그래프 수익률 기준"><option value="">평균 수익률</option><option value="ex">KRX 반도체 지수 대비</option></select>
+        </div>
+        <div id="paired-bars"></div>
+        <p id="matched-note" aria-live="polite"></p>
+        <div class="chart-foot"><label>발표 전 기간 <select id="lookback"><option value="1">1거래일</option><option value="3">3거래일</option><option value="5" selected>5거래일</option><option value="10">10거래일</option></select></label>
+        <span id="sample-note"></span></div>
+      </article>
+      <p class="evidence" id="study-rule"></p>
       <article class="panel">
         <h3>발표별 결과와 출처</h3>
         <div class="controls"><label>발표 선택 <select id="event-select"></select></label></div>
