@@ -16,7 +16,7 @@
 
 ## 대시보드 안내
 
-- [호재·악재](https://doyoung021214-glitch.github.io/mini-project-2/#direction)에서 발표 전후 평균 수익률과 KRX 반도체 지수 대비 결과를 비교하고 발표별 출처를 확인할 수 있습니다. 기존 6개월 결과도 선택할 수 있습니다.
+- [호재·악재](https://doyoung021214-glitch.github.io/mini-project-2/#direction)에서 발표 전후 평균 수익률과 KRX 반도체 지수 대비 결과를 비교하고 발표별 출처를 확인할 수 있습니다. 발표일별 그래프에서 한 열을 선택하면 두 방식의 방향 일치 여부와 해당 발표의 수익률을 확인할 수 있습니다. 기존 6개월 결과도 선택할 수 있습니다.
 - [보도·검색](https://doyoung021214-glitch.github.io/mini-project-2/#attention)은 6개월과 8주 기준입니다. 6개월 동안 기사 비중과 검색이 함께 증가했을 때 42일 중 15일, 둘 다 늘지 않았을 때 50일 중 25일에 5거래일 뒤 주가가 올랐습니다.
 - [개별 뉴스](https://doyoung021214-glitch.github.io/mini-project-2/#cases)는 기존 41건과 별도로 선정한 14건의 판정 근거와 주가 흐름을 보여 줍니다.
 - [분석 개요](https://doyoung021214-glitch.github.io/mini-project-2/#methods)에서 수집 방법과 분석의 한계를 설명합니다.

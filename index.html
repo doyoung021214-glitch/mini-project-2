@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=16">
-<script src="research-data.js?v=16" defer></script>
-<script src="dashboard.js?v=16" defer></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script src="research-data.js?v=17" defer></script>
+<script src="dashboard.js?v=17" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
 <header class="masthead">
   <div class="shell">
-    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#355dea"/><path d="M8 24V15M16 24V8M24 24V12" stroke="white" stroke-width="4"/></svg>반도체 뉴스와 주가 반응</h1>
-    <p>SK하이닉스 · 미니프로젝트 2</p>
-  </div>
-</header>
-<nav class="shell" aria-label="분석 메뉴">
+    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#007767"/><path d="M8 24V15M16 24V8M24 24V12" stroke="white" stroke-width="4"/></svg>반도체 뉴스와 주가 반응</h1>
+<nav aria-label="분석 메뉴">
   <a href="#attention" data-view="attention">보도·검색</a>
   <a href="#direction" data-view="direction">호재·악재</a>
   <a href="#cases" data-view="cases">개별 뉴스</a>
   <a href="#methods" data-view="methods">분석 개요</a>
 </nav>
+    <p>미니프로젝트 02</p>
+  </div>
+</header>
 <main class="shell" id="main" tabindex="-1">
   <section id="attention" aria-labelledby="attention-answer">
     <div class="top"><div><small>SK하이닉스 · 5거래일 뒤</small>
@@ -64,18 +64,34 @@
       <h2 id="study-title" aria-live="polite"></h2>
       <div class="cards" id="study-cards"></div>
       <p id="study-limit"></p>
-      <article class="panel comparison">
-        <div class="chart-head"><h3>발표 전후 주가는 어떻게 움직였을까?</h3>
-          <select id="return-mode" aria-label="그래프 수익률 기준"><option value="">평균 수익률</option><option value="ex">KRX 반도체 지수 대비</option></select>
+      <article class="panel history">
+        <div class="chart-head"><h3>발표일별 방향 일치</h3>
+          <div class="key"><i></i> 일치 <i></i> 불일치</div>
         </div>
-        <div id="paired-bars"></div>
-        <p id="matched-note" aria-live="polite"></p>
-        <div class="chart-foot"><label>발표 전 기간 <select id="lookback"><option value="1">1거래일</option><option value="3">3거래일</option><option value="5" selected>5거래일</option><option value="10">10거래일</option></select></label>
-        <span id="sample-note"></span></div>
+        <div class="matrix">
+          <div class="row-names"><b id="prediction-label"></b><b>항상 상승 예상</b></div>
+          <div id="day-grid" role="group" aria-label="기업별 발표 순서. 열을 선택하면 해당 발표가 표시됩니다."></div>
+        </div>
+        <div id="day-hint"></div>
+        <div id="day-info" aria-live="polite"></div>
+      </article>
+      <article class="panel comparison">
+        <div class="explain">
+          <h3>발표 전후 주가는 어떻게 움직였을까?</h3>
+          <p id="matched-note" aria-live="polite"></p>
+          <p id="sample-note"></p>
+        </div>
+        <div class="chart-area">
+          <div class="chart-head">
+            <select id="return-mode" aria-label="그래프 수익률 기준"><option value="">평균 수익률</option><option value="ex">KRX 반도체 지수 대비</option></select>
+            <label>발표 전 <select id="lookback"><option value="1">1거래일</option><option value="3">3거래일</option><option value="5" selected>5거래일</option><option value="10">10거래일</option></select></label>
+          </div>
+          <div id="paired-bars"></div>
+        </div>
       </article>
       <p class="evidence" id="study-rule"></p>
       <article class="panel">
-        <h3>발표별 결과와 출처</h3>
+        <h3 tabindex="-1" id="source-title">발표별 결과와 출처</h3>
         <div class="controls"><label>발표 선택 <select id="event-select"></select></label></div>
         <p id="event-text"></p><div id="event-links"></div>
         <div id="event-results" class="case-metrics"></div>

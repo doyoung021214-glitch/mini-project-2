@@ -228,10 +228,13 @@ renderDirection();
 renderReviewedDirection();
 setCollection();
 navigate();
-window.addEventListener("hashchange", navigate);
+window.addEventListener("hashchange", ()=>{
+  navigate();
+  if(!byId('direction').hidden)showEvent();
+});
 
 function plot(id, rows, labels, frequency) {
-  const colors = ["#355dea","#008475"];
+  const colors = ["#007767","#657287"];
   const nums = rows.flat().filter(n => n != null);
   const step = frequency ? 25 : Math.max(1, Math.ceil((Math.max(...nums,0)-Math.min(...nums,0))/4));
   const lo = frequency ? 0 : Math.floor(Math.min(...nums,0)/step)*step;
@@ -280,9 +283,59 @@ function studyRows(){
     e.track==='news' && (e.code==='000660')===(key==='sk'))
     .sort((a,b)=>b.date.localeCompare(a.date));
 }
+function renderTimeline(rows,signal){
+  byId('prediction-label').textContent=signal+' 방향 기준';
+  const grid=byId('day-grid');
+  const buttons=rows.map((e,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.index=index;
+    const predicted=e[horizon]*e.sign>0;
+    const baseline=e[horizon]>0;
+    button.title=e.date+' · '+e.name+' · '+e.title+' · '+percent(e[horizon]);
+    button.setAttribute('aria-label',button.title+' · '+signal+' 방향 '+(predicted?'일치':'불일치')+
+      ' · 항상 상승 '+(baseline?'일치':'불일치'));
+    for(const hit of [predicted,baseline]){
+      const cell=document.createElement('i');
+      if(hit)cell.className='hit';
+      button.append(cell);
+    }
+    button.addEventListener('click',()=>{
+      byId('event-select').value=String(index);
+      showEvent();
+    });
+    return button;
+  });
+  grid.classList.toggle('compact',rows.length<=21);
+  grid.replaceChildren(...buttons.reverse());
+  byId('day-hint').textContent='시간순 · 한 열에 발표 1건 · 열을 선택해 결과 보기';
+
+}
+function showSelection(e){
+  const grid=byId('day-grid');
+  for(const button of grid.children){
+    const active=button.dataset.index===byId('event-select').value;
+    if(button.getAttribute('aria-pressed')!==String(active))button.setAttribute('aria-pressed',String(active));
+    if(active){
+      const left=button.offsetLeft;
+      if(left<grid.scrollLeft || left+button.offsetWidth>grid.scrollLeft+grid.clientWidth)
+        grid.scrollLeft=left-grid.clientWidth/2+button.offsetWidth/2;
+    }
+  }
+  const info=byId('day-info');
+  const link=document.createElement('button');
+  link.type='button';
+  link.textContent=e.date+' · '+e.name+' · '+e.title+' ↘';
+  link.onclick=()=>byId('source-title').focus();
+  const value=document.createElement('strong');
+  value.textContent=horizon+'거래일 '+percent(e[horizon]);
+  value.className=tone(e[horizon]);
+  info.replaceChildren(link,value);
+}
 function showEvent(){
   const e=studyRows()[Number(byId('event-select').value)];
   if(!e)return;
+  showSelection(e);
   byId('event-text').textContent=e.name+' · '+e.date+' 발표 — '+e.reason.replace(/\.?$/,'.')+' 관찰 기간 '+e.entry+' ~ '+e.exit;
   byId('event-links').replaceChildren(...e.sources.map(s=>{
     const a=document.createElement('a');
@@ -304,10 +357,15 @@ function renderComparison(rows,labels){
     const avg=h=>paired.reduce((total,r)=>total+r[mode+h],0)/paired.length;
     return {label,n:paired.length,excluded:all.length-paired.length,values:[avg(-prior),avg(horizon)]};
   });
-  const scale=Math.max(.01,...samples.flatMap(s=>s.values.map(Math.abs)));
+  const values=samples.flatMap(s=>s.values);
+  const top=Math.max(0,...values), bottom=Math.min(0,...values);
+  const span=top-bottom||1;
+  const zero=32+118*top/span;
+  byId('paired-bars').style.setProperty('--zero',zero+'px');
   byId('paired-bars').innerHTML=samples.map(({label,n,values})=>
     `<section><h4>${label} <span>${n}건</span></h4>${values.map((v,i)=>
-      `<div class="pair ${tone(v)}"><span>${i?'후':'전'} ${i?horizon:prior}거래일</span><div class="axis"><i style="width:${50*Math.abs(v)/scale}%"></i></div><strong>${percent(v,unit)}</strong></div>`).join('')}</section>`
+      `<div class="column ${tone(v)}"><span>${i?'후':'전'} ${i?horizon:prior}거래일</span>
+      <div class="block" style="height:${118*Math.abs(v)/span}px"><strong>${percent(v,unit)}</strong></div></div>`).join('')}</section>`
   ).join('');
   const {label,n,values:[pre,post],excluded}=samples[0];
   const subject=label==='증가'?'영업이익이 늘어난':'호재로 분류한';
@@ -331,13 +389,18 @@ function renderStudy(reset=true){
   const base=rows.filter(r=>r[horizon]>0).length;
   const diff=hits-base;
   const signal=profit?'영업이익':'뉴스';
-  byId('study-title').textContent=`${signal} 방향 기준으로 ${diff?Math.abs(diff)+'건 '+(diff>0?'더':'덜')+' 맞혔습니다.':'결과가 같았습니다.'}`;
+  const headline=byId('study-title');
+  const emphasis=document.createElement('em');
+  emphasis.textContent=diff?Math.abs(diff)+'건 '+(diff>0?'더':'덜'):'같은 수를';
+  headline.replaceChildren(signal+' 방향을 따랐을 때 ',emphasis,' 맞혔습니다.');
   byId('study-cards').replaceChildren(...[hits,base].map((n,i)=>{
-    const card=countCard(i?'항상 상승 예상':signal+' 방향 기준',rows.length+'건 중 '+n+'건','방향 일치율 '+(100*n/rows.length).toFixed(1)+'%');
-    const bar=document.createElement('div');
-    bar.className='rate-bar';
-    bar.innerHTML=`<i style="width:${100*n/rows.length}%"></i>`;
-    card.append(bar);
+    const rate=(100*n/rows.length).toFixed(1)+'%';
+    const card=countCard(i?'항상 상승 예상':signal+' 방향 기준',rows.length+'건 중 '+n+'건','주가 방향 일치율');
+    const ring=document.createElement('div');
+    ring.className='ring';
+    ring.style.setProperty('--v',rate);
+    ring.innerHTML=`<b>${rate}</b>`;
+    card.prepend(ring);
     return card;
   }));
   const detail=labels.map((l,k)=>{
@@ -351,18 +414,19 @@ function renderStudy(reset=true){
   }[key];
   byId('study-limit').innerHTML=`<strong>${detail.join('　·　')}</strong><span>${note}</span>`;
   renderComparison(rows,labels);
+  renderTimeline(rows,signal);
   if(reset){
     const select=byId('event-select');select.replaceChildren();
     rows.forEach((e,i)=>option(select,i,e.date+' · '+e.name+' · '+labels[e.sign>0?0:1]+' · '+e.title));
-    showEvent();
   }
+  showEvent();
 }
 document.querySelectorAll('[data-study]').forEach(link=>link.addEventListener('click',()=>{
   byId('study-choice').value=link.dataset.study;
   renderStudy();
 }));
 byId('study-choice').addEventListener('change',()=>renderStudy());
-for(const id of ['return-mode','lookback'])byId(id).addEventListener('change',()=>renderStudy(false));
+for(const id of ['return-mode','lookback'])byId(id).addEventListener('change',()=>renderComparison(studyRows(),byId('study-choice').value==='profit'?['증가','감소']:['호재','악재']));
 const switches=document.querySelectorAll('#window-switch button');
 switches.forEach(button=>button.addEventListener('click',()=>{
   horizon=Number(button.dataset.days);
@@ -372,3 +436,12 @@ switches.forEach(button=>button.addEventListener('click',()=>{
 }));
 byId('event-select').addEventListener('change',showEvent);
 renderStudy();
+
+new ResizeObserver(()=>{
+  const grid=byId('day-grid');
+  if(!grid.clientWidth)return;
+  const clipped=grid.scrollWidth>grid.clientWidth+1;
+  byId('day-hint').textContent='시간순 · 한 열에 발표 1건 · '+(clipped?'좌우로 넘겨 보세요':'열을 선택해 결과 보기');
+  const current=grid.querySelector('[aria-pressed=true]');
+  if(clipped && current)grid.scrollLeft=current.offsetLeft-grid.clientWidth/2+current.offsetWidth/2;
+}).observe(byId('day-grid'));
