@@ -24,6 +24,7 @@ function table(id, headers, rows) {
     const row = body.insertRow();
     for (const value of values) {
       const cell = row.insertCell();
+      cell.dataset.label = headers[cell.cellIndex];
       cell.textContent = value ?? "—";
       if (/^[+-]?\d+(?:\.\d+)?%p?$/.test(cell.textContent)) cell.className = "number";
     }
@@ -47,7 +48,7 @@ function countCard(label, count, note) {
 
 function attentionCards(metric, note, both, neither) {
   return [
-    countCard("기사 비중과 검색이 모두 늘어난 날", dayCount(both[metric], both[0]), note),
+    countCard("반도체 기사 비중과 검색이 모두 늘어난 날", dayCount(both[metric], both[0]), note),
     countCard("둘 다 늘지 않은 날", dayCount(neither[metric], neither[0]), note),
   ];
 }
@@ -66,12 +67,12 @@ function renderAttention() {
   const absolute = comparison(1);
   const relative = comparison(2);
   byId("attention-answer").textContent = absolute
-    ? `기사 비중과 검색이 함께 늘어난 날은 둘 다 늘지 않은 날보다 하이닉스 주가 상승이 ${absolute}.`
+    ? `보도와 검색이 함께 늘어난 뒤 주가 상승은 ${absolute}.`
     : "두 그룹을 비교할 표본이 부족합니다.";
   byId("period-note").textContent = period.start + " ~ " + period.end + " · " + period.publishers.join("·");
-  byId("cards").replaceChildren(...attentionCards(1, "5거래일 뒤 하이닉스 주가 상승", both, neither));
+  byId("cards").replaceChildren(...attentionCards(1, "5거래일 뒤 주가가 오른 날", both, neither));
   byId("relative-answer").textContent = relative
-    ? `기사 비중과 검색이 함께 늘어난 날은 둘 다 늘지 않은 날과 비교해 업종을 앞선 경우가 ${relative}.`
+    ? `보도와 검색이 함께 늘어난 날에는 둘 다 늘지 않은 날보다 하이닉스가 업종을 앞선 경우가 ${relative}.`
     : "두 그룹의 업종 대비 성과를 비교할 표본이 부족합니다.";
   byId("relative-cards").replaceChildren(...attentionCards(2, "KRX 반도체 지수보다 높은 수익률", both, neither));
   const horizon = Number(byId("attention-horizon").value);
@@ -146,15 +147,20 @@ function renderDirection() {
   const agreement = (label) => results.find((row) => row["판정"] === label)?.["방향 일치"];
   const positive = agreement("긍정");
   const negative = agreement("부정");
-  const up = positive ? `호재 ${eventCount(positive)}에서 주가가 올랐습니다.` : null;
-  const down = negative ? `악재 ${eventCount(negative)}에서 내렸습니다.` : null;
-  byId("direction-title").textContent = [up, down].filter(Boolean).join(" ")
-    || "선택한 범위의 주가 비교 자료가 부족합니다.";
+  const matches = [positive, negative].filter(Boolean).map(value => value.split("/").map(Number));
+  const hits = matches.reduce((sum, pair) => sum + pair[0], 0);
+  const total = matches.reduce((sum, pair) => sum + pair[1], 0);
+  byId("direction-title").textContent = total
+    ? `호재·악재 ${total}건 중 ${hits}건에서 뉴스와 주가의 방향이 일치했습니다.`
+    : "선택한 범위의 주가 비교 자료가 부족합니다.";
   byId("direction-cards").replaceChildren(
-    countCard("호재 뒤 주가 상승", eventCount(positive), "하이닉스 종가가 시작 시가보다 높았던 사건"),
-    countCard("악재 뒤 주가 하락", eventCount(negative), "하이닉스 종가가 시작 시가보다 낮았던 사건")
+    countCard("호재 뒤 주가 상승", eventCount(positive), "발표 다음 거래일 시가보다 높은 종가"),
+    countCard("악재 뒤 주가 하락", eventCount(negative), "발표 다음 거래일 시가보다 낮은 종가")
   );
-  byId("direction-window").textContent = `발표 다음 거래일 시가부터 ${horizon}번째 거래일 종가까지 · ${scope === "전체" ? "전체 사건" : scope}`;
+  byId("direction-window").textContent = `발표 다음 거래일 시가 → ${horizon === "1" ? "당일" : "5거래일째"} 종가 · ${scope === "전체" ? "전체 사건" : scope}`;
+  byId("direction-note").textContent = scope === "기존 사건"
+    ? "호재와 악재가 각각 1건뿐이어서 일반화하기 어렵습니다."
+    : "6월 10일에 나온 악재 두 건은 같은 기간의 주가로 계산했습니다. 다른 뉴스와 업종의 영향도 함께 반영됩니다.";
   table("direction-table", ["판정", "사건", "주가 확인", "방향 일치", "평균 수익률", "업종 대비"],
     results.map((row) => [row["판정"], row["사건 수"], row["주가 확인"],
       row["방향 일치"] ? eventCount(row["방향 일치"]) : "—",
@@ -278,7 +284,7 @@ function navigate() {
   });
 }
 
-for (let day = 1; day <= 5; day++) option(byId("attention-horizon"), day, `${day}거래일`);
+for (let day = 1; day <= 5; day++) option(byId("attention-horizon"), day, `${day}거래일 뒤`);
 byId("attention-horizon").value = "5";
 [["period", renderAttention], ["attention-horizon", renderAttention], ["direction-horizon", renderDirection],
   ["scope", renderDirection], ["reviewed-target", renderReviewedDirection], ["case-label", filterCases]]
@@ -310,7 +316,7 @@ table("outlet-impact", ["매체 구성", "함께 증가 후 상승", "둘 다 �
   Object.entries(sourceStudy.variants).map(([label, row]) => {
     const [n1, count1] = row.counts[4][2];
     const [n2, count2] = row.counts[4][3];
-    return [label, dayCount(count1, n1), dayCount(count2, n2), row.days + "일"];
+    return [label === "기존" ? "미디어오늘 포함" : label, dayCount(count1, n1), dayCount(count2, n2), row.days + "일"];
   })
 );
 table("week-table", ["주 시작일", "매체", "반도체 기사", "전체 기사", "기사 비중"],
