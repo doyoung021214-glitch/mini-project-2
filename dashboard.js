@@ -86,10 +86,63 @@ function eventCount(match) {
   return `${total}건 중 ${count}건`;
 }
 
+function rangeTable(container, title, labels, values) {
+  const grid = document.createElement("table");
+  if (title) grid.createCaption().textContent = title;
+  const head = grid.createTHead().insertRow();
+  for (const name of labels) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = name;
+    head.append(th);
+  }
+  const body = grid.createTBody();
+  for (const [label, triple] of values) {
+    const row = body.insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    row.append(th);
+    for (const value of triple || [null, null, null]) row.insertCell().textContent = percent(value);
+  }
+  container.append(grid);
+}
+
+function averageRanges(node, events, periods, scope) {
+  node.className = "range-grid";
+  node.replaceChildren();
+  for (const days of periods) {
+    const rows = [];
+    for (const label of ["호재", "악재"]) {
+      const group = events.filter(e => e.label === label);
+      if (!group.length) continue;
+      const sample = group.map(e => e.ranges[days - 1]).filter(Boolean);
+      const means = sample.length ? [0, 1, 2].map(i =>
+        sample.reduce((sum, r) => sum + r[i], 0) / sample.length) : null;
+      rows.push([`${label} ${sample.length}건`, means]);
+    }
+    rangeTable(node, `${scope} · ${days}거래일 평균`, ["구분", "최고가", "최저가", "종가"], rows);
+  }
+}
+
+function eventRanges(node, ranges, periods) {
+  node.className = "range-grid";
+  node.replaceChildren();
+  rangeTable(node, "", ["기간", "최고가", "최저가", "종가"],
+    periods.map(n => [`${n}일`, ranges[n - 1]]));
+}
+
 function renderDirection() {
   const horizon = byId("direction-horizon").value;
   const scope = byId("scope").value;
   const results = data.directions[horizon][scope];
+  const news = ["cases", "directionSources"].flatMap(key => data[key].map((event, i) => ({
+    label: (event.label ?? event.direction) === "긍정" ? "호재" :
+      (event.label ?? event.direction) === "부정" ? "악재" : null,
+    scope: event.scope ?? "추가 수집", ranges: data.ranges[key][i]
+  })));
+  averageRanges(byId("direction-range"), news.filter(e => scope === "전체" || e.scope === scope),
+    [Number(horizon)], scope);
   const agreement = (label) => results.find((row) => row["판정"] === label)?.["방향 일치"];
   const positive = agreement("긍정");
   const negative = agreement("부정");
@@ -109,7 +162,11 @@ function renderDirection() {
 }
 
 function renderReviewedDirection() {
-  const { priceLabel, cases } = data.reviewedDirection[byId("reviewed-target").value];
+  const target = byId("reviewed-target").value;
+  const { priceLabel, cases } = data.reviewedDirection[target];
+  averageRanges(byId("reviewed-range"), cases.map((item, i) => ({
+    label: item.label, ranges: data.ranges[target][i]
+  })), [1, 5], priceLabel);
   const positives = cases.filter((item) => item.label === "호재").length;
   byId("reviewed-counts").textContent = `호재 ${positives}건 · 악재 ${cases.length - positives}건 · ${priceLabel} 기준`;
   const makeCard = (label, period) => {
@@ -118,20 +175,15 @@ function renderReviewedDirection() {
     return countCard(label, eventCount(observed.length ? `${matches}/${observed.length}` : null), "호재 뒤 상승 또는 악재 뒤 하락");
   };
   byId("reviewed-cards").replaceChildren(makeCard("1거래일 방향 일치", "day1"), makeCard("5거래일 방향 일치", "day5"));
-  byId("reviewed-cases").replaceChildren(...cases.map((item) => {
+  byId("reviewed-cases").replaceChildren(...cases.map((item, index) => {
     const row = document.createElement("li");
     const title = document.createElement("strong");
     title.textContent = item.title;
     const meta = document.createElement("p");
     meta.className = "case-meta";
     meta.textContent = `${item.date} · ${item.target} · ${item.label}`;
-    const returns = document.createElement("p");
-    for (const [label, value] of [["1거래일", item.day1], ["5거래일", item.day5]]) {
-      const result = document.createElement("span");
-      result.className = "number";
-      result.textContent = `${label} ${percent(value)}`;
-      returns.append(result, " ");
-    }
+    const returns = document.createElement("div");
+    eventRanges(returns, data.ranges[target][index], [1, 5]);
     const reason = document.createElement("p");
     const source = document.createElement("a");
     source.href = item.url;
@@ -149,6 +201,7 @@ let filteredCases = [];
 
 function renderCase() {
   const item = data.cases[caseIndex];
+  eventRanges(byId("case-range"), data.ranges.cases[caseIndex], [1, 2, 3, 4, 5]);
   const [stock, , excess] = item.returns[4];
   byId("case-meta").textContent = `${item.date} · ${item.label}`;
   byId("case-title").textContent = item.title;
@@ -265,12 +318,15 @@ table("week-table", ["주 시작일", "매체", "반도체 기사", "전체 기�
     count < 0 ? "—" : count, count > 0 ? `${(related / count * 100).toFixed(1)}%` : "—"]));
 table("signals", ["기간", "진입 방식", "거래 수", "비용 차감 수익률", "최대 낙폭"],
   data.signals.map(([period, rule, n, net, drawdown]) => [period, rule, n, percent(net), percent(drawdown)]));
-for (const {date, direction, title, reason, publisher, url} of data.directionSources) {
+for (const [index, {date, direction, title, reason, publisher, url}] of data.directionSources.entries()) {
   const item = document.createElement("li");
   const source = document.createElement("a");
   source.href = url;
   source.textContent = publisher;
   item.append(`${date} · ${direction} · ${title}. ${reason} `, source);
+  const ranges = document.createElement("div");
+  eventRanges(ranges, data.ranges.directionSources[index], [1, 5]);
+  item.append(ranges);
   byId("direction-sources").append(item);
 }
 renderAttention();

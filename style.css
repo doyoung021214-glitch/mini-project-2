@@ -54,6 +54,12 @@ th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(
 th { background: #e8f1eb; word-break: keep-all; }
 .number { white-space: nowrap; }
 td:first-child { font-weight: 660; }
+.range-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .85rem; margin: .65rem 0; }
+.range-grid caption { text-align: left; font-weight: 720; margin-bottom: .35rem; color: var(--ink); }
+.range-grid th, .range-grid td { text-align: right; white-space: nowrap; padding: .55rem clamp(.14rem, 1vw, .8rem); font-size: clamp(.76rem, 3.6vw, .98rem); }
+.range-grid th:first-child { text-align: left; }
+.range-grid tbody th { background: white; }
+.range-grid td:last-child { font-weight: 720; color: var(--accent); background: #edf7f1; }
 .case-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; }
 .case-layout > * { min-width: 0; }
 .selected-case { background: white; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; }

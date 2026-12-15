@@ -50,3 +50,28 @@ def return_window(event_day, count, sessions, quotes, stock=False):
                          for prev, nxt in zip(bars, bars[1:]))):
         return window, None, "상장 주식 수 또는 가격 연속성 확인 필요"
     return window, (bars[-1][1] / bars[0][0] - 1) * 100, None
+
+
+def price_range(event_day, count, sessions, quotes, stock=True):
+    """Percentage changes from the first open. Bars are open, high, low, close[, shares]."""
+    if count < 1 or not sessions or event_day < sessions[0]:
+        return None
+    dates = [day for day in sessions if day > event_day][:count]
+    if len(dates) != count:
+        return None
+    bars = [quotes.get(day) for day in dates]
+    for bar in bars:
+        if not bar or len(bar) < 4 + int(stock):
+            return None
+        if not all(type(x) in (int, float) and isfinite(x) and x > 0 for x in bar[:4]):
+            return None
+        op, high, low, close = bar[:4]
+        if not low <= min(op, close) <= max(op, close) <= high:
+            return None
+    pairs = {day: (bar[0], bar[3], *bar[4:5]) for day, bar in zip(dates, bars)}
+    _, close_return, issue = return_window(event_day, count, sessions, pairs, stock)
+    if issue:
+        return None
+    entry = bars[0][0]
+    return [(max(bar[1] for bar in bars) / entry - 1) * 100,
+            (min(bar[2] for bar in bars) / entry - 1) * 100, close_return]
