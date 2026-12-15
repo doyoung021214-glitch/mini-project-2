@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=12">
-<script src="research-data.js?v=12" defer></script>
-<script src="dashboard.js?v=12" defer></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script src="research-data.js?v=15" defer></script>
+<script src="dashboard.js?v=15" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
 <header class="masthead">
   <div class="shell">
-    <h1>반도체 뉴스와 주가 반응</h1>
+    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#355dea"/><path d="M8 24V15M16 24V8M24 24V12" stroke="white" stroke-width="4"/></svg>반도체 뉴스와 주가 반응</h1>
     <p>SK하이닉스 · 미니프로젝트 2</p>
   </div>
 </header>
 <nav class="shell" aria-label="분석 메뉴">
-  <a href="#attention" data-view="attention">보도·검색과 주가</a>
+  <a href="#attention" data-view="attention">보도·검색</a>
   <a href="#direction" data-view="direction">호재·악재</a>
   <a href="#cases" data-view="cases">개별 뉴스</a>
+  <a href="#methods" data-view="methods">분석 개요</a>
 </nav>
 <main class="shell" id="main" tabindex="-1">
   <section id="attention" aria-labelledby="attention-answer">
-    <h2 id="attention-answer" class="attention-answer" aria-live="polite"></h2>
-    <div class="cards" id="cards"></div>
-    <p class="count-rule"><strong>상승 기준</strong> 5거래일 뒤 종가가 기준일 종가보다 높으면 상승으로 셌습니다. 휴장일에는 직전 거래일 종가를 썼습니다.</p>
-    <p class="evidence" id="period-note"></p>
+    <div class="top"><div><small>SK하이닉스 · 5거래일 뒤</small>
+    <h2 id="attention-answer" class="attention-answer" aria-live="polite"></h2></div>
     <div class="controls">
       <label>비교 기간 <select id="period">
         <option value="동아일보 포함 · 6개월" selected>6개월</option>
@@ -34,51 +33,50 @@
       </select></label>
     </div>
 
-    <details id="industry-detail">
-      <summary>업종 대비 결과</summary>
-      <p id="relative-answer"></p>
-      <div class="cards" id="relative-cards"></div>
-      <p class="evidence">하이닉스 주가가 내렸더라도 KRX 반도체 지수보다 덜 내리면 업종을 앞선 날에 포함합니다.</p>
-    </details>
-    <details id="publisher-detail">
-      <summary>미디어오늘과 동아일보 비교 · 6개월</summary>
-      <p id="same-period-note"></p>
-      <div id="same-period-table" class="table" tabindex="0" role="region" aria-label="같은 6개월의 매체 교체 전후 비교"></div>
-      <p class="evidence">SBS와 프레시안은 유지하고 미디어오늘을 동아일보로 바꿨습니다. 두 조합에 같은 검색 지수와 시세를 사용했습니다. 수익률을 확인할 수 있는 날짜만 셌습니다.</p>
-    </details>
-    <details id="publisher-review-detail">
-      <summary>매체 후보 비교 · 8주</summary>
-      <p>8주 동안 확인한 반도체 기사는 미디어오늘 2건, 동아일보 218건입니다. 두 매체 중 어느 쪽을 포함해도 보도와 검색이 함께 늘었을 때 주가가 오른 비율은 더 낮았습니다.</p>
-      <p class="evidence">세 매체의 기사를 합산하면 동아일보가 전체의 약 78%를 차지합니다. 기사 목록은 다음 링크에서 확인할 수 있습니다. <a href="https://www.donga.com/news/sitemap?p1=2026&amp;p2=10&amp;p3=12">동아일보</a> · <a href="https://www.hankyung.com/sitemap/2026/10/12">한국경제</a> · <a href="https://www.yna.co.kr/sitemap/articles/2026-11">연합뉴스</a></p>
-      <h3>확인한 기사 수</h3>
-      <div id="outlet-sample" class="table" tabindex="0" role="region" aria-label="매체별 기사 집계"></div>
-      <h3>매체 구성에 따른 5거래일 비교</h3>
-      <div id="outlet-impact" class="table" tabindex="0" role="region" aria-label="매체별 주가 비교"></div>
-      <p class="evidence">‘함께 증가’와 ‘둘 다 늘지 않음’의 주가 상승 건수입니다. 각 매체는 기존 구성과 같은 날짜에서 대조했습니다. 한국경제와 연합뉴스는 전체 기사 목록을 사용했고, 연합뉴스는 11월 25일까지 비교했습니다.</p>
-    </details>
-    <details>
-      <summary>기간별 결과와 주간 보도</summary>
-      <h3>기사와 검색 변화에 따른 네 그룹</h3>
-      <div class="controls"><label>비교 시점 <select id="attention-horizon"></select></label></div>
-      <div id="attention-table" class="table" tabindex="0" role="region" aria-label="기사·검색 그룹별 주가 비교"></div>
-      <h3>매체별 반도체 기사 비중 · 마지막 8주</h3>
-      <div id="week-table" class="table" tabindex="0" role="region" aria-label="매체별 주간 기사 비중 표"></div>
-    </details>
-    <details>
-      <summary>수집과 비교 기준</summary>
-      <p>SBS·동아일보·프레시안의 수집 기사 중 제목에 반도체 관련 키워드가 있는 기사의 비중을 구했습니다. 이 비중과 네이버 ‘반도체’ 검색 지수가 전날보다 높아졌는지에 따라 날짜를 네 그룹으로 나눴습니다.</p>
-      <p>첫날은 전날과 비교할 수 없어 제외했습니다. 주말과 휴일에는 여러 날짜가 같은 거래 구간에 해당할 수 있습니다. KRX 반도체 지수에는 SK하이닉스도 포함됩니다.</p>
-      <p>주간 기사 비중은 선택한 기간과 관계없이 마지막 8주이며 이투데이도 포함합니다. 미디어오늘은 매체 교체 비교에 사용했습니다.</p>
-    </details>
-    <details>
-      <summary>부록 · 반도체 10종목 신호 검증</summary>
-      <p>2026년 10월 이후 세 방식 모두 비용을 빼면 손실이었습니다.</p>
-      <p class="evidence">뉴스와 별개로 주가와 거래량을 분석했습니다. 직전 5일 수익률이 업종 이하이고 최근 5일 평균 거래량이 그 직전 20일의 중앙값 이상이면 다음 거래일 시가에 사서 5일째 종가에 판다고 가정했습니다. 무작위 결과는 업종 상승 조건과 거래 횟수를 맞춘 실험의 중앙값입니다.</p>
-      <div class="table" id="signals" tabindex="0" role="region" aria-label="10종목 신호 검증 표"></div>
-    </details>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="count-rule"><strong>상승한 날의 비율</strong> 기준일 종가보다 5거래일 뒤 종가가 높은 날을 셌습니다. 휴장일에는 직전 거래일 종가를 썼습니다.</p>
+    <div class="plots">
+      <article class="panel"><h3>기간별 주가 상승 빈도</h3>
+        <div id="trend"></div><p class="evidence">기준일 이후 거래일별로 비교 가능한 날짜 수가 다릅니다.</p>
+      </article>
+      <article class="panel"><h3>반도체 업종을 앞선 날</h3>
+        <p class="evidence">5거래일 수익률이 KRX 반도체 지수보다 높은 경우</p>
+        <div id="industry-bars"></div><p id="relative-answer"></p>
+      </article>
+    </div>
+    <p class="evidence" id="period-note"></p>
+    <p><a href="#direction" data-study="sk">2년간 호재·악재와 주가 방향 비교하기 →</a></p>
+    <p class="warning">관찰 기간의 비교 결과입니다. 보도와 검색이 주가 변동을 일으켰거나 미래 주가를 예측할 수 있다는 뜻은 아닙니다.</p>
   </section>
 
-  <section id="direction" aria-labelledby="direction-title" hidden>
+  <section id="direction" aria-label="뉴스 방향 분석" hidden>
+    <div class="controls"><label>분석 범위 <select id="study-choice">
+      <option value="sk">2년 · SK하이닉스</option><option value="other">2년 · 다른 반도체 기업</option>
+      <option value="profit">2년 · 영업이익 변화</option><option value="legacy">기존 6개월 · 14건</option>
+    </select></label></div>
+    <div id="expanded">
+      <small>2024. 12. 7. – 2026. 12. 6.　·　기업별 발표일 기준</small>
+      <h2 id="study-title" aria-live="polite"></h2>
+      <div class="cards" id="study-cards"></div>
+      <p id="study-limit" class="warning"></p>
+      <p class="evidence">방향 일치는 발표 다음 거래일 시가와 1·5거래일째 종가를 비교한 결과입니다. 아래 수익률 기준은 그래프에만 적용됩니다.</p>
+      <div class="controls"><label>수익률 기준 <select id="return-mode"><option value="">주가 등락률</option><option value="ex">KRX 반도체 지수 대비</option></select></label></div>
+      <p id="matched-note" class="evidence"></p>
+      <div class="plots">
+        <article class="panel"><h3>발표 전 평균 수익률</h3><div id="prior-chart"></div><p class="evidence">발표 직전 거래일 종가를 기준으로 각 기간의 상승률을 계산했습니다. 구간 중 상장주식 수가 달라지면 해당 구간만 뺐습니다.</p></article>
+        <article class="panel"><h3>발표 후 평균 수익률</h3><div id="after-chart"></div><p class="evidence">발표 다음 거래일 시가부터 1일째와 5일째 종가까지 측정했습니다. 업종 대비는 같은 기간의 지수 수익률을 뺀 값입니다.</p></article>
+      </div>
+      <article class="panel">
+        <h3>발표별 결과와 출처</h3>
+        <div class="controls"><label>발표 선택 <select id="event-select"></select></label></div>
+        <p id="event-text"></p><div id="event-links"></div>
+        <div id="event-results" class="case-metrics"></div>
+        <p class="evidence">개별 수익률은 종목 기준입니다. 고가와 저가는 5거래일 동안의 가격 범위이며 실제 매도 수익률은 아닙니다.</p>
+      </article>
+      <p class="evidence">같은 기업의 같은 날 발표는 분석별로 한 번만 셌습니다. 영업이익 분석과 뉴스 분석에 같은 날짜가 있어 두 결과는 합산하지 않습니다.</p>
+    </div>
+    <div id="legacy" hidden><small>SK하이닉스 · 뉴스 방향과 실제 주가</small>
     <h2 id="direction-title" class="attention-answer" aria-live="polite"></h2>
     <div class="cards" id="direction-cards"></div>
     <p class="count-rule" id="direction-window"></p>
@@ -87,87 +85,42 @@
       <label>측정 기간 <select id="direction-horizon"><option value="1">1거래일</option><option value="5">5거래일</option></select></label>
       <label>수집 범위 <select id="scope"><option>전체</option><option>추가 수집</option><option>기존 사건</option></select></label>
     </div>
-    <details id="matched-events">
-      <summary>두 기간에 같은 14건을 쓴 이유와 제외한 2건</summary>
-      <p>호재·악재 16건 중 두 기간 모두 비교할 수 있는 호재 6건과 악재 8건을 골랐습니다. 수집 범위를 좁혀도 두 기간의 비교 대상은 같습니다.</p>
-      <p>아래 두 사건은 발표 후 5거래일 안에 SK하이닉스의 상장주식 수가 바뀌었습니다. 비교 기준을 통일하기 위해 첫날 주가가 있어도 두 기간의 집계에서 모두 제외했습니다.</p>
-      <ul>
-        <li>7월 25일 호재 · 엔비디아와 SK그룹의 AI 협력 확대 및 HBM4 적용 계획 (7월 29일 변경)</li>
-        <li>11월 15일 악재 · D램 담합 소송 초기 기각 요청 거부 보도 (11월 17일 변경)</li>
-      </ul>
-    </details>
-    <details id="price-ranges">
-      <summary>호재·악재 뒤 고가와 저가 비교</summary>
-      <p class="evidence">발표 다음 거래일 시가를 기준으로 각 사건의 최고가·최저가와 마지막 종가의 등락률을 구한 뒤 호재와 악재별로 평균을 냈습니다.</p>
-      <div id="direction-range" aria-live="polite"></div>
-      <p class="evidence">고가와 저가는 실제 매도 수익률이 아닙니다. 같은 날 어느 가격에 먼저 도달했는지는 일봉으로 알 수 없습니다.</p>
-    </details>
-    <details id="reviewed-direction">
-      <summary>별도 검토 14건 · 위 집계와 다른 표본</summary>
-      <p class="evidence">2026년 6월 8일~12월 6일에 공개된 사건 중 14건을 골랐습니다. 위 집계와 일부 사건이 겹쳐 따로 계산했습니다.</p>
-      <div class="controls">
-        <label>분석 대상 <select id="reviewed-target">
-          <option value="hynix">SK하이닉스</option>
-          <option value="industry">국내 반도체 업종</option>
-          <option value="peers">다른 반도체 기업</option>
-        </select></label>
-      </div>
-      <p class="count-rule" id="reviewed-counts" aria-live="polite"></p>
-      <div class="cards" id="reviewed-cards"></div>
-      <details>
-        <summary>선별 사건의 평균 고가·저가와 종가</summary>
-        <div id="reviewed-range" aria-live="polite"></div>
-        <p class="evidence">발표 다음 거래일 시가 대비 등락률입니다. 해당 사례가 없는 그룹은 표시하지 않습니다.</p>
-      </details>
-      <p class="evidence">발표 다음 거래일 시가와 첫날 또는 5일째 종가를 비교했습니다. 브로드컴에는 미국 거래일을 적용했습니다. 함께 나온 다른 뉴스 영향은 구분하기 어렵습니다.</p>
-      <details>
-        <summary>선별 사건과 출처</summary>
-        <ul class="reviewed-list" id="reviewed-cases"></ul>
-      </details>
-    </details>
-    <details>
-      <summary>판정별 건수와 평균 종가 수익률</summary>
-      <p class="evidence">수집 건수에는 제외한 사건도 포함됩니다. 호재·악재는 두 기간에 같은 사건을 쓰고, 중립과 혼재·미확정은 기간별로 계산했습니다.</p>
-      <div id="direction-table" class="table" tabindex="0" role="region" aria-label="판정별 수익률 표"></div>
-    </details>
-    <details>
-      <summary>추가한 사건 6건과 출처</summary>
-      <ul id="direction-sources"></ul>
-    </details>
-    <details>
-      <summary>판정과 수익률 계산 기준</summary>
-      <p>기사와 공시 내용을 바탕으로 하이닉스에 미칠 영향을 긍정(호재)·부정(악재)·중립·혼재 및 미확정으로 분류했습니다. 재보도는 같은 사건으로 묶었습니다. 수익률은 발표 다음 거래일 시가부터 첫날 또는 5일째 종가까지 계산했습니다.</p>
-      <p>기존 사건 23건과 추가 수집 18건을 합쳐 총 41건입니다. 이 중 35건은 ‘개별 뉴스’에서, 나머지 6건은 위의 ‘추가한 사건 6건과 출처’에서 확인할 수 있습니다. 거래일이 부족하거나 상장주식 수가 바뀐 구간은 주가 비교에서 제외했습니다.</p>
-    </details>
+    <div class="plots"><article class="panel"><h3>평균 종가 수익률</h3><div id="returns-chart"></div><p class="evidence">발표 다음 거래일 시가 기준 · 두 기간에 같은 사건을 사용했습니다.</p></article>
+    <article class="panel" id="price-ranges">
+      <h3>호재·악재 뒤 고가와 저가 비교</h3>
+      <div id="direction-range"></div>
+      <p class="evidence">발표 다음 거래일 시가 대비 최고가와 최저가의 평균 등락률입니다. 실제 매도 수익률과는 다릅니다.</p>
+    </article></div>
+    <p class="warning">전체 14건 중 방향이 맞은 경우는 두 기간 모두 7건이었습니다. 이 표본만으로 뉴스가 주가 방향을 예측한다고 보기 어렵습니다.</p>
+    <p class="evidence">7월 25일 AI 협력 확대와 11월 15일 D램 소송 보도는 각각 7월 29일과 11월 17일에 상장주식 수가 바뀌어 두 기간 모두 제외했습니다.</p>
+    <article class="panel">
+      <h3>별도로 검토한 14건 · 대상별 방향 일치</h3>
+      <p class="evidence">일부 사건이 위 분석과 겹쳐 따로 계산했습니다. 업종은 KRX 반도체 지수로, 기업은 해당 종목의 주가로 판단했습니다.</p>
+      <div id="review-bars"></div>
+    </article>
+    </div>
   </section>
-
   <section id="cases" aria-labelledby="cases-title" hidden>
-    <h2 id="cases-title">개별 뉴스 사례</h2>
+    <h2 id="cases-title">뉴스 발표 뒤 주가는 어떻게 움직였을까?</h2>
+    <div class="controls">
+      <label>분석 대상 <select id="collection"><option value="main">기본 분석 41건</option><option value="hynix">별도 · SK하이닉스 5건</option><option value="industry">별도 · 반도체 업종 3건</option><option value="peers">별도 · 다른 기업 6건</option></select></label>
+      <label>판정 <select id="case-label"></select></label>
+    </div>
     <div class="case-layout">
       <article class="selected-case" aria-labelledby="case-title">
         <p class="case-meta" id="case-meta"></p>
         <h3 id="case-title"></h3>
-        <h4 class="case-period">5거래일 결과</h4>
+        <p id="case-reason"></p>
+        <a id="case-source" rel="noopener noreferrer" target="_blank"></a>
+        <div id="case-chart"></div>
+        <p class="evidence">발표 다음 거래일 시가 대비 각 거래일의 종가 수익률입니다. 비교할 수 없는 구간은 비워 두었습니다.</p>
         <dl class="case-metrics" aria-live="polite">
-          <div><dt>종가 수익률</dt><dd id="case-stock"></dd></div>
-          <div><dt>업종 대비</dt><dd id="case-excess"></dd></div>
+          <div><dt>1거래일 수익률</dt><dd id="case-first"></dd></div>
+          <div><dt>5거래일 수익률</dt><dd id="case-stock"></dd></div>
         </dl>
-        <p class="evidence">발표 다음 거래일 시가와 5일째 종가를 비교했습니다. ‘업종 대비’는 하이닉스 수익률에서 KRX 반도체 지수 수익률을 뺀 값입니다.</p>
-        <details>
-          <summary>1~5거래일 고가·저가와 종가</summary>
-          <p class="evidence">발표 다음 거래일 시가를 기준으로 각 기간의 최고가·최저가와 마지막 종가의 등락률을 표시합니다.</p>
-          <div class="range-grid" id="case-range"></div>
-        </details>
-        <details>
-          <summary>1~5거래일 전체 수익률</summary>
-          <div class="table case-table" id="case-table" tabindex="0" role="region" aria-label="기간별 종목·지수 수익률"></div>
-          <p class="evidence">‘—’는 비교 자료가 부족한 항목입니다.</p>
-        </details>
-        <details><summary>판정 근거와 원문</summary><p id="case-reason"></p><p><a id="case-source" rel="noopener noreferrer"></a></p></details>
       </article>
       <section class="case-browser" aria-labelledby="case-list-title">
         <h3 id="case-list-title">사건 선택</h3>
-        <div class="controls"><label>방향 <select id="case-label"><option>전체</option><option>긍정</option><option>부정</option><option>중립</option><option>혼재·미확정</option></select></label></div>
         <ul id="case-picker"></ul>
         <div class="pagination">
           <button type="button" id="case-prev">이전</button>
@@ -177,8 +130,32 @@
       </section>
     </div>
   </section>
+  <section id="methods" hidden>
+    <small>연구 질문</small>
+    <h2>뉴스로 SK하이닉스의 주가 방향을 가늠할 수 있을까?</h2>
+    <article class="panel"><h3>2년간 발표 전후 비교</h3>
+      <p>2024년 12월 7일부터 2026년 12월 6일까지 반도체 관련 15개 기업의 거래소 공시 6,816건과 SK하이닉스 뉴스룸 게시물 2,286개를 살폈습니다. 두 분석 중 하나 이상에 포함된 기업은 11곳입니다.</p>
+      <p>기존 14건을 발표일 13개로 묶고 새 날짜 8개를 더했습니다. 제품 공급·양산, 공급계약, 주주환원과 중대재해 등을 선별했습니다. 정정 공시, 단순 임직원 보상, 방향이 모호한 파생상품 평가손실 등은 뺐습니다.</p>
+      <p>잠정 영업이익은 기업별 발표 분기 내 첫 공시만 사용했습니다. 전년 동기 수치가 없거나 발표 후 5거래일 동안 상장주식 수가 바뀐 경우는 제외했습니다. 자료별로 수집 범위가 달라 결과를 직접 비교하기 어렵습니다.</p>
+      <a href="#direction" data-study="sk">2년 분석 보기 →</a></article>
+    <div class="plots">
+      <article class="panel"><h3>01　보도량과 검색 관심도</h3>
+        <p>2026년 6월 8일부터 12월 6일까지 SBS·동아일보·프레시안의 기사 중 제목에 반도체 관련 키워드가 들어간 비율과 네이버 ‘반도체’ 검색 지수를 살폈습니다.</p>
+        <p>두 지표가 모두 전날보다 증가한 날과 어느 쪽도 증가하지 않은 날을 비교했습니다. 기준일 종가보다 5거래일 뒤 종가가 높으면 상승으로 셌습니다.</p>
+        <a href="#attention">보도·검색 결과 보기 →</a></article>
+      <article class="panel"><h3>02　기존 6개월 뉴스 분석</h3>
+        <p>기존에 수집한 기사와 공시 41건을 호재·악재·중립·혼재 및 미확정으로 분류했습니다. 호재·악재 16건 중 두 기간을 모두 비교할 수 있는 14건을 사용했습니다.</p>
+        <p>발표 다음 거래일 시가보다 1·5거래일째 종가가 호재 뒤에는 높고 악재 뒤에는 낮으면 방향이 일치한 것으로 셌습니다.</p>
+        <a href="#direction" data-study="legacy">기존 6개월 결과 보기 →</a></article>
+    </div>
+    <article class="panel"><h3>해석할 때 주의할 점</h3>
+      <p>휴장일에는 직전 거래일 종가를 사용했습니다. 여러 사건의 관찰 기간이 겹칠 수 있고, KRX 반도체 지수에는 SK하이닉스도 포함됩니다.</p>
+      <p>발표 전 주가가 같은 방향으로 움직여도 선반영 여부는 단정할 수 없습니다. 예측력을 검증하려면 사건 분류 기준을 고정하고 새 기간에서 다시 측정해야 합니다.</p>
+      <p class="evidence">시세 출처 · 한국거래소(KRX) 일봉, 브로드컴은 ChartExchange 미국 일봉과 미국 거래일 기준</p>
+      <a href="#cases">기사별 판단 근거와 출처 보기 →</a></article>
+  </section>
   <noscript><p>비교 기간과 사례를 선택하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 </main>
-<footer><div class="shell">수업 제출용 · 시세 기준일 2026. 12. 9. <a href="https://github.com/doyoung021214-glitch/mini-project-2">GitHub 소스</a></div></footer>
+<footer><div class="shell">수업 제출용 · 2년 분석 종료일 2026. 12. 6. <a href="https://github.com/doyoung021214-glitch/mini-project-2">GitHub 저장소</a></div></footer>
 </body>
 </html>

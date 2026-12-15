@@ -2,34 +2,11 @@
 
 const data = globalThis.researchData;
 const byId = (id) => document.getElementById(id);
-const groups = ["기사 비중만 증가", "검색 관심도만 증가", "둘 다 증가", "둘 다 늘지 않음"];
 const dayCount = (count, n) => n ? `${n}일 중 ${count}일` : "비교 자료 부족";
 const percent = (n, unit = "%") => n == null ? "—" : `${n > 0 ? "+" : ""}${n.toFixed(2)}${unit}`;
 
 function option(select, value, label = value) {
   select.add(new Option(label, value));
-}
-
-function table(id, headers, rows) {
-  const grid = document.createElement("table");
-  const header = grid.createTHead().insertRow();
-  for (const title of headers) {
-    const cell = document.createElement("th");
-    cell.scope = "col";
-    cell.textContent = title;
-    header.append(cell);
-  }
-  const body = grid.createTBody();
-  for (const values of rows) {
-    const row = body.insertRow();
-    for (const value of values) {
-      const cell = row.insertCell();
-      cell.dataset.label = headers[cell.cellIndex];
-      cell.textContent = value ?? "—";
-      if (/^[+-]?\d+(?:\.\d+)?%p?$/.test(cell.textContent)) cell.className = "number";
-    }
-  }
-  byId(id).replaceChildren(grid);
 }
 
 function countCard(label, count, note) {
@@ -48,8 +25,8 @@ function countCard(label, count, note) {
 
 function attentionCards(metric, note, both, neither) {
   return [
-    countCard("반도체 기사 비중과 검색이 모두 늘어난 날", dayCount(both[metric], both[0]), note),
-    countCard("둘 다 늘지 않은 날", dayCount(neither[metric], neither[0]), note),
+    countCard("기사 비중과 검색이 함께 증가", dayCount(both[metric], both[0]), note),
+    countCard("둘 다 증가하지 않음", dayCount(neither[metric], neither[0]), note),
   ];
 }
 
@@ -74,11 +51,7 @@ function renderAttention() {
   byId("relative-answer").textContent = relative
     ? `보도와 검색이 함께 늘어난 날에는 둘 다 늘지 않은 날보다 하이닉스가 업종을 앞선 경우가 ${relative}.`
     : "두 그룹의 업종 대비 성과를 비교할 표본이 부족합니다.";
-  byId("relative-cards").replaceChildren(...attentionCards(2, "KRX 반도체 지수보다 높은 수익률", both, neither));
-  const horizon = Number(byId("attention-horizon").value);
-  table("attention-table", ["그룹", "주가 상승", "업종을 앞섬"], period.counts[horizon - 1].map(
-    ([n, up, ahead], i) => [groups[i], dayCount(up, n), dayCount(ahead, n)]
-  ));
+  drawAttention(period, both, neither);
 }
 
 function eventCount(match) {
@@ -87,50 +60,16 @@ function eventCount(match) {
   return `${total}건 중 ${count}건`;
 }
 
-function rangeTable(container, title, labels, values) {
-  const grid = document.createElement("table");
-  if (title) grid.createCaption().textContent = title;
-  const head = grid.createTHead().insertRow();
-  for (const name of labels) {
-    const th = document.createElement("th");
-    th.scope = "col";
-    th.textContent = name;
-    head.append(th);
-  }
-  const body = grid.createTBody();
-  for (const [label, triple] of values) {
-    const row = body.insertRow();
-    const th = document.createElement("th");
-    th.scope = "row";
-    th.textContent = label;
-    row.append(th);
-    for (const value of triple || [null, null, null]) row.insertCell().textContent = percent(value);
-  }
-  container.append(grid);
-}
-
-function averageRanges(node, events, periods, scope) {
-  node.className = "range-grid";
-  node.replaceChildren();
-  for (const days of periods) {
-    const rows = [];
-    for (const label of ["호재", "악재"]) {
-      const group = events.filter(e => e.label === label);
-      if (!group.length) continue;
-      const sample = group.map(e => e.ranges[days - 1]).filter(Boolean);
-      const means = sample.length ? [0, 1, 2].map(i =>
-        sample.reduce((sum, r) => sum + r[i], 0) / sample.length) : null;
-      rows.push([`${label} ${sample.length}건`, means]);
-    }
-    rangeTable(node, `${scope} · ${days}거래일 평균`, ["구분", "최고가", "최저가", "종가"], rows);
-  }
-}
-
-function eventRanges(node, ranges, periods) {
-  node.className = "range-grid";
-  node.replaceChildren();
-  rangeTable(node, "", ["기간", "최고가", "최저가", "종가"],
-    periods.map(n => [`${n}일`, ranges[n - 1]]));
+function averageRanges(node, events, periods) {
+  const rows = ["호재","악재"].map(label => {
+    const samples = events.filter(e=>e.label===label).map(e=>e.ranges[periods[0]-1]);
+    return [label, ...[0,1].map(i=>samples.reduce((s,r)=>s+r[i],0)/samples.length)];
+  });
+  const max = Math.max(1,...rows.flatMap(r=>r.slice(1).map(Math.abs)));
+  node.innerHTML = rows.map(([label,high,low]) =>
+    `<div class="return-block"><b>${label} · ${periods[0]}거래일</b>${[high,low].map((n,i)=>
+      `<div class="delta">${i?'저가':'고가'}<div><i style="width:${50*Math.abs(n)/max}%;${n<0?'right:50%;background:#355dea':'left:50%;background:#d95242'}"></i></div><b>${percent(n)}</b></div>`).join('')}</div>`
+  ).join('');
 }
 
 function renderDirection() {
@@ -145,6 +84,7 @@ function renderDirection() {
   averageRanges(byId("direction-range"), news.filter(e =>
     e.ranges[0] && e.ranges[4] && (scope === "전체" || e.scope === scope)),
     [Number(horizon)], scope);
+  drawReturns(scope, horizon);
   const agreement = (label) => results.find((row) => row["판정"] === label)?.["방향 일치"];
   const positive = agreement("긍정");
   const negative = agreement("부정");
@@ -162,43 +102,36 @@ function renderDirection() {
   byId("direction-note").textContent = scope === "기존 사건"
     ? "호재와 악재가 각각 1건뿐이어서 일반화하기 어렵습니다."
     : "6월 10일에 나온 악재 두 건은 같은 기간의 주가로 계산했습니다. 다른 뉴스와 업종의 영향도 함께 반영됩니다.";
-  table("direction-table", ["판정", "수집 건수", "분석 건수", "방향 일치", "평균 수익률", "업종 대비"],
-    results.map((row) => [row["판정"], row["사건 수"], row["주가 확인"],
-      row["방향 일치"] ? eventCount(row["방향 일치"]) : "—",
-      percent(row["하이닉스 평균 (%)"]), percent(row["지수 초과 평균 (%p)"], "%p")]));
 }
 
-function renderReviewedDirection() {
-  const target = byId("reviewed-target").value;
-  const { priceLabel, cases } = data.reviewedDirection[target];
-  averageRanges(byId("reviewed-range"), cases.map((item, i) => ({
-    label: item.label, ranges: data.ranges[target][i]
-  })), [1, 5], priceLabel);
-  const positives = cases.filter((item) => item.label === "호재").length;
-  byId("reviewed-counts").textContent = `호재 ${positives}건 · 악재 ${cases.length - positives}건 · ${priceLabel} 기준`;
-  const makeCard = (label, period) => {
-    const observed = cases.filter((item) => item[period] != null);
-    const matches = observed.filter((item) => item.label === "호재" ? item[period] > 0 : item[period] < 0).length;
-    return countCard(label, eventCount(observed.length ? `${matches}/${observed.length}` : null), "호재 뒤 상승 또는 악재 뒤 하락");
-  };
-  byId("reviewed-cards").replaceChildren(makeCard("1거래일 방향 일치", "day1"), makeCard("5거래일 방향 일치", "day5"));
-  byId("reviewed-cases").replaceChildren(...cases.map((item, index) => {
-    const row = document.createElement("li");
-    const title = document.createElement("strong");
-    title.textContent = item.title;
-    const meta = document.createElement("p");
-    meta.className = "case-meta";
-    meta.textContent = `${item.date} · ${item.target} · ${item.label}`;
-    const returns = document.createElement("div");
-    eventRanges(returns, data.ranges[target][index], [1, 5]);
-    const reason = document.createElement("p");
-    const source = document.createElement("a");
-    source.href = item.url;
-    source.textContent = item.source;
-    reason.append(`${item.reason} `, source);
-    row.append(meta, title, returns, reason);
-    return row;
-  }));
+function renderReviewedDirection(){
+  byId('review-bars').innerHTML=Object.values(data.reviewedDirection).map(({cases,priceLabel})=>
+    `<div><strong>${priceLabel}</strong>${[1,5].map(h=>{
+      const observed=cases.filter(e=>e['day'+h]!=null);
+      const hits=observed.filter(e=>e['day'+h]*(e.label==='호재'?1:-1)>0).length;
+      return `<div class="bar"><div>${h}거래일 <b>${observed.length}건 중 ${hits}건</b></div><div class="track"><i style="width:${100*hits/observed.length}%"></i></div></div>`;
+    }).join('')}</div>`
+  ).join('');
+}
+
+const collections={main:[]};
+for(const key of ['cases','directionSources',...Object.keys(data.reviewedDirection)]){
+  const main = key==='cases'||key==='directionSources';
+  const list=main?data[key]:data.reviewedDirection[key].cases;
+  const entries=list.map((c,i)=>({...c,main,source:c.source||c.publisher,
+    label:({긍정:'호재',부정:'악재'})[c.label||c.direction]||c.label,
+    ranges:data.ranges[key][i]}));
+  if(main)collections.main.push(...entries);
+  else collections[key]=entries;
+}
+collections.main.sort((a,b)=>a.date.localeCompare(b.date));
+let items;
+function setCollection(){
+  items=collections[byId('collection').value];
+  const select=byId('case-label');
+  select.replaceChildren();
+  for(const label of new Set(['전체',...items.map(c=>c.label)]))option(select,label);
+  filterCases();
 }
 
 const pageSize = 5;
@@ -207,16 +140,17 @@ let caseIndex = 0;
 let filteredCases = [];
 
 function renderCase() {
-  const item = data.cases[caseIndex];
-  eventRanges(byId("case-range"), data.ranges.cases[caseIndex], [1, 2, 3, 4, 5]);
-  const [stock, , excess] = item.returns[4];
-  byId("case-meta").textContent = `${item.date} · ${item.label}`;
-  byId("case-title").textContent = item.title;
-  byId("case-stock").textContent = stock == null ? "자료 부족" : percent(stock);
-  byId("case-excess").textContent = excess == null ? "자료 부족" : percent(excess, "%p");
-  byId("case-reason").textContent = item.reason +
-    (["긍정", "부정"].includes(item.label) && !data.ranges.cases[caseIndex][4]
-      ? " 상장주식 수가 바뀌어 호재·악재의 두 기간 비교에서 제외했습니다." : "");
+  const item=items[caseIndex];
+  const name=item.target==='국내 반도체 업종'?'KRX 반도체':item.target||'SK하이닉스';
+  const values=item.returns ? item.returns.map(r=>r.slice(0,2)) : item.ranges.map(r=>[r?.[2]??null]);
+  plot('case-chart',values,item.returns?[name,'KRX 반도체']:[name],false);
+  byId('case-meta').textContent=item.date+' · '+item.label+' · '+name;
+  byId('case-title').textContent=item.title;
+  byId('case-first').textContent=percent(values[0][0]);
+  byId('case-stock').textContent=percent(values[4][0]);
+  byId('case-reason').textContent=item.reason+
+    (item.main && ['호재','악재'].includes(item.label) && !item.ranges[4] ?
+      ' 상장주식 수가 바뀌어 두 기간의 방향 비교에서 제외했습니다.' : '');
   const link = byId("case-source");
   link.hidden = !item.url;
   if (item.url) {
@@ -225,11 +159,6 @@ function renderCase() {
   } else {
     link.removeAttribute("href");
   }
-  const headers = ["기간", "하이닉스", "KRX 반도체", "코스피", "업종 대비"];
-  const values = item.returns.map(([stock, sector, excess, kospi], i) =>
-    [`${i + 1}일`, percent(stock), percent(sector), percent(kospi), percent(excess, "%p")]
-  );
-  table("case-table", headers, values);
   for (const button of byId("case-picker").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.index) === caseIndex));
   }
@@ -241,7 +170,7 @@ function renderCaseList() {
   const list = byId("case-picker");
   list.replaceChildren();
   for (const index of batch) {
-    const item = data.cases[index];
+    const item = items[index];
     const row = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -269,7 +198,7 @@ function renderCaseList() {
 
 function filterCases() {
   const label = byId("case-label").value;
-  filteredCases = data.cases.flatMap((item, index) => label === "전체" || item.label === label ? [index] : []);
+  filteredCases = items.flatMap((item, index) => label === "전체" || item.label === label ? [index] : []);
   casePage = 0;
   caseIndex = filteredCases[0];
   renderCaseList();
@@ -277,8 +206,9 @@ function filterCases() {
 }
 
 function navigate() {
-  const request = location.hash.slice(1);
-  const active = ["attention", "direction", "cases"].includes(request) ? request : "attention";
+  const request = location.hash.slice(1) || "direction";
+  const active = ["attention", "direction", "cases", "methods"].includes(request) ? request : "attention";
+  window.scrollTo(0,0);
   document.querySelectorAll("nav a").forEach((link) => {
     const name = link.dataset.view;
     byId(name).hidden = name !== active;
@@ -287,61 +217,137 @@ function navigate() {
   });
 }
 
-for (let day = 1; day <= 5; day++) option(byId("attention-horizon"), day, `${day}거래일 뒤`);
-byId("attention-horizon").value = "5";
-[["period", renderAttention], ["attention-horizon", renderAttention], ["direction-horizon", renderDirection],
-  ["scope", renderDirection], ["reviewed-target", renderReviewedDirection], ["case-label", filterCases]]
-  .forEach(([id, action]) => byId(id).addEventListener("change", action));
+for(const [id,fn] of Object.entries({period:renderAttention,'direction-horizon':renderDirection,
+  scope:renderDirection,collection:setCollection,'case-label':filterCases})){
+  byId(id).addEventListener('change',fn);
+}
 byId("case-prev").addEventListener("click", () => { casePage--; renderCaseList(); });
 byId("case-next").addEventListener("click", () => { casePage++; renderCaseList(); });
-const samePeriod = data.samePeriodComparison;
-const legacyNote = samePeriod.baselineMatchesArchive
-  ? "기존 조합 재집계가 당시 6개월 집계와 일치했습니다."
-  : "이 표의 교체 전 수치는 같은 날짜의 공개 목록을 다시 집계한 값입니다. 당시 보관 수치와 일부 차이가 있습니다.";
-byId("same-period-note").textContent = samePeriod.start + " ~ " + samePeriod.end
-  + " · 매체별 기사 목록 " + samePeriod.newsDays + "일 확인 · " + legacyNote;
-const samePeriodRows = [
-  ["미디어오늘 포함", samePeriod.baseline[4]],
-  ["동아일보 포함", samePeriod.replacement[4]],
-].flatMap(([label, rows]) => [2, 3].map((group) =>
-  [label, groups[group], dayCount(rows[group][1], rows[group][0]), dayCount(rows[group][2], rows[group][0])]
-));
-table("same-period-table", ["매체 구성", "기사·검색", "주가 상승", "업종을 앞섬"], samePeriodRows);
-const sourceStudy = data.sourceComparison;
-table("outlet-sample", ["매체", "집계 범위", "확인 일수", "전체 기사", "반도체 기사"],
-  ["미디어오늘", "동아일보", "한국경제", "연합뉴스", "이투데이"].map((name) => {
-    const row = sourceStudy.sources[name];
-    return [name, row.section, row.days + "/" + row.expected_days + "일",
-      row.articles.toLocaleString("ko-KR"), row.related.toLocaleString("ko-KR")];
-  })
-);
-table("outlet-impact", ["매체 구성", "함께 증가 후 상승", "둘 다 늘지 않은 뒤 상승", "비교한 날짜"],
-  Object.entries(sourceStudy.variants).map(([label, row]) => {
-    const [n1, count1] = row.counts[4][2];
-    const [n2, count2] = row.counts[4][3];
-    return [label === "기존" ? "미디어오늘 포함" : label, dayCount(count1, n1), dayCount(count2, n2), row.days + "일"];
-  })
-);
-table("week-table", ["주 시작일", "매체", "반도체 기사", "전체 기사", "기사 비중"],
-  data.weekly.map(({week, publisher, count, related}) => [week, publisher, related < 0 ? "—" : related,
-    count < 0 ? "—" : count, count > 0 ? `${(related / count * 100).toFixed(1)}%` : "—"]));
-table("signals", ["기간", "진입 방식", "거래 수", "비용 차감 수익률", "최대 낙폭"],
-  data.signals.map(([period, rule, n, net, drawdown]) => [period, rule, n, percent(net), percent(drawdown)]));
-for (const [index, {date, direction, title, reason, publisher, url}] of data.directionSources.entries()) {
-  const item = document.createElement("li");
-  const source = document.createElement("a");
-  source.href = url;
-  source.textContent = publisher;
-  item.append(`${date} · ${direction} · ${title}. ${reason} `, source);
-  const ranges = document.createElement("div");
-  eventRanges(ranges, data.ranges.directionSources[index], [1, 5]);
-  if (!data.ranges.directionSources[index][4]) item.append(" 상장주식 수가 바뀌어 호재·악재의 두 기간 비교에서 제외했습니다.");
-  item.append(ranges);
-  byId("direction-sources").append(item);
-}
 renderAttention();
 renderDirection();
 renderReviewedDirection();
-filterCases();
+setCollection();
 navigate();
 window.addEventListener("hashchange", navigate);
+
+function plot(id, rows, labels, frequency) {
+  const colors = ["#355dea","#008475"];
+  const nums = rows.flat().filter(n => n != null);
+  const step = frequency ? 25 : Math.max(1, Math.ceil((Math.max(...nums,0)-Math.min(...nums,0))/4));
+  const lo = frequency ? 0 : Math.floor(Math.min(...nums,0)/step)*step;
+  const hi = frequency ? 100 : Math.max(lo+step,Math.ceil(Math.max(...nums,0)/step)*step);
+  const x = i => 49+i*87;
+  const y = v => 179-(v-lo)/(hi-lo)*155;
+  let svg = '';
+  for(let n=lo;n<=hi;n+=step) {
+    svg += `<path d="M44 ${y(n)}H405" stroke="${n===0?'#b9c5da':'#e6eaf3'}"/><text x="38" y="${y(n)+5}" text-anchor="end">${n}%</text>`;
+  }
+  rows.forEach((row,i)=>{
+    svg += `<text x="${x(i)}" y="201" text-anchor="middle">${i+1}일</text>`;
+    row.forEach((v,k)=>{
+      if(v==null)return;
+      const prev=rows[i-1]?.[k];
+      if(prev!=null)svg+=`<path d="M${x(i-1)} ${y(prev)} L${x(i)} ${y(v)}" stroke="${colors[k]}" stroke-width="3" ${k?'stroke-dasharray="6 3"':''}/>`;
+      svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" stroke="white" stroke-width="2" fill="${colors[k]}"><title>${labels[k]} · ${i+1}거래일 ${v.toFixed(1)}%</title></circle>`;
+    });
+  });
+  const desc=rows.map((r,i)=> (i+1)+'거래일 '+r.map((v,k)=>labels[k]+' '+(v==null?'자료 없음':v.toFixed(1)+'%')).join(', ')).join('. ');
+  byId(id).innerHTML=`<div class="legend">${labels.map(l=>`<span>${l}</span>`).join('')}</div><svg viewBox="0 0 420 212" role="img" aria-label="${desc}">${svg}</svg>`;
+}
+
+function drawAttention(period, both, neither){
+  const labels=['함께 증가','둘 다 늘지 않음'];
+  const share=(r,k)=>100*r[k]/r[0];
+  byId('industry-bars').replaceChildren();
+  [both,neither].forEach((r,i)=>{
+    const card=byId('cards').children[i];
+    const v=share(r,1).toFixed(1);
+    card.insertAdjacentHTML('beforeend',`<div class="ring" style="--v:${v}%"><b>${v}%</b></div>`);
+    const w=share(r,2).toFixed(1);
+    byId('industry-bars').insertAdjacentHTML('beforeend',`<div class="bar"><div>${labels[i]} <b>${dayCount(r[2],r[0])} · ${w}%</b></div><div class="track"><i style="width:${w}%"></i></div></div>`);
+  });
+  plot('trend',period.counts.map(rs=>rs.slice(2).map(r=>share(r,1))),labels,true);
+}
+function drawReturns(scope,horizon){
+  const pairs=['1','5'].map(h=>data.directions[h][scope].filter(r=>r['방향 일치']).map(r=>r['하이닉스 평균 (%)']));
+  const max=Math.max(1,...pairs.flat().map(Math.abs));
+  byId('returns-chart').innerHTML=pairs.map((vs,i)=>`<div class="return-block ${Number(horizon)===(i?5:1)?'chosen':''}"><b>${i?5:1}거래일</b>${vs.map((n,k)=>`<div class="delta">${k?'악재':'호재'}<div><i style="width:${Math.abs(n)*50/max}%;${n<0?'right:50%;background:#355dea':'left:50%;background:#d95242'}"></i></div><b>${percent(n)}</b></div>`).join('')}</div>`).join('');
+}
+
+function studyRows(){
+  const key=byId('study-choice').value;
+  return data.study.filter(e=>key==='profit'?e.track==='profit':
+    e.track==='news' && (e.code==='000660')===(key==='sk'))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+}
+function showEvent(){
+  const e=studyRows()[Number(byId('event-select').value)];
+  if(!e)return;
+  byId('event-text').textContent=e.name+' · '+e.date+' 발표 — '+e.reason.replace(/\.?$/,'.')+' 관찰 기간 '+e.entry+' ~ '+e.exit;
+  byId('event-links').replaceChildren(...e.sources.map(s=>{
+    const a=document.createElement('a');
+    a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=s.title+' ↗';return a;
+  }));
+  byId('event-results').innerHTML=[['1일째 종가','1'],['5일째 종가','5'],['최고가','high'],['최저가','low']]
+    .map(([name,k])=>`<div>${name}<strong>${percent(e[k])}</strong></div>`).join('');
+}
+function chartValues(rows,hs){
+  const mode=byId('return-mode').value;
+  const points=hs.map(h=>[1,-1].map(s=>{
+    const values=rows.filter(r=>r.sign===s && r[mode+h]!=null).map(r=>r[mode+h]);
+    return {n:values.length,v:values.reduce((a,b)=>a+b,0)/values.length};
+  }));
+  return points;
+}
+function studyChart(id,labels,hs,points,max){
+  const mode=byId('return-mode').value;
+  byId(id).innerHTML=points.map((pair,i)=>`<div class="study-row"><b>${Math.abs(hs[i])}거래일</b>${pair.map(({n,v},k)=>
+    `<div class="delta"><span>${labels[k]} ${n}건</span><div><i style="width:${Math.abs(v)*50/max}%;${v<0?'right:50%;background:#355dea':'left:50%;background:#d95242'}"></i></div><b>${percent(v,mode?'%p':'%')}</b></div>`).join('')}</div>`).join('');
+}
+function renderStudy(reset=true){
+  const key=byId('study-choice').value;
+  byId('legacy').hidden=key!=='legacy';
+  byId('expanded').hidden=key==='legacy';
+  if(key==='legacy')return;
+  const rows=studyRows(),profit=key==='profit',labels=profit?['증가','감소']:['호재','악재'];
+  const hits=(r,h)=>r.filter(e=>e[h]*e.sign>0).length;
+  const name={sk:'SK하이닉스',other:'다른 7개 기업',profit:'9개 기업의 영업이익'}[key];
+  byId('study-title').textContent=name+' · '+rows.length+'건 중 '+hits(rows,5)+'건에서 5거래일 뒤 주가 방향이 일치했습니다.';
+  byId('study-cards').replaceChildren(...[1,5].map(h=>{
+    const detail=labels.map((l,k)=>{
+      const g=rows.filter(e=>e.sign===(k?-1:1));
+      return l+' 후 '+(k?'하락 ':'상승 ')+g.length+'건 중 '+hits(g,h)+'건';
+    });
+    return countCard(h+'거래일 방향 일치',rows.length+'건 중 '+hits(rows,h)+'건',detail.join(' · '));
+  }));
+  byId('study-limit').textContent={
+    sk:'모든 날에 상승을 예상했다면 21건 중 11건이 맞습니다. 뉴스 방향을 따랐을 때는 2건 더 맞았지만, 기존 6개월보다 앞선 기간의 7건이 모두 호재라 예측력을 단정하기 어렵습니다.',
+    other:'호재 30건에 악재는 1건입니다. 악재 평균은 단 한 기업의 사례이므로 일반화할 수 없습니다.',
+    profit:'전년 동기보다 영업이익이 늘면 상승, 줄면 하락을 예상한 단순 비교입니다. 시장 기대치와의 차이는 반영하지 않았습니다.'
+  }[key];
+  const before=[-10,-5,-3,-1],after=[1,5];
+  const pre=chartValues(rows,before),post=chartValues(rows,after);
+  const scale=Math.max(1,...[...pre,...post].flat().map(p=>Math.abs(p.v)));
+  studyChart('prior-chart',labels,before,pre,scale);
+  studyChart('after-chart',labels,after,post,scale);
+  const mode=byId('return-mode').value;
+  const matched=rows.filter(e=>e.sign===1 && e['-5']!=null);
+  const avg=h=>percent(matched.reduce((a,e)=>a+e[mode+h],0)/matched.length,mode?'%p':'%');
+  byId('matched-note').textContent=key==='sk'
+    ? `호재 13건 중 2건은 발표 전 상장주식 수가 바뀌었습니다. 같은 11건만 비교하면 5거래일 평균은 발표 전 ${avg(-5)}, 발표 후 ${avg(5)}입니다.`
+    : '두 그래프는 같은 눈금을 사용합니다. 발표 전후의 움직임만으로 뉴스의 영향을 단정할 수 없습니다.';
+  if(reset){
+    const select=byId('event-select');select.replaceChildren();
+    rows.forEach((e,i)=>option(select,i,e.date+' · '+e.name+' · '+labels[e.sign>0?0:1]+' · '+e.title));
+    showEvent();
+  }
+}
+document.querySelectorAll('[data-study]').forEach(link=>link.addEventListener('click',()=>{
+  byId('study-choice').value=link.dataset.study;
+  renderStudy();
+}));
+byId('study-choice').addEventListener('change',()=>renderStudy());
+byId('return-mode').addEventListener('change',()=>renderStudy(false));
+byId('event-select').addEventListener('change',showEvent);
+renderStudy();
