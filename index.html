@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=18">
-<script src="research-data.js?v=18" defer></script>
-<script src="dashboard.js?v=18" defer></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="research-data.js?v=19" defer></script>
+<script src="dashboard.js?v=19" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -63,13 +63,14 @@
     <div id="expanded">
       <h2 id="study-title" aria-live="polite"></h2>
       <div class="cards" id="study-cards"></div>
+      <p id="comparison-reason" class="evidence"></p>
       <p id="study-limit"></p>
       <article class="panel history">
         <div class="chart-head"><h3>발표일별 방향 일치</h3>
           <div class="key"><i></i> 일치 <i></i> 불일치</div>
         </div>
         <div class="matrix">
-          <div class="row-names"><b id="prediction-label"></b><b>항상 상승 예상</b></div>
+          <div class="row-names"><b id="prediction-label"></b><b>단순 상승 예측</b></div>
           <div id="day-grid" role="group" aria-label="기업별 발표 순서. 열을 선택하면 해당 발표가 표시됩니다."></div>
         </div>
         <div id="day-hint"></div>

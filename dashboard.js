@@ -284,7 +284,7 @@ function studyRows(){
     .sort((a,b)=>b.date.localeCompare(a.date));
 }
 function renderTimeline(rows,signal){
-  byId('prediction-label').textContent=signal+' 방향 기준';
+  byId('prediction-label').textContent=signal+' 기반 예측';
   const grid=byId('day-grid');
   const buttons=rows.map((e,index)=>{
     const button=document.createElement('button');
@@ -294,7 +294,7 @@ function renderTimeline(rows,signal){
     const baseline=e[horizon]>0;
     button.title=e.date+' · '+e.name+' · '+e.title+' · '+percent(e[horizon]);
     button.setAttribute('aria-label',button.title+' · '+signal+' 방향 '+(predicted?'일치':'불일치')+
-      ' · 항상 상승 '+(baseline?'일치':'불일치'));
+      ' · 단순 상승 예측 '+(baseline?'일치':'불일치'));
     for(const hit of [predicted,baseline]){
       const cell=document.createElement('i');
       if(hit)cell.className='hit';
@@ -393,13 +393,18 @@ function renderStudy(reset=true){
   const emphasis=document.createElement('em');
   emphasis.textContent=diff?Math.abs(diff)+'건 '+(diff>0?'더':'덜'):'같은 수를';
   headline.replaceChildren(signal+' 방향을 따랐을 때 ',emphasis,' 맞혔습니다.');
+  const rules=profit
+    ? ['영업이익이 늘면 상승, 줄면 하락으로 예상','영업이익과 관계없이 모두 상승으로 예상']
+    : ['호재는 상승, 악재는 하락으로 예상','뉴스와 관계없이 모두 상승으로 예상'];
+  byId('comparison-reason').textContent=(profit?'영업이익 변화가':'뉴스 분석이')+
+    ' 주가 방향 예측에 도움이 되는지 확인하기 위해, 매번 상승을 예상한 결과와 비교했습니다.';
   byId('study-cards').replaceChildren(...[hits,base].map((n,i)=>{
     const rate=(100*n/rows.length).toFixed(1)+'%';
-    const card=countCard(i?'항상 상승 예상':signal+' 방향 기준',rows.length+'건 중 '+n+'건','주가 방향 일치율');
+    const card=countCard(i?'단순 상승 예측':signal+' 기반 예측',rows.length+'건 중 '+n+'건',rules[i]);
     const ring=document.createElement('div');
     ring.className='ring';
     ring.style.setProperty('--v',rate);
-    ring.innerHTML=`<b>${rate}</b>`;
+    ring.innerHTML=`<b><span>적중률</span>${rate}</b>`;
     card.prepend(ring);
     return card;
   }));

@@ -157,10 +157,14 @@ main{padding-top:20px}
 #study-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 #study-cards .card{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-content:center;padding:20px 28px}
 #study-cards .ring{position:static;transform:none;grid-row:1/4;align-self:center;width:112px}
-#study-cards .figure{font-size:34px;margin:5px 0}
+#study-cards .ring b{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25}
+#study-cards .ring span{font-size:12px;font-weight:600;margin-bottom:2px}
+#study-cards .figure{grid-row:3;grid-column:2;font-size:34px;margin:4px 0 0}
+#study-cards .card p{grid-row:2;grid-column:2;margin-top:3px;color:var(--muted);line-height:1.45}
+#comparison-reason{margin:10px 0 0;max-width:none}
 #study-cards h3{font-size:18px}
 #study-cards p{font-size:15px;margin:0}
-#study-limit{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--muted);margin:14px 0}
+#study-limit{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--muted);margin:6px 0 14px}
 #study-limit strong{color:var(--ink)}
 .chart-head h3,.explain h3{font-size:21px;margin:0}
 .history{margin:16px 0;padding:20px 26px}
@@ -247,6 +251,8 @@ main{padding-top:20px}
 #study-cards{grid-template-columns:1fr;gap:10px}
 #study-cards .card{padding:12px 18px;column-gap:20px}
 #study-cards .ring{width:83px}
+#study-cards .ring span{font-size:11px}
+#study-cards .card p{font-size:13px;text-wrap:balance}
 #study-cards h3{font-size:16px}
 #study-cards .figure{font-size:26px;margin:2px 0}
 #study-title{font-size:clamp(23px,6vw,30px);margin:15px 0}
