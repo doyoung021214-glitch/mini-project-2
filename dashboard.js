@@ -142,7 +142,8 @@ function renderDirection() {
       (event.label ?? event.direction) === "부정" ? "악재" : null,
     scope: event.scope ?? "추가 수집", ranges: data.ranges[key][i]
   })));
-  averageRanges(byId("direction-range"), news.filter(e => scope === "전체" || e.scope === scope),
+  averageRanges(byId("direction-range"), news.filter(e =>
+    e.ranges[0] && e.ranges[4] && (scope === "전체" || e.scope === scope)),
     [Number(horizon)], scope);
   const agreement = (label) => results.find((row) => row["판정"] === label)?.["방향 일치"];
   const positive = agreement("긍정");
@@ -161,7 +162,7 @@ function renderDirection() {
   byId("direction-note").textContent = scope === "기존 사건"
     ? "호재와 악재가 각각 1건뿐이어서 일반화하기 어렵습니다."
     : "6월 10일에 나온 악재 두 건은 같은 기간의 주가로 계산했습니다. 다른 뉴스와 업종의 영향도 함께 반영됩니다.";
-  table("direction-table", ["판정", "사건", "주가 확인", "방향 일치", "평균 수익률", "업종 대비"],
+  table("direction-table", ["판정", "수집 건수", "분석 건수", "방향 일치", "평균 수익률", "업종 대비"],
     results.map((row) => [row["판정"], row["사건 수"], row["주가 확인"],
       row["방향 일치"] ? eventCount(row["방향 일치"]) : "—",
       percent(row["하이닉스 평균 (%)"]), percent(row["지수 초과 평균 (%p)"], "%p")]));
@@ -213,7 +214,9 @@ function renderCase() {
   byId("case-title").textContent = item.title;
   byId("case-stock").textContent = stock == null ? "자료 부족" : percent(stock);
   byId("case-excess").textContent = excess == null ? "자료 부족" : percent(excess, "%p");
-  byId("case-reason").textContent = item.reason;
+  byId("case-reason").textContent = item.reason +
+    (["긍정", "부정"].includes(item.label) && !data.ranges.cases[caseIndex][4]
+      ? " 상장주식 수가 바뀌어 호재·악재의 두 기간 비교에서 제외했습니다." : "");
   const link = byId("case-source");
   link.hidden = !item.url;
   if (item.url) {
@@ -332,6 +335,7 @@ for (const [index, {date, direction, title, reason, publisher, url}] of data.dir
   item.append(`${date} · ${direction} · ${title}. ${reason} `, source);
   const ranges = document.createElement("div");
   eventRanges(ranges, data.ranges.directionSources[index], [1, 5]);
+  if (!data.ranges.directionSources[index][4]) item.append(" 상장주식 수가 바뀌어 호재·악재의 두 기간 비교에서 제외했습니다.");
   item.append(ranges);
   byId("direction-sources").append(item);
 }
