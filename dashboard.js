@@ -234,7 +234,7 @@ window.addEventListener("hashchange", ()=>{
 });
 
 function plot(id, rows, labels, frequency) {
-  const colors = ["#007767","#657287"];
+  const colors = ["var(--accent)","var(--compare)"];
   const nums = rows.flat().filter(n => n != null);
   const step = frequency ? 25 : Math.max(1, Math.ceil((Math.max(...nums,0)-Math.min(...nums,0))/4));
   const lo = frequency ? 0 : Math.floor(Math.min(...nums,0)/step)*step;
