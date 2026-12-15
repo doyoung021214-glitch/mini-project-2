@@ -83,7 +83,7 @@ footer a { margin-left: .35rem; }
   .selected-case { padding: .65rem; }
 }
 
-:root{--ink:#142e30;--accent:#007767;--tint:#edf8f5;--muted:#51627a;--line:#dfe9e6;color:var(--ink);background:#ffffff;letter-spacing:-.025em}
+:root{--ink:#142e30;--accent:#007767;--tint:#edf8f5;--muted:#51627a;--line:#bfccd0;--note:#656d76;color:var(--ink);background:#edf2f4;letter-spacing:-.025em}
 .shell{width:min(1100px,94%)}
 .masthead{background:white;color:var(--ink);padding:17px 0;border-bottom:1px solid var(--line)}
 .masthead .shell,.masthead h1,.top,.bar>div:first-child{display:flex;align-items:center;justify-content:space-between}
@@ -94,7 +94,7 @@ main{padding:28px 0}small{color:var(--accent);font-weight:700;font-size:14px}
 h2,.attention-answer{margin:6px 0 18px;font-size:clamp(23px,3vw,32px);letter-spacing:-.05em}
 .top{gap:12px}.top .controls{flex-shrink:0}
 .cards,.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card,.card:first-child,.panel,.selected-case,.case-browser{border:1px solid var(--line);padding:23px 26px;border-radius:22px;background:white;box-shadow:0 4px 14px #142e3008}
+.card,.card:first-child,.panel,.selected-case,.case-browser{border:1px solid var(--line);padding:23px 26px;border-radius:22px;background:white;box-shadow:0 2px 4px #16333d0a,0 5px 16px #16333d06}
 .card,.bar{--c:#007767;--soft:#e9f3f0;position:relative}
 .card:nth-child(2),.bar:nth-child(2){--c:#657287;--soft:#edf1f4}
 .card .figure{color:var(--ink);font-size:clamp(30px,3.4vw,43px);margin:7px 0}
@@ -112,7 +112,7 @@ h2,.attention-answer{margin:6px 0 18px;font-size:clamp(23px,3vw,32px);letter-spa
 .bar{margin:30px 0;font-size:15px}.bar b{color:var(--c)}.track{margin-top:9px;background:#edf1f7;border-radius:5px}
 .track i,.delta i{display:block;background:var(--c);height:16px;border-radius:4px}
 #relative-answer,.warning{background:#eff9f6;padding:14px;border-radius:10px;color:#19584d}
-select,button{border-color:#d3dfdc;padding:8px 12px}th,.case-metrics div{background:var(--tint);border-color:var(--line)}
+select,button{border-color:#a7babb;padding:8px 12px}th,.case-metrics div{background:var(--tint);border-color:var(--line)}
 .return-block{padding:12px;margin-top:10px}.chosen{background:#f4f9f7;border-radius:10px}
 .delta{display:grid;grid-template-columns:36px 1fr 70px;gap:8px;align-items:center;font-size:14px;margin-top:8px}.delta b{text-align:right}
 .delta div{position:relative;background:linear-gradient(to right,transparent 49.7%,#a7b3c8 49.7% 50.3%,transparent 50.3%);height:26px}
@@ -139,7 +139,7 @@ h2,.attention-answer{margin-bottom:12px}.plots{margin:14px 0}.bar>div:first-chil
 #event-results strong{display:block;font-size:1.25rem}
 :root{--muted:#535e70;--positive:#bd3d2b;--negative:#2157cc}
 main{padding-top:20px}
-.evidence,.count-rule,.card p,.bar,#relative-answer{font-size:16px;line-height:1.6}
+.card p,.bar,#relative-answer{font-size:16px;line-height:1.6}
 .study-tools,.chart-head,.chart-foot,#study-limit,.study-tools label,.chart-foot label{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .study-tools label,.chart-foot label{color:var(--muted);font-weight:600}
 #window-switch{display:flex;padding:3px;background:#edf3f2;border-radius:12px}
@@ -183,7 +183,31 @@ main{padding-top:20px}
 .comparison{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:38px;margin:16px 0 8px}
 .explain h3{font-size:26px;max-width:12em;text-wrap:balance}
 #matched-note{background:var(--tint);color:#13594d;padding:15px;border-radius:14px;font-size:18px;margin:14px 0;font-weight:700}
-#sample-note,#study-rule{font-size:15px;color:var(--muted)}
+/* Keep methodology and caveats secondary to the results. */
+.evidence,.count-rule,#study-rule,#sample-note,#study-limit span,#day-hint,#attention .warning{
+  font-size:13px;
+  line-height:1.55;
+  font-weight:400;
+  color:var(--note);
+  letter-spacing:-.01em;
+}
+#attention .warning{background:none;padding:0;margin:5px 0}
+#attention #period-note{margin-bottom:4px}
+#study-cards .card:first-child{border-color:#8ebdb5}
+.card p,#study-cards .card p{font-size:14px;color:var(--note)}
+#window-switch{background:#dbe5e7;border:1px solid #bccdd0}
+#window-switch [aria-pressed=true]{background:#006e60;color:white}
+#day-grid i,.key i{background:#d8e0e3}
+#day-grid .hit,.key i:first-child{background:#007b6a}
+#event-results div{border-color:#ccd6da;background:#f1f5f6}
+#case-picker button[aria-pressed=true]{border-color:var(--accent)}
+#matched-note,#relative-answer{background:#e4f5ef;color:#104e43}
+@media(min-width:761px){
+  .chart-area{border-left:1px solid #d2dcdf;padding-left:24px}
+}
+@media(max-width:760px){
+  .chart-area{border-top:1px solid #d2dcdf;padding-top:14px}
+}
 #study-rule{max-width:none}
 .chart-area{min-width:0}
 .chart-area .chart-head{font-size:15px;flex-wrap:wrap;gap:6px}
@@ -200,7 +224,7 @@ main{padding-top:20px}
 .loss .block strong{top:100%;bottom:auto}
 #event-select{min-width:0;width:100%;text-overflow:ellipsis}
 #expanded .controls label{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr)}
-#event-results div{background:#f7faf9}
+
 #event-links a{overflow-wrap:anywhere}
 @media(max-width:960px){
 .masthead p{display:none}
@@ -253,7 +277,7 @@ main{padding-top:20px}
 }
 @media(max-width:370px){.study-tools{gap:4px}#window-switch button{padding:8px 4px}.chart-head{flex-wrap:wrap}.masthead nav a{font-size:14px}}
 
-#day-hint{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
+#day-hint{text-align:right;margin-top:4px}
 @media(max-width:760px){
   #day-grid.compact{gap:0}
   #day-grid.compact button{flex:1 1 0;min-width:0;padding-inline:1px}
