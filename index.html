@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script src="research-data.js?v=26" defer></script>
 <script src="dashboard.js?v=27" defer></script>
-<script src="source-timing-data.js?v=27" defer></script>
-<script src="source-timing.js?v=27" defer></script>
+<script src="source-timing-data.js?v=28" defer></script>
+<script src="source-timing.js?v=28" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -135,28 +135,33 @@
     </div>
   </section>
   <section id="timing" aria-labelledby="timing-title" hidden>
-    <div class="top"><div><small>SK하이닉스 · 2024. 12. 7.~2026. 12. 6.</small>
-      <h2 id="timing-title">기사 여러 건이 같은 발표를 다루면 하루로 셌습니다</h2></div>
-      <a href="source-timing.csv" download>전체 출처 CSV 받기</a>
+    <div class="top"><div><small>SK하이닉스 · 2021. 12. 7.~2026. 12. 6.</small>
+      <h2 id="timing-title">뉴스와 주가의 일치율은 기간에 따라 달랐습니다</h2></div>
+      <div class="timing-downloads"><a href="source-timing.csv" download>출처 CSV</a>
+      <a href="source-period-results.csv" download>수익률 CSV</a></div>
     </div>
     <div id="timing-counts" class="cards timing-counts"></div>
     <p class="count-rule" id="timing-coverage"></p>
     <article class="panel timing-compare">
-      <h3>5거래일 뒤 뉴스 방향과 주가 방향이 같았던 날</h3>
-      <div id="timing-comparison" class="timing-comparison"></div>
+      <h3>뉴스 방향과 주가 방향이 같았던 날</h3>
+      <div class="controls timing-settings">
+        <label>비교 시작 <select id="timing-basis"><option value="legacy">발표 날짜 기준</option><option value="timed">확인 시각 기준</option></select></label>
+        <label>보유 기간 <select id="timing-horizon"><option value="one">1거래일</option><option value="five" selected>5거래일</option></select></label>
+      </div>
+      <div id="timing-comparison" class="timing-comparison" aria-live="polite"></div>
       <p class="evidence" id="timing-matched"></p>
-      <p class="evidence">시각 기준은 확인한 출처 중 가장 이른 공개 시각을 사용합니다. 장전은 당일 시가, 장중·장후·휴장일은 이후 첫 거래일 시가부터 셉니다. 실제 최초 공개 시각은 더 빠를 수 있습니다.</p>
+      <p class="evidence">업종 대비는 같은 날의 KODEX 반도체 ETF 수익률을 뺀 값으로 방향을 확인합니다. 날짜 기준은 다음 거래일 시가, 시각 기준은 장전일 때 당일 시가를 사용합니다. 장중·장후·휴장일에는 이후 첫 거래일 시가를 사용합니다.</p>
     </article>
     <article class="panel timing-inspector">
       <h3>발표일별 출처와 보도 시간차</h3>
       <div class="controls">
         <label for="timing-filter">자료 보기</label>
-        <select id="timing-filter"><option value="all">모든 발표일</option><option value="added">이번 추가</option><option value="multiple">여러 출처</option><option value="timed">시각 비교 가능</option><option value="unknown">시각 미확인</option></select>
+        <select id="timing-filter"><option value="all">전체 5년</option><option value="older">이전 3년</option><option value="recent">최근 2년</option><option value="added">추가 수집한 발표일</option><option value="multiple">여러 출처</option><option value="timed">시각 비교 가능</option><option value="unknown">시각 미확인</option></select>
         <label for="timing-event">발표일 선택</label><select id="timing-event"></select>
       </div>
       <div id="timing-event-panel" aria-live="polite"></div>
     </article>
-    <p class="evidence">한국 시간 기준입니다. 여러 독립 사건이 같은 날에 있으면 날짜 기준 결과에는 하루로 남겨 두고, 보도 시간차와 시각 재계산에서는 제외했습니다. 방향 미확정 보도는 출처를 공개하되 수익률 집계에서 제외했습니다.</p>
+    <p class="evidence">출처 중 확인한 가장 이른 시각을 한국 시간으로 표시합니다. 실제 최초 공개는 더 빠를 수 있습니다. 여러 독립 사건을 같은 날짜로 묶은 경우 시간차와 시각 재계산에서 제외했습니다. 방향 미확정 보도는 수익률 집계에서 제외했습니다.</p>
   </section>
 
   <section id="cases" aria-labelledby="cases-title" hidden>

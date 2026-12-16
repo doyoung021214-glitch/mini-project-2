@@ -1,5 +1,1035 @@
 globalThis.sourceTiming = [
   {
+    "date": "2021-12-15",
+    "category": "샘플 공급",
+    "title": "24Gb DDR5 샘플 출하",
+    "sign": 1,
+    "reason": "실제 샘플 제공을 확인했습니다.",
+    "documents": [
+      {
+        "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202112151314320170271",
+        "publisher": "대한경제",
+        "time": "2021-12-15 13:16",
+        "title": "24Gb DDR5 샘플 출하 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, 업계 최초 24Gb DDR5 샘플 출하",
+        "url": "https://news.skhynix.co.kr/skhynix-24gb-ddr5-sample/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2021-12-15 13:16",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2021-12-16",
+      "exit": "2021-12-22",
+      "one": -0.8,
+      "five": 1.6,
+      "exOne": -0.0928,
+      "exFive": 1.2274
+    },
+    "timed": {
+      "entry": "2021-12-16",
+      "exit": "2021-12-22",
+      "one": -0.8,
+      "five": 1.6,
+      "exOne": -0.0928,
+      "exFive": 1.2274
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2021-12-22",
+    "category": "인수 승인",
+    "title": "중국 당국의 인텔 낸드 사업 인수 승인",
+    "sign": 1,
+    "reason": "규제 심사 통과를 확인했습니다. 인수 완료일과 분리해 중복 집계하지 않았습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20211222151900003",
+        "publisher": "연합뉴스",
+        "time": "2021-12-22 17:38",
+        "title": "중국 당국 인텔 낸드 인수 승인 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20211222000765",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 중국 당국의 인텔 낸드 사업 인수 승인",
+        "time": "2021-12-22 18:32",
+        "basis": "KIND 공시 목록 접수 시각",
+        "minutes": 54
+      }
+    ],
+    "first": "2021-12-22 17:38",
+    "phase": "장후",
+    "legacy": {
+      "entry": "2021-12-23",
+      "exit": "2021-12-29",
+      "one": -1.1628,
+      "five": -1.5504,
+      "exOne": -2.2253,
+      "exFive": -3.4172
+    },
+    "timed": {
+      "entry": "2021-12-23",
+      "exit": "2021-12-29",
+      "one": -1.1628,
+      "five": -1.5504,
+      "exOne": -2.2253,
+      "exFive": -3.4172
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2022-06-09",
+    "category": "양산·공급",
+    "title": "HBM3 양산 개시와 엔비디아 공급",
+    "sign": 1,
+    "reason": "양산 시작과 고객 공급 확인을 근거로 삼았습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20220609031900003",
+        "publisher": "연합뉴스",
+        "time": "2022-06-09 08:59",
+        "title": "HBM3 양산과 엔비디아 공급 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, 엔비디아에 ‘HBM3’ D램 공급하며 양산 개시",
+        "url": "https://news.skhynix.co.kr/mass-production-of-hbm3-dram/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2022-06-09 08:59",
+    "phase": "장전",
+    "legacy": {
+      "entry": "2022-06-10",
+      "exit": "2022-06-16",
+      "one": -0.4808,
+      "five": -6.3462,
+      "exOne": -0.1081,
+      "exFive": 1.8259
+    },
+    "timed": {
+      "entry": "2022-06-09",
+      "exit": "2022-06-15",
+      "one": 0.0,
+      "five": -7.2038,
+      "exOne": -0.2274,
+      "exFive": 1.2171
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2022-08-02",
+    "category": "인수 완료",
+    "title": "키파운드리 인수 완료",
+    "sign": 1,
+    "reason": "앞서 발표한 계획의 단순 재보도를 제외하고 완료 발표만 사용했습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20220802103400003",
+        "publisher": "연합뉴스",
+        "time": "2022-08-02 14:32",
+        "title": "키파운드리 인수 완료 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2022-08-02 14:32",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2022-08-03",
+      "exit": "2022-08-09",
+      "one": 0.6192,
+      "five": -1.8576,
+      "exOne": 0.2356,
+      "exFive": -0.6403
+    },
+    "timed": {
+      "entry": "2022-08-03",
+      "exit": "2022-08-09",
+      "one": 0.6192,
+      "five": -1.8576,
+      "exOne": 0.2356,
+      "exFive": -0.6403
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2022-10-08",
+    "category": "수출 규제",
+    "title": "미국의 중국 반도체 장비 수출통제 발표",
+    "sign": -1,
+    "reason": "중국 생산시설 장비 반입에 미국의 통제가 적용되는 제도 변화입니다. 실제 생산 중단을 뜻하지 않습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20221008019851003",
+        "publisher": "연합뉴스",
+        "time": "2022-10-08 17:39",
+        "title": "미국 수출통제와 국내 기업 대응",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2022-10-08 17:39",
+    "phase": "휴장일",
+    "legacy": {
+      "entry": "2022-10-11",
+      "exit": "2022-10-17",
+      "one": 0.5574,
+      "five": 6.1315,
+      "exOne": 0.6354,
+      "exFive": 3.4781
+    },
+    "timed": {
+      "entry": "2022-10-11",
+      "exit": "2022-10-17",
+      "one": 0.5574,
+      "five": 6.1315,
+      "exOne": 0.6354,
+      "exFive": 3.4781
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2022-10-12",
+    "category": "규제 완화",
+    "title": "중국 공장 장비 수출통제 1년 유예 확인",
+    "sign": 1,
+    "reason": "앞서 발표된 규제에 대한 별도의 유예 결정입니다. 두 발표 뒤 5일 구간은 겹칠 수 있습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20221012088953071",
+        "publisher": "연합뉴스",
+        "time": "2022-10-12 13:03",
+        "title": "장비 수출통제 1년 유예 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2022-10-12 13:03",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2022-10-13",
+      "exit": "2022-10-19",
+      "one": 1.606,
+      "five": -0.5353,
+      "exOne": 2.2687,
+      "exFive": -0.7117
+    },
+    "timed": {
+      "entry": "2022-10-13",
+      "exit": "2022-10-19",
+      "one": 1.606,
+      "five": -0.5353,
+      "exOne": 2.2687,
+      "exFive": -0.7117
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2022-10-26",
+    "category": "투자 축소",
+    "title": "다음 해 설비 투자 50% 이상 축소 발표",
+    "sign": -1,
+    "reason": "실적 의무 공시와 같은 날 경영진이 구체적 투자 축소를 발표했습니다. 실적 영향은 분리할 수 없습니다.",
+    "documents": [
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20221026000005",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 다음 해 설비 투자 50% 이상 축소 발표",
+        "time": "2022-10-26 08:07",
+        "basis": "KIND 실적 공시 시각 · 투자 축소 보도와 구분",
+        "context": true,
+        "minutes": null
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20221026022452527",
+        "publisher": "연합뉴스",
+        "time": "2022-10-26 08:31",
+        "title": "실적 발표와 내년 투자 축소 종합",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20221026078051003",
+        "publisher": "연합뉴스",
+        "time": "2022-10-26 14:48",
+        "title": "투자 축소 관련 컨퍼런스콜 후속",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 377
+      }
+    ],
+    "first": "2022-10-26 08:31",
+    "phase": "장전",
+    "legacy": {
+      "entry": "2022-10-27",
+      "exit": "2022-11-02",
+      "one": -5.3628,
+      "five": -11.1462,
+      "exOne": -3.9852,
+      "exFive": -6.1936
+    },
+    "timed": {
+      "entry": "2022-10-26",
+      "exit": "2022-11-01",
+      "one": 0.6431,
+      "five": -10.075,
+      "exOne": 1.1056,
+      "exFive": -5.8455
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-01-10",
+    "category": "내부 공정",
+    "title": "웨이퍼 공정 예측 AI 양산 적용",
+    "sign": 0,
+    "reason": "자체 공정 개선으로 확인했지만 고객 계약·공급 이정표와 성격이 달라 방향 계산에서 제외했습니다.",
+    "documents": [
+      {
+        "title": "SK하이닉스, 웨이퍼 제조 공정 결과 예측하는 AI 솔루션 ‘Panoptes VM’ 도입, 양산 적용",
+        "url": "https://news.skhynix.co.kr/panoptes_vm/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": null,
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-01-12",
+    "category": "고객 인증",
+    "title": "서버 DDR5 메모리 인텔 호환성 인증",
+    "sign": 1,
+    "reason": "특정 고객 플랫폼 인증 완료를 확인했습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20230112054500003",
+        "publisher": "연합뉴스",
+        "time": "2023-01-12 10:36",
+        "title": "서버 DDR5 인텔 인증 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, “서버용 메모리 신시장 개척”… 최신형 서버 D램 DDR5로 세계 최초 인텔 인증 획득",
+        "url": "https://news.skhynix.co.kr/sk-hynix-ddr5-intel-certification/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2023-01-12 10:36",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2023-01-13",
+      "exit": "2023-01-19",
+      "one": -1.2673,
+      "five": -1.4977,
+      "exOne": -0.7207,
+      "exFive": -1.1571
+    },
+    "timed": {
+      "entry": "2023-01-13",
+      "exit": "2023-01-19",
+      "one": -1.2673,
+      "five": -1.4977,
+      "exOne": -0.7207,
+      "exFive": -1.1571
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-02-01",
+    "category": "이전 발표 반복",
+    "title": "투자 축소 계획 재확인",
+    "sign": 0,
+    "reason": "2022년 10월에 공개한 50% 이상 축소 계획을 반복해 중복 진입하지 않았습니다.",
+    "documents": [
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230201000006",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 투자 축소 계획 재확인",
+        "time": "2023-02-01 07:43",
+        "basis": "KIND 공시 목록 접수 시각",
+        "minutes": 0
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20230201063551003",
+        "publisher": "연합뉴스",
+        "time": "2023-02-01 11:43",
+        "title": "투자 축소 재확인 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 240
+      }
+    ],
+    "first": "2023-02-01 07:43",
+    "phase": "장전",
+    "legacy": null,
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-02-03",
+    "category": "신용 전망",
+    "title": "S&P 신용등급 전망 부정적 하향",
+    "sign": -1,
+    "reason": "등급 자체의 강등과 구분해 전망 하향 사실만 사용했습니다.",
+    "documents": [
+      {
+        "title": "S&P 신용등급 전망 부정적 하향",
+        "url": "https://www.yna.co.kr/view/AKR20230203117300002",
+        "time": null,
+        "publisher": "연합뉴스",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": {
+      "entry": "2023-02-06",
+      "exit": "2023-02-10",
+      "one": -2.5164,
+      "five": 2.2976,
+      "exOne": -1.4647,
+      "exFive": -0.4361
+    },
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-03-29",
+    "category": "신용 전망",
+    "title": "무디스 신용등급 전망 부정적 하향",
+    "sign": -1,
+    "reason": "다른 신용평가사의 후속 결정입니다.",
+    "documents": [
+      {
+        "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1572329",
+        "publisher": "EBN",
+        "time": "2023-03-29 15:22",
+        "title": "무디스 전망 하향 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2023-03-29 15:22",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2023-03-30",
+      "exit": "2023-04-05",
+      "one": -1.2236,
+      "five": -5.8954,
+      "exOne": -0.8151,
+      "exFive": -3.1278
+    },
+    "timed": {
+      "entry": "2023-03-30",
+      "exit": "2023-04-05",
+      "one": -1.2236,
+      "five": -5.8954,
+      "exOne": -0.8151,
+      "exFive": -3.1278
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-04-03",
+    "category": "자금 조달",
+    "title": "교환사채 발행 결정",
+    "sign": 0,
+    "reason": "조달 이점과 재무 부담이 함께 있어 방향을 지정하지 않았습니다.",
+    "documents": [
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230403000789",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 교환사채 발행 결정",
+        "time": "2023-04-03 17:02",
+        "basis": "KIND 공시 목록 접수 시각",
+        "minutes": 0
+      }
+    ],
+    "first": "2023-04-03 17:02",
+    "phase": "장후",
+    "legacy": null,
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-05-30",
+    "category": "호환성 검증",
+    "title": "1b DDR5 인텔 호환성 검증 착수",
+    "sign": 0,
+    "reason": "검증 개시는 인증 완료와 달라 방향 계산에서 제외했습니다.",
+    "documents": [
+      {
+        "title": "SK하이닉스 10나노급 5세대 DDR5, 세계 최초로 데이터센터 호환성 검증 돌입",
+        "url": "https://news.skhynix.co.kr/skhynix-1b-ddr5-certification/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": null,
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-06-08",
+    "category": "양산 개시",
+    "title": "238단 4D 낸드 양산 돌입",
+    "sign": 1,
+    "reason": "양산 시작을 확인했습니다. 모바일 고객 인증은 당시 진행 중이었습니다.",
+    "documents": [
+      {
+        "title": "SK하이닉스, 세계 최고층 238단 4D 낸드 양산 돌입",
+        "url": "https://news.skhynix.co.kr/238-4d-nand-mass-production/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": {
+      "entry": "2023-06-09",
+      "exit": "2023-06-15",
+      "one": 4.6238,
+      "five": 7.8876,
+      "exOne": 2.0666,
+      "exFive": 2.3041
+    },
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-08-11",
+    "category": "양산 개시",
+    "title": "24GB LPDDR5X D램 양산 개시",
+    "sign": 1,
+    "reason": "고용량 모바일 D램의 양산 이정표를 확인했습니다.",
+    "documents": [
+      {
+        "title": "SK하이닉스, 세계 최고 용량 LPDDR5X D램 양산",
+        "url": "https://news.skhynix.co.kr/mass-production-of-lpddr5x/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": {
+      "entry": "2023-08-14",
+      "exit": "2023-08-21",
+      "one": 0.2618,
+      "five": 1.5707,
+      "exOne": 0.6609,
+      "exFive": -1.2201
+    },
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-08-21",
+    "category": "샘플 공급",
+    "title": "HBM3E 고객 샘플 공급",
+    "sign": 1,
+    "reason": "실제 고객 샘플 제공을 확인했습니다. 양산은 별도 사건입니다.",
+    "documents": [
+      {
+        "title": "SK하이닉스, 세계 최고 사양 ‘HBM3E’ 개발, 고객사에 샘플 공급해 성능 검증 진행",
+        "url": "https://news.skhynix.co.kr/developed-hbm3e-dram/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      },
+      {
+        "url": "https://www.newsis.com/view/NISX20230821_0002420057",
+        "publisher": "뉴시스",
+        "time": null,
+        "title": "HBM3E 개발과 고객 샘플 보도",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": {
+      "entry": "2023-08-22",
+      "exit": "2023-08-28",
+      "one": -2.9167,
+      "five": -3.4167,
+      "exOne": 0.4645,
+      "exFive": 0.8196
+    },
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2023-10-09",
+    "category": "규제 완화",
+    "title": "미국의 중국 공장 반도체 장비 반입 허용",
+    "sign": 1,
+    "reason": "일시 유예와 다른 장비 반입 정책 변화가 확인됐습니다. 첨단 장비 통제는 남아 있습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20231009049700003",
+        "publisher": "연합뉴스",
+        "time": "2023-10-09 17:14",
+        "title": "중국 공장 장비 반입 허용 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20231013170852071",
+        "publisher": "연합뉴스",
+        "time": "2023-10-14 06:13",
+        "title": "미국 당국의 반입 허용 범위 후속",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 6539
+      }
+    ],
+    "first": "2023-10-09 17:14",
+    "phase": "휴장일",
+    "legacy": {
+      "entry": "2023-10-10",
+      "exit": "2023-10-16",
+      "one": -2.6873,
+      "five": 1.0586,
+      "exOne": -0.3493,
+      "exFive": -0.3114
+    },
+    "timed": {
+      "entry": "2023-10-10",
+      "exit": "2023-10-16",
+      "one": -2.6873,
+      "five": 1.0586,
+      "exOne": -0.3493,
+      "exFive": -0.3114
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-03-19",
+    "category": "양산·공급",
+    "title": "HBM3E 8단 제품 양산·납품",
+    "sign": 1,
+    "reason": "2023년 샘플 제공과 구분되는 양산 및 고객 납품입니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240319056151003",
+        "publisher": "연합뉴스",
+        "time": "2024-03-19 11:15",
+        "title": "HBM3E 양산과 납품 시작 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, 초고성능 AI 메모리 ‘HBM3E’ 세계 최초로 본격 양산해 고객 납품 시작",
+        "url": "https://news.skhynix.co.kr/hbm3e-production-3/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2024-03-19 11:15",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2024-03-20",
+      "exit": "2024-03-26",
+      "one": -2.3096,
+      "five": 10.2372,
+      "exOne": -2.3758,
+      "exFive": 5.4381
+    },
+    "timed": {
+      "entry": "2024-03-20",
+      "exit": "2024-03-26",
+      "one": -2.3096,
+      "five": 10.2372,
+      "exOne": -2.3758,
+      "exFive": 5.4381
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-04-24",
+    "category": "시설 투자",
+    "title": "청주 M15X D램 생산기지 투자 확정",
+    "sign": 1,
+    "reason": "새 생산 기반에 대한 이사회 결정을 확인했습니다. 투자 비용과 실제 수익은 별개입니다.",
+    "documents": [
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240424000596",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 청주 M15X D램 생산기지 투자 확정",
+        "time": "2024-04-24 17:08",
+        "basis": "KIND 공시 목록 접수 시각",
+        "minutes": 0
+      },
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240424144900003",
+        "publisher": "연합뉴스",
+        "time": "2024-04-24 17:39",
+        "title": "청주 M15X 투자 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 31
+      }
+    ],
+    "first": "2024-04-24 17:08",
+    "phase": "장후",
+    "legacy": {
+      "entry": "2024-04-25",
+      "exit": "2024-05-02",
+      "one": -1.8412,
+      "five": -0.1151,
+      "exOne": -1.3601,
+      "exFive": -1.2586
+    },
+    "timed": {
+      "entry": "2024-04-25",
+      "exit": "2024-05-02",
+      "one": -1.8412,
+      "five": -0.1151,
+      "exOne": -1.3601,
+      "exFive": -1.2586
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-07-26",
+    "category": "시설 투자",
+    "title": "용인 클러스터 첫 생산시설 9.4조 원 투자 승인",
+    "sign": 1,
+    "reason": "시설 투자 결정과 실제 가동을 구분했습니다.",
+    "documents": [
+      {
+        "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240726000615",
+        "publisher": "한국거래소 KIND",
+        "title": "한국거래소 공시 · 용인 클러스터 첫 생산시설 9.4조 원 투자 승인",
+        "time": "2024-07-26 16:24",
+        "basis": "KIND 공시 목록 접수 시각",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스 용인 반도체 클러스터 투자 계획 이사회 승인",
+        "url": "https://news.skhynix.co.kr/yongin-cluster-invest-9-4-trillion-won/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2024-07-26 16:24",
+    "phase": "장후",
+    "legacy": {
+      "entry": "2024-07-29",
+      "exit": "2024-08-02",
+      "one": 0.3077,
+      "five": -11.1795,
+      "exOne": 0.4745,
+      "exFive": -3.5726
+    },
+    "timed": {
+      "entry": "2024-07-29",
+      "exit": "2024-08-02",
+      "one": 0.3077,
+      "five": -11.1795,
+      "exOne": 0.4745,
+      "exFive": -3.5726
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-08-06",
+    "category": "정부 지원",
+    "title": "미국 인디애나 공장 보조금 예비 합의 보도",
+    "sign": 0,
+    "reason": "예비 합의로 확인돼 방향 계산에서 제외했습니다. 최종 지원 결정은 최근 2년 자료에 있습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240806145353009",
+        "publisher": "연합뉴스",
+        "time": null,
+        "title": "미국 인디애나 공장 예비 합의 보도",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": null,
+    "phase": "시각 미확인",
+    "legacy": null,
+    "timed": null,
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-08-07",
+    "category": "신용등급",
+    "title": "S&P 신용등급 BBB로 상향",
+    "sign": 1,
+    "reason": "등급 자체의 상향을 확인했습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240807156100008",
+        "publisher": "연합뉴스",
+        "time": "2024-08-07 20:27",
+        "title": "S&P 등급 상향 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2024-08-07 20:27",
+    "phase": "장후",
+    "legacy": {
+      "entry": "2024-08-08",
+      "exit": "2024-08-14",
+      "one": 0.492,
+      "five": 14.8216,
+      "exOne": -0.9933,
+      "exFive": 4.0317
+    },
+    "timed": {
+      "entry": "2024-08-08",
+      "exit": "2024-08-14",
+      "one": 0.492,
+      "five": 14.8216,
+      "exOne": -0.9933,
+      "exFive": 4.0317
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-08-14",
+    "category": "신용 전망",
+    "title": "무디스 신용등급 전망 안정적으로 상향",
+    "sign": 1,
+    "reason": "등급 자체는 유지됐고 전망 상향을 확인했습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240814128600008",
+        "publisher": "연합뉴스",
+        "time": "2024-08-14 16:32",
+        "title": "무디스 전망 상향 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      }
+    ],
+    "first": "2024-08-14 16:32",
+    "phase": "장후",
+    "legacy": {
+      "entry": "2024-08-16",
+      "exit": "2024-08-22",
+      "one": 1.8878,
+      "five": -2.5,
+      "exOne": 0.9485,
+      "exFive": 0.0423
+    },
+    "timed": {
+      "entry": "2024-08-16",
+      "exit": "2024-08-22",
+      "one": 1.8878,
+      "five": -2.5,
+      "exOne": 0.9485,
+      "exFive": 0.0423
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-09-26",
+    "category": "양산 개시",
+    "title": "12단 적층 HBM3E 양산 돌입",
+    "sign": 1,
+    "reason": "8단 제품 양산과 구분되는 신규 이정표입니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20240926057200003",
+        "publisher": "연합뉴스",
+        "time": "2024-09-26 10:05",
+        "title": "12단 HBM3E 양산 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, 세계 최초 ‘12단 적층 HBM3E’ 양산 돌입",
+        "url": "https://news.skhynix.co.kr/12hi-hbm3e-production/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2024-09-26 10:05",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2024-09-27",
+      "exit": "2024-10-07",
+      "one": -1.9733,
+      "five": -1.3867,
+      "exOne": -1.1776,
+      "exFive": -0.4115
+    },
+    "timed": {
+      "entry": "2024-09-27",
+      "exit": "2024-10-07",
+      "one": -1.9733,
+      "five": -1.3867,
+      "exOne": -1.1776,
+      "exFive": -0.4115
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-11-21",
+    "category": "양산 개시",
+    "title": "321단 4D 낸드 양산 돌입",
+    "sign": 1,
+    "reason": "321단 양산 개시를 확인했습니다. 다음 해 QLC 제품 양산과 구분했습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20241121038700003",
+        "publisher": "연합뉴스",
+        "time": "2024-11-21 09:10",
+        "title": "321단 낸드 양산 보도",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "SK하이닉스, 세계 최고층 321단 낸드 양산 돌입",
+        "url": "https://news.skhynix.co.kr/mass-production-of-321-layer-nand/",
+        "time": null,
+        "publisher": "SK하이닉스 뉴스룸",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2024-11-21 09:10",
+    "phase": "장중",
+    "legacy": {
+      "entry": "2024-11-22",
+      "exit": "2024-11-28",
+      "one": 2.9121,
+      "five": -6.1736,
+      "exOne": 1.6502,
+      "exFive": -3.4691
+    },
+    "timed": {
+      "entry": "2024-11-22",
+      "exit": "2024-11-28",
+      "one": 2.9121,
+      "five": -6.1736,
+      "exOne": 1.6502,
+      "exFive": -3.4691
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
+    "date": "2024-12-02",
+    "category": "수출 규제",
+    "title": "미국의 HBM 대중국 수출통제 공개",
+    "sign": -1,
+    "reason": "규제 발표 날짜는 미국 원문 기준입니다. 국내 기사 송고가 자정을 넘겼으며, 국내 첫 시가에 적용하는 규칙을 따랐습니다.",
+    "documents": [
+      {
+        "url": "https://www.yna.co.kr/view/AKR20241202153852071",
+        "publisher": "연합뉴스",
+        "time": "2024-12-03 01:02",
+        "title": "미국 HBM 수출통제 발표 종합",
+        "basis": "기사 입력·송고 원문",
+        "minutes": 0
+      },
+      {
+        "title": "미국의 HBM 대중국 수출통제 공개",
+        "url": "https://media.bis.gov/sites/default/files/documents/FINAL%20DOC%20Nat%20Sec%20Action%20Rls%20Dec%202%2024.pdf",
+        "time": null,
+        "publisher": "미국 상무부 BIS",
+        "basis": "시각 미확인",
+        "minutes": null
+      },
+      {
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/169879/view",
+        "publisher": "산업통상부",
+        "time": null,
+        "title": "미국 HBM 수출통제 공식 참고자료",
+        "basis": "시각 미확인",
+        "minutes": null
+      }
+    ],
+    "first": "2024-12-03 01:02",
+    "phase": "장전",
+    "legacy": {
+      "entry": "2024-12-03",
+      "exit": "2024-12-09",
+      "one": 3.5804,
+      "five": 6.093,
+      "exOne": 0.9608,
+      "exFive": 6.2939
+    },
+    "timed": {
+      "entry": "2024-12-03",
+      "exit": "2024-12-09",
+      "one": 3.5804,
+      "five": 6.093,
+      "exOne": 0.9608,
+      "exFive": 6.2939
+    },
+    "added": true,
+    "period": "older"
+  },
+  {
     "date": "2024-12-19",
     "category": "정부 지원",
     "title": "미 상무부, 인디애나 공장에 최대 4억 5,800만 달러 지원 확정",
@@ -21,15 +1051,20 @@ globalThis.sourceTiming = [
       "entry": "2024-12-20",
       "exit": "2024-12-27",
       "one": -3.2165,
-      "five": 0.2298
+      "five": 0.2298,
+      "exOne": -0.5205,
+      "exFive": 0.2298
     },
     "legacy": {
       "entry": "2024-12-20",
       "exit": "2024-12-27",
       "one": -3.216542,
-      "five": 0.229753
+      "five": 0.229753,
+      "exOne": -0.5206,
+      "exFive": 0.2298
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-03-19",
@@ -61,15 +1096,20 @@ globalThis.sourceTiming = [
       "entry": "2025-03-20",
       "exit": "2025-03-26",
       "one": 1.4493,
-      "five": 3.3816
+      "five": 3.3816,
+      "exOne": 0.9078,
+      "exFive": 4.0799
     },
     "legacy": {
       "entry": "2025-03-20",
       "exit": "2025-03-26",
       "one": 1.449275,
-      "five": 3.381643
+      "five": 3.381643,
+      "exOne": 0.9078,
+      "exFive": 4.08
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-04-23",
@@ -93,15 +1133,20 @@ globalThis.sourceTiming = [
       "entry": "2025-04-23",
       "exit": "2025-04-29",
       "one": 1.0609,
-      "five": 0.9492
+      "five": 0.9492,
+      "exOne": -1.0924,
+      "exFive": 0.6213
     },
     "legacy": {
       "entry": "2025-04-24",
       "exit": "2025-04-30",
       "one": -2.461707,
-      "five": -2.899344
+      "five": -2.899344,
+      "exOne": -0.3905,
+      "exFive": 1.0428
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-08-25",
@@ -133,15 +1178,20 @@ globalThis.sourceTiming = [
       "entry": "2025-08-25",
       "exit": "2025-08-29",
       "one": 1.3672,
-      "five": 5.0781
+      "five": 5.0781,
+      "exOne": 0.8498,
+      "exFive": 2.8725
     },
     "legacy": {
       "entry": "2025-08-26",
       "exit": "2025-09-01",
       "one": 0.770713,
-      "five": -1.348748
+      "five": -1.348748,
+      "exOne": 0.038,
+      "exFive": 0.1574
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-08-28",
@@ -165,15 +1215,20 @@ globalThis.sourceTiming = [
       "entry": "2025-08-28",
       "exit": "2025-09-03",
       "one": 5.7087,
-      "five": 3.3465
+      "five": 3.3465,
+      "exOne": 3.8317,
+      "exFive": 3.0337
     },
     "legacy": {
       "entry": "2025-08-29",
       "exit": "2025-09-04",
       "one": 0.373134,
-      "five": -0.932836
+      "five": -0.932836,
+      "exOne": 0.1863,
+      "exFive": -0.3456
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-08-30",
@@ -198,9 +1253,12 @@ globalThis.sourceTiming = [
       "entry": "2025-09-01",
       "exit": "2025-09-05",
       "one": -1.348748,
-      "five": 5.39499
+      "five": 5.39499,
+      "exOne": -0.2722,
+      "exFive": 2.8602
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-09-11",
@@ -224,15 +1282,20 @@ globalThis.sourceTiming = [
       "entry": "2025-09-11",
       "exit": "2025-09-17",
       "one": -0.9677,
-      "five": 7.5806
+      "five": 7.5806,
+      "exOne": -0.6137,
+      "exFive": 1.941
     },
     "legacy": {
       "entry": "2025-09-12",
       "exit": "2025-09-18",
       "one": 2.018634,
-      "five": 9.627329
+      "five": 9.627329,
+      "exOne": 0.6808,
+      "exFive": 1.2749
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-09-12",
@@ -272,15 +1335,20 @@ globalThis.sourceTiming = [
       "entry": "2025-09-12",
       "exit": "2025-09-18",
       "one": 2.0186,
-      "five": 9.6273
+      "five": 9.6273,
+      "exOne": 0.6808,
+      "exFive": 1.2749
     },
     "legacy": {
       "entry": "2025-09-15",
       "exit": "2025-09-19",
       "one": -2.503682,
-      "five": 3.976436
+      "five": 3.976436,
+      "exOne": -2.3171,
+      "exFive": -1.3051
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-11-26",
@@ -313,9 +1381,12 @@ globalThis.sourceTiming = [
       "entry": "2025-11-27",
       "exit": "2025-12-03",
       "one": 1.682243,
-      "five": 3.17757
+      "five": 3.17757,
+      "exOne": 1.5474,
+      "exFive": -0.2193
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-12-12",
@@ -340,9 +1411,12 @@ globalThis.sourceTiming = [
       "entry": "2025-12-15",
       "exit": "2025-12-19",
       "one": 3.551402,
-      "five": 2.242991
+      "five": 2.242991,
+      "exOne": 2.3882,
+      "exFive": 2.5135
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2025-12-18",
@@ -366,15 +1440,20 @@ globalThis.sourceTiming = [
       "entry": "2025-12-18",
       "exit": "2025-12-24",
       "one": 2.6022,
-      "five": 9.2937
+      "five": 9.2937,
+      "exOne": 1.3638,
+      "exFive": 4.0305
     },
     "legacy": {
       "entry": "2025-12-19",
       "exit": "2025-12-26",
       "one": -3.866432,
-      "five": 5.272408
+      "five": 5.272408,
+      "exOne": -1.8292,
+      "exFive": -0.1749
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-01-14",
@@ -406,15 +1485,20 @@ globalThis.sourceTiming = [
       "entry": "2026-01-15",
       "exit": "2026-01-21",
       "one": 2.3224,
-      "five": 1.0929
+      "five": 1.0929,
+      "exOne": 0.1027,
+      "exFive": -0.4874
     },
     "legacy": {
       "entry": "2026-01-15",
       "exit": "2026-01-21",
       "one": 2.3224,
-      "five": 1.0929
+      "five": 1.0929,
+      "exOne": 0.1027,
+      "exFive": -0.4874
     },
-    "added": true
+    "added": true,
+    "period": "recent"
   },
   {
     "date": "2026-01-28",
@@ -438,15 +1522,20 @@ globalThis.sourceTiming = [
       "entry": "2026-01-29",
       "exit": "2026-02-04",
       "one": -2.0478,
-      "five": 2.3891
+      "five": 2.3891,
+      "exOne": 0.4348,
+      "exFive": 0.326
     },
     "legacy": {
       "entry": "2026-01-29",
       "exit": "2026-02-04",
       "one": -2.047782,
-      "five": 2.389078
+      "five": 2.389078,
+      "exOne": 0.4348,
+      "exFive": 0.326
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-02-05",
@@ -471,9 +1560,12 @@ globalThis.sourceTiming = [
       "entry": "2026-02-06",
       "exit": "2026-02-12",
       "one": 4.223602,
-      "five": 10.310559
+      "five": 10.310559,
+      "exOne": 0.9196,
+      "exFive": 0.9126
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-03-26",
@@ -498,9 +1590,12 @@ globalThis.sourceTiming = [
       "entry": "2026-03-27",
       "exit": "2026-04-02",
       "one": 3.595506,
-      "five": -6.741573
+      "five": -6.741573,
+      "exOne": 2.7876,
+      "exFive": -1.9045
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-04-08",
@@ -524,15 +1619,20 @@ globalThis.sourceTiming = [
       "entry": "2026-04-09",
       "exit": "2026-04-15",
       "one": -1.6749,
-      "five": 11.9212
+      "five": 11.9212,
+      "exOne": -1.1809,
+      "exFive": 5.6412
     },
     "legacy": {
       "entry": "2026-04-09",
       "exit": "2026-04-15",
       "one": -1.674877,
-      "five": 11.921182
+      "five": 11.921182,
+      "exOne": -1.1809,
+      "exFive": 5.6412
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-04-20",
@@ -556,15 +1656,20 @@ globalThis.sourceTiming = [
       "entry": "2026-04-20",
       "exit": "2026-04-24",
       "one": 1.5679,
-      "five": 6.446
+      "five": 6.446,
+      "exOne": -0.2437,
+      "exFive": -1.8828
     },
     "legacy": {
       "entry": "2026-04-21",
       "exit": "2026-04-27",
       "one": 2.341137,
-      "five": 8.026756
+      "five": 8.026756,
+      "exOne": 0.3842,
+      "exFive": -2.4761
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-04-30",
@@ -596,15 +1701,20 @@ globalThis.sourceTiming = [
       "entry": "2026-05-04",
       "exit": "2026-05-11",
       "one": 8.0657,
-      "five": 40.4033
+      "five": 40.4033,
+      "exOne": 5.0045,
+      "exFive": 19.4688
     },
     "legacy": {
       "entry": "2026-05-04",
       "exit": "2026-05-11",
       "one": 8.065721,
-      "five": 40.403286
+      "five": 40.403286,
+      "exOne": 5.0045,
+      "exFive": 19.4687
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-01",
@@ -652,15 +1762,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-02",
       "exit": "2026-06-09",
       "one": -0.6734,
-      "five": -6.7761
+      "five": -6.7761,
+      "exOne": 0.4727,
+      "exFive": -2.4479
     },
     "legacy": {
       "entry": "2026-06-02",
       "exit": "2026-06-09",
       "one": -0.673401,
-      "five": -6.776094
+      "five": -6.776094,
+      "exOne": 0.4727,
+      "exFive": -2.4479
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-08",
@@ -684,15 +1799,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-09",
       "exit": "2026-06-15",
       "one": 8.0488,
-      "five": 11.6098
+      "five": 11.6098,
+      "exOne": 2.3155,
+      "exFive": -3.7569
     },
     "legacy": {
       "entry": "2026-06-09",
       "exit": "2026-06-15",
       "one": 8.0488,
-      "five": 11.6098
+      "five": 11.6098,
+      "exOne": 2.3155,
+      "exFive": -3.7569
     },
-    "added": true
+    "added": true,
+    "period": "recent"
   },
   {
     "date": "2026-06-10",
@@ -725,9 +1845,12 @@ globalThis.sourceTiming = [
       "entry": "2026-06-11",
       "exit": "2026-06-17",
       "one": 6.379747,
-      "five": 27.64557
+      "five": 27.64557,
+      "exOne": -1.1398,
+      "exFive": 7.9076
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-12",
@@ -759,15 +1882,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-15",
       "exit": "2026-06-19",
       "one": 0.219,
-      "five": 21.0688
+      "five": 21.0688,
+      "exOne": 1.5841,
+      "exFive": 17.894
     },
     "legacy": {
       "entry": "2026-06-15",
       "exit": "2026-06-19",
       "one": 0.21901,
-      "five": 21.068769
+      "five": 21.068769,
+      "exOne": 1.5841,
+      "exFive": 17.894
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-18",
@@ -799,15 +1927,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-18",
       "exit": "2026-06-24",
       "one": 5.0469,
-      "five": 0.939
+      "five": 0.939,
+      "exOne": 1.7119,
+      "exFive": 3.8664
     },
     "legacy": {
       "entry": "2026-06-19",
       "exit": "2026-06-25",
       "one": -2.124646,
-      "five": 3.293201
+      "five": 3.293201,
+      "exOne": 0.5842,
+      "exFive": 5.3732
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-26",
@@ -831,15 +1964,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-29",
       "exit": "2026-07-03",
       "one": -0.3035,
-      "five": -8.0046
+      "five": -8.0046,
+      "exOne": 0.5176,
+      "exFive": -0.216
     },
     "legacy": {
       "entry": "2026-06-29",
       "exit": "2026-07-03",
       "one": -0.30349,
-      "five": -8.004552
+      "five": -8.004552,
+      "exOne": 0.5176,
+      "exFive": -0.2159
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-06-29",
@@ -863,15 +2001,20 @@ globalThis.sourceTiming = [
       "entry": "2026-06-30",
       "exit": "2026-07-06",
       "one": 1.6104,
-      "five": -10.161
+      "five": -10.161,
+      "exOne": -0.9317,
+      "exFive": -0.9148
     },
     "legacy": {
       "entry": "2026-06-30",
       "exit": "2026-07-06",
       "one": 1.610429,
-      "five": -10.161043
+      "five": -10.161043,
+      "exOne": -0.9317,
+      "exFive": -0.9148
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-07-29",
@@ -895,15 +2038,20 @@ globalThis.sourceTiming = [
       "entry": "2026-07-30",
       "exit": "2026-08-05",
       "one": -2.8655,
-      "five": 22.5569
+      "five": 22.5569,
+      "exOne": -0.6984,
+      "exFive": -2.1533
     },
     "legacy": {
       "entry": "2026-07-30",
       "exit": "2026-08-05",
       "one": -2.8655,
-      "five": 22.5569
+      "five": 22.5569,
+      "exOne": -0.6984,
+      "exFive": -2.1533
     },
-    "added": true
+    "added": true,
+    "period": "recent"
   },
   {
     "date": "2026-08-03",
@@ -928,9 +2076,12 @@ globalThis.sourceTiming = [
       "entry": "2026-08-04",
       "exit": "2026-08-10",
       "one": -2.654321,
-      "five": -12.345679
+      "five": -12.345679,
+      "exOne": -2.6194,
+      "exFive": -9.7917
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-08-04",
@@ -955,9 +2106,12 @@ globalThis.sourceTiming = [
       "entry": "2026-08-05",
       "exit": "2026-08-11",
       "one": -1.476669,
-      "five": -15.829888
+      "five": -15.829888,
+      "exOne": 0.1909,
+      "exFive": -9.839
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-08-19",
@@ -1005,15 +2159,20 @@ globalThis.sourceTiming = [
       "entry": "2026-08-20",
       "exit": "2026-08-26",
       "one": 4.8357,
-      "five": 4.6497
+      "five": 4.6497,
+      "exOne": 1.3754,
+      "exFive": 3.119
     },
     "legacy": {
       "entry": "2026-08-20",
       "exit": "2026-08-26",
       "one": 4.83571,
-      "five": 4.649721
+      "five": 4.649721,
+      "exOne": 1.3754,
+      "exFive": 3.119
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-09-20",
@@ -1038,9 +2197,12 @@ globalThis.sourceTiming = [
       "entry": "2026-09-21",
       "exit": "2026-09-29",
       "one": -0.213675,
-      "five": -5.715812
+      "five": -5.715812,
+      "exOne": -2.9443,
+      "exFive": -12.9354
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-09-28",
@@ -1064,15 +2226,20 @@ globalThis.sourceTiming = [
       "entry": "2026-09-29",
       "exit": "2026-10-06",
       "one": 0.5698,
-      "five": 1.0256
+      "five": 1.0256,
+      "exOne": -3.6035,
+      "exFive": -10.4537
     },
     "legacy": {
       "entry": "2026-09-29",
       "exit": "2026-10-06",
       "one": 0.569801,
-      "five": 1.025641
+      "five": 1.025641,
+      "exOne": -3.6035,
+      "exFive": -10.4536
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-10-08",
@@ -1097,9 +2264,12 @@ globalThis.sourceTiming = [
       "entry": "2026-10-12",
       "exit": "2026-10-16",
       "one": -2.134146,
-      "five": -22.439024
+      "five": -22.439024,
+      "exOne": 0.2457,
+      "exFive": -4.1454
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-10-23",
@@ -1123,15 +2293,20 @@ globalThis.sourceTiming = [
       "entry": "2026-10-23",
       "exit": "2026-10-29",
       "one": 6.4167,
-      "five": 27.1667
+      "five": 27.1667,
+      "exOne": 3.445,
+      "exFive": 17.8974
     },
     "legacy": {
       "entry": "2026-10-26",
       "exit": "2026-10-30",
       "one": -0.312744,
-      "five": 10.867866
+      "five": 10.867866,
+      "exOne": 2.0087,
+      "exFive": 9.7166
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-10-28",
@@ -1155,15 +2330,20 @@ globalThis.sourceTiming = [
       "entry": "2026-10-28",
       "exit": "2026-11-03",
       "one": 6.9784,
-      "five": 0.5755
+      "five": 0.5755,
+      "exOne": 2.3555,
+      "exFive": 8.5649
     },
     "legacy": {
       "entry": "2026-10-29",
       "exit": "2026-11-04",
       "one": 0.99272,
-      "five": -7.610854
+      "five": -7.610854,
+      "exOne": 2.5703,
+      "exFive": 1.9322
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-11-04",
@@ -1195,15 +2375,20 @@ globalThis.sourceTiming = [
       "entry": "2026-11-04",
       "exit": "2026-11-10",
       "one": -4.2524,
-      "five": -16.8724
+      "five": -16.8724,
+      "exOne": -2.2674,
+      "exFive": -3.3513
     },
     "legacy": {
       "entry": "2026-11-05",
       "exit": "2026-11-11",
       "one": -4.242424,
-      "five": -3.257576
+      "five": -3.257576,
+      "exOne": 3.6196,
+      "exFive": -2.3175
     },
-    "added": false
+    "added": false,
+    "period": "recent"
   },
   {
     "date": "2026-12-04",
@@ -1249,6 +2434,8 @@ globalThis.sourceTiming = [
     "first": "2026-12-04 22:26",
     "timed": null,
     "legacy": null,
-    "added": true
+    "added": true,
+    "period": "recent"
   }
 ];
+globalThis.sourceArchive = [{"period": "2021-12-07", "newsroom": 405, "kind": 103}, {"period": "2022-12-07", "newsroom": 607, "kind": 360}, {"period": "2023-12-07", "newsroom": 550, "kind": 132}];

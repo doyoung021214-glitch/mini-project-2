@@ -331,3 +331,7 @@ main{padding-top:20px}
   .timing-docs li a, .timing-docs li .evidence { grid-column: 1 / -1; }
   .timing-docs li .timing-lag { grid-row: 1; grid-column: 2; }
 }
+
+.timing-downloads { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.timing-settings { margin-bottom: .8rem; }
+.timing-settings label { display: flex; align-items: center; gap: .45rem; }
