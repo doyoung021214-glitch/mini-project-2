@@ -280,7 +280,7 @@ function drawReturns(scope,horizon){
 function studyRows(){
   const key=byId('study-choice').value;
   return data.study.filter(e=>key==='profit'?e.track==='profit':
-    e.track==='news' && (e.code==='000660')===(key==='sk'))
+    e.track==='news' && (e.code==='000660')===(key==='sk') && (key!=='withoutSamsung'||e.code!=='005930'))
     .sort((a,b)=>b.date.localeCompare(a.date));
 }
 function renderTimeline(rows,signal){
@@ -414,7 +414,8 @@ function renderStudy(reset=true){
   });
   const note={
     sk:'같은 날의 발표는 한 번만 셌습니다. 이 표본만으로 예측력을 단정하기 어렵습니다.',
-    other:'8개 기업 중 삼성전자가 악재 12건의 절반을 차지합니다. 업종 전체로 해석하기 어렵습니다.',
+    other:'악재 19건 중 삼성전자는 6건입니다. 나머지 9개 기업에서 악재 13건을 확인했습니다.',
+    withoutSamsung:'다른 반도체 기업 53건에서 삼성전자 12건을 제외했습니다. 악재를 추가로 찾아 구성한 표본입니다.',
     profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
   byId('study-limit').innerHTML=`<strong>${detail.join('</strong><strong>')}</strong><span>${note}</span>`;
@@ -440,7 +441,8 @@ switches.forEach(button=>button.addEventListener('click',()=>{
   renderStudy(false);
 }));
 byId('event-select').addEventListener('change',showEvent);
-if(new URLSearchParams(location.search).get('study')==='other') byId('study-choice').value='other';
+const requestedStudy=new URLSearchParams(location.search).get('study');
+if(['other','withoutSamsung'].includes(requestedStudy)) byId('study-choice').value=requestedStudy;
 renderStudy();
 
 function updateDayHint(grid){
