@@ -306,7 +306,7 @@ function renderTimeline(rows,signal){
     });
     return button;
   });
-  grid.classList.toggle('compact',rows.length<=21);
+  grid.classList.toggle('compact',rows.length<=32);
   grid.replaceChildren(...buttons.reverse());
   byId('day-hint').textContent='시간순 · 한 열에 발표 1건 · 열을 선택해 결과 보기';
 
@@ -413,11 +413,11 @@ function renderStudy(reset=true){
     return l+' 후 '+(k?'하락':'상승')+' '+g.length+'건 중 '+g.filter(r=>r[horizon]*r.sign>0).length+'건';
   });
   const note={
-    sk:'표본이 작고 초기 7건이 모두 호재여서 예측력을 단정하기 어렵습니다.',
+    sk:'같은 날의 발표는 한 번만 셌습니다. 이 표본만으로 예측력을 단정하기 어렵습니다.',
     other:'악재가 1건뿐이어서 악재 반응을 일반화하기 어렵습니다.',
     profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
-  byId('study-limit').innerHTML=`<strong>${detail.join('　·　')}</strong><span>${note}</span>`;
+  byId('study-limit').innerHTML=`<strong>${detail.join('</strong><strong>')}</strong><span>${note}</span>`;
   renderComparison(rows,labels);
   renderTimeline(rows,signal);
   if(reset){
