@@ -308,7 +308,7 @@ function renderTimeline(rows,signal){
   });
   grid.classList.toggle('compact',rows.length<=32);
   grid.replaceChildren(...buttons.reverse());
-  byId('day-hint').textContent='시간순 · 한 열에 발표 1건 · 열을 선택해 결과 보기';
+  updateDayHint(grid);
 
 }
 function showSelection(e){
@@ -414,7 +414,7 @@ function renderStudy(reset=true){
   });
   const note={
     sk:'같은 날의 발표는 한 번만 셌습니다. 이 표본만으로 예측력을 단정하기 어렵습니다.',
-    other:'악재가 1건뿐이어서 악재 반응을 일반화하기 어렵습니다.',
+    other:'8개 기업 중 삼성전자가 악재 12건의 절반을 차지합니다. 업종 전체로 해석하기 어렵습니다.',
     profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
   byId('study-limit').innerHTML=`<strong>${detail.join('</strong><strong>')}</strong><span>${note}</span>`;
@@ -440,13 +440,14 @@ switches.forEach(button=>button.addEventListener('click',()=>{
   renderStudy(false);
 }));
 byId('event-select').addEventListener('change',showEvent);
+if(new URLSearchParams(location.search).get('study')==='other') byId('study-choice').value='other';
 renderStudy();
 
-new ResizeObserver(()=>{
-  const grid=byId('day-grid');
+function updateDayHint(grid){
   if(!grid.clientWidth)return;
   const clipped=grid.scrollWidth>grid.clientWidth+1;
   byId('day-hint').textContent='시간순 · 한 열에 발표 1건 · '+(clipped?'좌우로 넘겨 보세요':'열을 선택해 결과 보기');
   const current=grid.querySelector('[aria-pressed=true]');
   if(clipped && current)grid.scrollLeft=current.offsetLeft-grid.clientWidth/2+current.offsetWidth/2;
-}).observe(byId('day-grid'));
+}
+new ResizeObserver(([entry])=>updateDayHint(entry.target)).observe(byId('day-grid'));
