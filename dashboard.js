@@ -279,7 +279,7 @@ function drawReturns(scope,horizon){
 
 function studyRows(){
   const key=byId('study-choice').value;
-  return data.study.filter(e=>key==='profit'?e.track==='profit':
+  return data.study.filter(e=>['year','surprise','profit'].includes(key)?e.track===key:
     e.track==='news' && (e.code==='000660')===(key==='sk') && (key!=='withoutSamsung'||e.code!=='005930'))
     .sort((a,b)=>b.date.localeCompare(a.date));
 }
@@ -368,35 +368,56 @@ function renderComparison(rows,labels){
       <div class="block" style="height:${118*Math.abs(v)/span}px"><strong>${percent(v,unit)}</strong></div></div>`).join('')}</section>`
   ).join('');
   const {label,n,values:[pre,post],excluded}=samples[0];
-  const subject=label==='증가'?'영업이익이 늘어난':'호재로 분류한';
+  const subject=({증가:'영업이익이 늘어난',개선:'실적이 개선된',서프라이즈:'서프라이즈로 분류한'})[label]||'호재로 분류한';
   const message=prior===horizon && !mode && pre>0 && post>0 && pre/post>1.5 && pre/post<10
     ? `${subject} ${n}건은 발표 전 평균 상승폭이 발표 후의 약 ${Number((pre/post).toFixed(1))}배였습니다.`
     : `${subject} ${n}건의 ${mode?'업종 대비 평균 수익률':'평균 수익률'}은 발표 전 ${percent(pre,unit)}, 발표 후 ${percent(post,unit)}였습니다.`;
   byId('matched-note').textContent=message;
   const all=rows.filter(e=>e.sign===1);
   const fullMean=percent(all.reduce((sum,e)=>sum+e[mode+horizon],0)/all.length,unit);
-  byId('sample-note').textContent=excluded?
-    `상장주식 수가 바뀐 ${excluded}건을 뺐습니다. ${label} 전체 ${all.length}건의 발표 후 평균은 ${fullMean}입니다.`:'발표 전후에 같은 사건을 비교했습니다.';
+  const omitted=samples.reduce((n,s)=>n+s.excluded,0);
+  byId('sample-note').textContent=omitted?
+    `상장주식 수가 바뀐 ${omitted}건을 뺐습니다. ${label} 전체 ${all.length}건의 발표 후 평균은 ${fullMean}입니다.`:'발표 전후에 같은 사건을 비교했습니다.';
   byId('study-rule').textContent=`2024. 12. 7. ~ 2026. 12. 6. 발표 기준 · 발표 전은 직전 거래일 종가까지, 발표 후는 다음 거래일 시가부터 ${horizon}거래일째 종가까지 계산했습니다.`+(mode?' 그래프는 종목 수익률에서 같은 기간의 지수 수익률을 뺀 값입니다.':'');
 }
+function studyLabels(){
+  return ({profit:['증가','감소'],year:['개선','악화'],surprise:['서프라이즈','쇼크']})[byId('study-choice').value]||['호재','악재'];
+}
+let lastNews='sk';
+for(const tab of document.querySelectorAll('[data-track]'))tab.addEventListener('click',()=>{
+  byId('study-choice').value=tab.dataset.track==='sk'?lastNews:tab.dataset.track;
+  renderStudy();
+});
 function renderStudy(reset=true){
   const key=byId('study-choice').value;
+  const market=key==='surprise',year=key==='year',profit=key==='profit'||year;
+  if(!profit&&!market)lastNews=key;
+  for(const tab of document.querySelectorAll('[data-track]'))tab.setAttribute('aria-pressed',String(tab.dataset.track===(market?'surprise':profit?'year':'sk')));
+  const summary=byId('track-summary');
+  summary.hidden=!(year||market);
+  summary.textContent=market?'발표 전 시장 예상 영업이익보다 20% 이상 높으면 서프라이즈, 20% 이상 낮으면 쇼크입니다.':'전년 동기와 비교해 흑자·적자로 전환하거나, 흑자였던 영업이익이 50% 이상 변한 분기입니다.';
   byId('legacy').hidden=key!=='legacy';
   byId('expanded').hidden=byId('window-switch').hidden=key==='legacy';
   if(key==='legacy')return;
-  const rows=studyRows(),profit=key==='profit',labels=profit?['증가','감소']:['호재','악재'];
+  const rows=studyRows(),labels=studyLabels();
   const hits=rows.filter(r=>r[horizon]*r.sign>0).length;
   const base=rows.filter(r=>r[horizon]>0).length;
   const diff=hits-base;
-  const signal=profit?'영업이익':'뉴스';
+  const signal=market?'실적 차이':profit?'영업이익':'뉴스';
   const headline=byId('study-title');
   const emphasis=document.createElement('em');
   emphasis.textContent=diff?Math.abs(diff)+'건 '+(diff>0?'더':'덜'):'같은 수를';
   headline.replaceChildren(signal+' 방향을 따랐을 때 ',emphasis,' 맞혔습니다.');
-  const rules=profit
+  if(!diff){
+    emphasis.textContent=rows.length+'건 중 '+hits+'건';
+    headline.replaceChildren('두 방법 모두 ',emphasis,' 맞혔습니다.');
+  }else if(market||year){
+    headline.replaceChildren('실적을 기준으로 예측할 때 ',emphasis,' 맞혔습니다.');
+  }
+  const rules=market?['서프라이즈는 상승, 쇼크는 하락으로 예상','실적과 관계없이 모두 상승으로 예상']:profit
     ? ['영업이익이 늘면 상승, 줄면 하락으로 예상','영업이익과 관계없이 모두 상승으로 예상']
     : ['호재는 상승, 악재는 하락으로 예상','뉴스와 관계없이 모두 상승으로 예상'];
-  byId('comparison-reason').textContent=(profit?'영업이익 변화가':'뉴스 분석이')+
+  byId('comparison-reason').textContent=(market?'시장 예상치와의 차이가':profit?'영업이익 변화가':'뉴스 분석이')+
     ' 주가 방향 예측에 도움이 되는지 확인하기 위해, 매번 상승을 예상한 결과와 비교했습니다.';
   byId('study-cards').replaceChildren(...[hits,base].map((n,i)=>{
     const rate=(100*n/rows.length).toFixed(1)+'%';
@@ -414,8 +435,10 @@ function renderStudy(reset=true){
   });
   const note={
     sk:'같은 날의 발표는 한 번만 셌습니다. 이 표본만으로 예측력을 단정하기 어렵습니다.',
-    other:'42개 기업의 호재가 악재보다 약 9배 많습니다. 두 집단은 따로 봐 주세요.',
-    withoutSamsung:'41개 기업의 발표입니다. 삼성전자 12건을 제외해도 호재가 악재보다 약 13배 많습니다.',
+    other:'46개 기업의 악재 26건 중 삼성전자가 7건입니다. 호재가 악재보다 약 7배 많습니다.',
+    withoutSamsung:'45개 기업의 발표입니다. 삼성전자를 제외해도 호재가 악재보다 약 9배 많습니다.',
+    surprise:'3개 기업 6건만 비교했습니다. 표본이 작아 예측력을 판단하기 어렵습니다.',
+    year:'66개 기업의 311건이 100일에 몰려 있습니다. 같은 날의 시장 움직임이 여러 기업에 반영됩니다.',
     profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
   byId('study-limit').innerHTML=`<strong>${detail.join('</strong><strong>')}</strong><span>${note}</span>`;
@@ -432,7 +455,7 @@ document.querySelectorAll('[data-study]').forEach(link=>link.addEventListener('c
   renderStudy();
 }));
 byId('study-choice').addEventListener('change',()=>renderStudy());
-for(const id of ['return-mode','lookback'])byId(id).addEventListener('change',()=>renderComparison(studyRows(),byId('study-choice').value==='profit'?['증가','감소']:['호재','악재']));
+for(const id of ['return-mode','lookback'])byId(id).addEventListener('change',()=>renderComparison(studyRows(),studyLabels()));
 const switches=document.querySelectorAll('#window-switch button');
 switches.forEach(button=>button.addEventListener('click',()=>{
   horizon=Number(button.dataset.days);
@@ -442,7 +465,7 @@ switches.forEach(button=>button.addEventListener('click',()=>{
 }));
 byId('event-select').addEventListener('change',showEvent);
 const requestedStudy=new URLSearchParams(location.search).get('study');
-if(['other','withoutSamsung'].includes(requestedStudy)) byId('study-choice').value=requestedStudy;
+if(['other','withoutSamsung','year','surprise','profit'].includes(requestedStudy)) byId('study-choice').value=requestedStudy;
 renderStudy();
 
 function updateDayHint(grid){
