@@ -414,8 +414,8 @@ function renderStudy(reset=true){
   });
   const note={
     sk:'같은 날의 발표는 한 번만 셌습니다. 이 표본만으로 예측력을 단정하기 어렵습니다.',
-    other:'악재 19건 중 삼성전자는 6건입니다. 나머지 9개 기업에서 악재 13건을 확인했습니다.',
-    withoutSamsung:'다른 반도체 기업 53건에서 삼성전자 12건을 제외했습니다. 악재를 추가로 찾아 구성한 표본입니다.',
+    other:'42개 기업의 호재가 악재보다 약 9배 많습니다. 두 집단은 따로 봐 주세요.',
+    withoutSamsung:'41개 기업의 발표입니다. 삼성전자 12건을 제외해도 호재가 악재보다 약 13배 많습니다.',
     profit:'전년 동기 대비 영업이익 증감과 주가를 비교했습니다. 시장 기대치는 반영하지 않았습니다.'
   }[key];
   byId('study-limit').innerHTML=`<strong>${detail.join('</strong><strong>')}</strong><span>${note}</span>`;
