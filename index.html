@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <script src="research-data.js?v=26" defer></script>
-<script src="dashboard.js?v=26" defer></script>
+<script src="dashboard.js?v=27" defer></script>
+<script src="source-timing-data.js?v=27" defer></script>
+<script src="source-timing.js?v=27" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -17,6 +19,7 @@
   <a href="#attention" data-view="attention">보도·검색</a>
   <a href="#direction" data-view="direction">뉴스·실적</a>
   <a href="#cases" data-view="cases">개별 뉴스</a>
+  <a href="#timing" data-view="timing">기사·발표 시각</a>
   <a href="#methods" data-view="methods">분석 개요</a>
 </nav>
     <p>미니프로젝트 02</p>
@@ -70,6 +73,7 @@
       <h2 id="study-title" aria-live="polite"></h2>
       <div class="cards" id="study-cards"></div>
       <p id="comparison-reason" class="evidence"></p>
+      <p><a href="#timing">보강한 기사와 발표 시각 확인 →</a></p>
       <p id="study-limit"></p>
       <article class="panel history">
         <div class="chart-head"><h3>발표일별 방향 일치</h3>
@@ -130,6 +134,31 @@
     </article>
     </div>
   </section>
+  <section id="timing" aria-labelledby="timing-title" hidden>
+    <div class="top"><div><small>SK하이닉스 · 2024. 12. 7.~2026. 12. 6.</small>
+      <h2 id="timing-title">기사 여러 건이 같은 발표를 다루면 하루로 셌습니다</h2></div>
+      <a href="source-timing.csv" download>전체 출처 CSV 받기</a>
+    </div>
+    <div id="timing-counts" class="cards timing-counts"></div>
+    <p class="count-rule" id="timing-coverage"></p>
+    <article class="panel timing-compare">
+      <h3>5거래일 뒤 뉴스 방향과 주가 방향이 같았던 날</h3>
+      <div id="timing-comparison" class="timing-comparison"></div>
+      <p class="evidence" id="timing-matched"></p>
+      <p class="evidence">시각 기준은 확인한 출처 중 가장 이른 공개 시각을 사용합니다. 장전은 당일 시가, 장중·장후·휴장일은 이후 첫 거래일 시가부터 셉니다. 실제 최초 공개 시각은 더 빠를 수 있습니다.</p>
+    </article>
+    <article class="panel timing-inspector">
+      <h3>발표일별 출처와 보도 시간차</h3>
+      <div class="controls">
+        <label for="timing-filter">자료 보기</label>
+        <select id="timing-filter"><option value="all">모든 발표일</option><option value="added">이번 추가</option><option value="multiple">여러 출처</option><option value="timed">시각 비교 가능</option><option value="unknown">시각 미확인</option></select>
+        <label for="timing-event">발표일 선택</label><select id="timing-event"></select>
+      </div>
+      <div id="timing-event-panel" aria-live="polite"></div>
+    </article>
+    <p class="evidence">한국 시간 기준입니다. 여러 독립 사건이 같은 날에 있으면 날짜 기준 결과에는 하루로 남겨 두고, 보도 시간차와 시각 재계산에서는 제외했습니다. 방향 미확정 보도는 출처를 공개하되 수익률 집계에서 제외했습니다.</p>
+  </section>
+
   <section id="cases" aria-labelledby="cases-title" hidden>
     <h2 id="cases-title">뉴스 발표 뒤 주가는 어떻게 움직였을까?</h2>
     <div class="controls">

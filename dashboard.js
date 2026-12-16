@@ -207,7 +207,7 @@ function filterCases() {
 
 function navigate() {
   const request = location.hash.slice(1) || "direction";
-  const active = ["attention", "direction", "cases", "methods"].includes(request) ? request : "attention";
+  const active = ["attention", "direction", "cases", "timing", "methods"].includes(request) ? request : "attention";
   window.scrollTo(0,0);
   document.querySelectorAll("nav a").forEach((link) => {
     const name = link.dataset.view;
