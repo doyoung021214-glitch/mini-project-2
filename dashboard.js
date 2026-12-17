@@ -206,8 +206,11 @@ function filterCases() {
 }
 
 function navigate() {
-  const request = location.hash.slice(1) || "direction";
-  const active = ["attention", "direction", "cases", "timing", "methods"].includes(request) ? request : "attention";
+  const knownViews = ["attention", "direction", "cases", "timing", "methods"];
+  const request = location.hash.slice(1);
+  const study = new URLSearchParams(location.search).get("study");
+  const active = knownViews.includes(request) ? request :
+    (["sk","other","withoutSamsung","year","surprise","profit","legacy"].includes(study) ? "direction" : "timing");
   window.scrollTo(0,0);
   document.querySelectorAll("nav a").forEach((link) => {
     const name = link.dataset.view;
@@ -396,6 +399,7 @@ function renderStudy(reset=true){
   const summary=byId('track-summary');
   summary.hidden=!(year||market);
   summary.textContent=market?'발표 전 시장 예상 영업이익보다 20% 이상 높으면 서프라이즈, 20% 이상 낮으면 쇼크입니다.':'전년 동기와 비교해 흑자·적자로 전환하거나, 흑자였던 영업이익이 50% 이상 변한 분기입니다.';
+  byId('study-sample-scope').hidden=key!=='sk';
   byId('legacy').hidden=key!=='legacy';
   byId('expanded').hidden=byId('window-switch').hidden=key==='legacy';
   if(key==='legacy')return;
@@ -421,7 +425,8 @@ function renderStudy(reset=true){
     ' 주가 방향 예측에 도움이 되는지 확인하기 위해, 매번 상승을 예상한 결과와 비교했습니다.';
   byId('study-cards').replaceChildren(...[hits,base].map((n,i)=>{
     const rate=(100*n/rows.length).toFixed(1)+'%';
-    const card=countCard(i?'단순 상승 예측':signal+' 기반 예측',rows.length+'건 중 '+n+'건',rules[i]);
+    const unit=key==='sk'?'일':'건';
+    const card=countCard(i?'단순 상승 예측':signal+' 기반 예측',rows.length+unit+' 중 '+n+unit,rules[i]);
     const ring=document.createElement('div');
     ring.className='ring';
     ring.style.setProperty('--v',rate);
@@ -465,7 +470,7 @@ switches.forEach(button=>button.addEventListener('click',()=>{
 }));
 byId('event-select').addEventListener('change',showEvent);
 const requestedStudy=new URLSearchParams(location.search).get('study');
-if(['other','withoutSamsung','year','surprise','profit'].includes(requestedStudy)) byId('study-choice').value=requestedStudy;
+if(['sk','other','withoutSamsung','year','surprise','profit','legacy'].includes(requestedStudy)) byId('study-choice').value=requestedStudy;
 renderStudy();
 
 function updateDayHint(grid){
