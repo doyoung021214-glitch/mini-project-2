@@ -1,6 +1,5 @@
 (() => {
   const study = globalThis.cycleStudy;
-  const sources = new Map(globalThis.sourceTiming.map(event => [event.date, event]));
   const byId = id => document.getElementById(id);
   const el = (tag, text, css) => {
     const node = document.createElement(tag);
@@ -45,67 +44,6 @@
     byId('cycle-comparison').replaceChildren(table);
   }
 
-  const picker = byId('timing-event');
-  const filter = byId('timing-filter');
-  const panel = byId('timing-event-panel');
-  const eligibility = {
-    all: () => true,
-    positive: event => event.label === 1,
-    negative: event => event.label === -1,
-    hold: event => event.label === 0,
-    before: event => event.period === 'before',
-    after: event => event.period === 'after'
-  };
-  function lag(minutes) {
-    if (minutes == null) return '—';
-    if (minutes === 0) return '기준';
-    const hours = Math.floor(minutes / 60);
-    return `${hours ? hours + '시간 ' : ''}${minutes % 60}분 뒤`;
-  }
-  function renderEvent() {
-    const event = study.events.find(row => row.day === picker.value);
-    if (!event) {
-      panel.replaceChildren(el('p', '해당하는 발표일이 없습니다.'));
-      return;
-    }
-    const source = sources.get(event.day);
-    const header = el('div', null, 'timing-event-header');
-    header.append(el('p', `${event.category} · ${labels[event.label]} · ${event.period === 'before' ? '회복 확인 이전' : '회복 확인 이후'}`, 'evidence'),
-      el('h4', event.title), el('p', event.reason));
-    const sample = event.entry ? `주가 비교 시작 ${event.entry} · ` + horizons.map(n => `${n}일 ${number(event.moves[n].ret,'%')}`).join(' / ') :
-      `5년 수익률 비교 제외 · ${event.excluded}`;
-    header.append(el('p', sample, 'evidence'), el('p', `가장 이른 확인 시각 · ${source.first ?? '시각 미확인'}`, 'evidence'));
-    const list = el('ul', null, 'timing-docs');
-    for (const doc of source.documents) {
-      const row = el('li');
-      const link = el('a', doc.title);
-      const url = new URL(doc.url);
-      if (['http:', 'https:'].includes(url.protocol)) {
-        link.href = url.href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
-      row.append(el('strong', doc.publisher), link,
-        el('span', doc.time ? `${doc.time} · ${doc.basis}` : '시각 미확인', 'evidence'),
-        el('span', lag(doc.minutes), 'timing-lag'));
-      list.append(row);
-    }
-    panel.replaceChildren(header, list);
-  }
-  function filterEvents(choose) {
-    const rows = study.events.filter(eligibility[filter.value]).slice().reverse();
-    picker.replaceChildren(...rows.map(event => {
-      const option = el('option', `${event.day} · ${event.title}`);
-      option.value = event.day;
-      return option;
-    }));
-    if (rows.some(event => event.day === choose)) picker.value = choose;
-    renderEvent();
-  }
-
   metric.addEventListener('change', renderComparison);
-  filter.addEventListener('change', () => filterEvents(picker.value));
-  picker.addEventListener('change', renderEvent);
   renderComparison();
-  filterEvents('2026-06-01');
 })();

@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <script src="research-data.js?v=26" defer></script>
 <script src="dashboard.js?v=29" defer></script>
 <script src="source-timing-data.js?v=28" defer></script>
 <script src="cycle-data.js?v=30" defer></script>
-<script src="source-timing.js?v=30" defer></script>
+<script src="source-timing.js?v=32" defer></script>
 <script src="matched-data.js?v=31" defer></script>
 <script src="matched-data-wide.js?v=31" defer></script>
-<script src="matched-study.js?v=31" defer></script>
+<script src="matched-study.js?v=32" defer></script>
+<script src="article-catalog-data.js?v=32" defer></script>
+<script src="article-catalog.js?v=32" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -174,25 +176,24 @@
 
   <section id="cases" aria-labelledby="cases-title" hidden>
     <h2 id="cases-title">발표별 분류와 기사 출처</h2>
-    <article class="panel timing-inspector">
-      <h3>5년간 SK하이닉스 발표일</h3>
-      <div class="controls">
-        <label for="timing-filter">자료 보기</label>
-        <select id="timing-filter"><option value="all">전체 발표일</option><option value="positive">호재</option><option value="negative">악재</option><option value="hold">판정 보류</option><option value="before">회복 확인 이전</option><option value="after">회복 확인 이후</option></select>
-        <label for="timing-event">발표일 선택</label><select id="timing-event"></select>
+    <article class="panel" aria-labelledby="catalog-title">
+      <div class="chart-head"><div>
+        <h3 id="catalog-title">사건 유형 · 기업에 미치는 방향 · 실제 주가 반응</h3>
+        <p class="evidence">발표 내용으로 먼저 판정하고 이후 수익률을 별도로 계산했습니다.</p>
+      </div><a href="article-catalog.csv" download>분류·수익률 CSV</a></div>
+      <div class="catalog-controls">
+        <label>분석 대상 <select id="catalog-company"></select></label>
+        <label>사건 유형 <select id="catalog-kind"></select></label>
+        <label>기업에 미치는 방향 <select id="catalog-sign"><option value="">전체</option><option value="1">호재</option><option value="-1">악재</option><option value="0">판정 보류</option></select></label>
+        <label>제목·근거 검색 <input id="catalog-search" type="search" placeholder="양산, 수출 규제 등"></label>
       </div>
-      <div id="timing-event-panel" aria-live="polite"></div>
-      <p class="evidence">한국 시간 기준입니다. 보도 시간차는 같은 발표에서 확인한 가장 이른 시각을 기준으로 계산했습니다. 기사 사이의 시간차는 수익률 계산에 적용하지 않았습니다.</p>
-    </article>
-    <article class="panel timing-inspector" aria-labelledby="matched-case-title">
-      <h3 id="matched-case-title">기업별 판정과 대조일</h3>
-      <div class="controls">
-        <label for="matched-company">기업</label>
-        <select id="matched-company"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="000990">DB하이텍</option><option value="042700">한미반도체</option></select>
-        <label for="matched-date">발표일</label><select id="matched-date"></select>
+      <div class="catalog-picker">
+        <label for="catalog-event">발표 선택</label><select id="catalog-event"></select>
+        <span id="catalog-count" class="evidence" aria-live="polite"></span>
       </div>
-      <div id="matched-case-result" aria-live="polite"></div>
-      <p class="evidence">위의 유사도 범위에 맞춰 대조일과 수익률 차이를 표시합니다.</p>
+      <div id="catalog-result" aria-live="polite"></div>
+      <p class="evidence">기업에 미치는 방향과 주가의 부호는 서로 다를 수 있습니다. 발표 후 수익률을 보고 호재·악재를 바꾸지 않았습니다.</p>
+      <a href="#methods">분류 기준과 수익률 계산 방법 →</a>
     </article>
     <h3>기존 개별 뉴스 분석</h3>
     <div class="controls">
@@ -226,6 +227,14 @@
   <section id="methods" hidden>
     <small>연구 질문</small>
     <h2>뉴스로 SK하이닉스의 주가 방향을 가늠할 수 있을까?</h2>
+    <article class="panel">
+      <h3>사건·방향·주가를 기록하는 기준</h3>
+      <p><strong>사건 유형</strong>은 발표에 적힌 사실을 기준으로 계약·공급, 제품·양산·인증, 규제, 안전, 법무 등으로 나눕니다.</p>
+      <p><strong>기업에 미치는 방향</strong>은 실제 판매 기회, 사업 제약, 확정된 비용이나 피해 등을 봅니다. 공급계약 체결·실제 양산·외부 고객 인증·공식 지원 확정은 호재, 계약 취소·규제 강화·피해 확인 사고·확정 처분은 악재로 분류합니다. 샘플, 자체 검증, 전망 변경, 소송 제기, 매입만 결정된 자사주, 순효과가 불명확한 투자는 판정을 보류합니다.</p>
+      <p><strong>실제 주가 반응</strong>은 각 종목의 발표 다음 거래일 시가에서 1·3·5·10거래일째 종가까지의 수익률입니다. 방향을 보류한 사건도 시세가 있으면 표시합니다. 거래소 일봉이 없는 과거 비교 기업은 조정 일봉을 사용한 경우 그 기준을 표시합니다. 국내 업종 발표는 반도체 지수 반응을, 브로드컴은 기존 미국 거래일 분석 값을 표시합니다. 상장주식 수가 바뀌거나 시세가 없는 구간은 사유를 표시합니다.</p>
+      <p>개별 화면에는 거래일별로 계산 가능한 값을 표시합니다. 5년 비교의 집계는 10일까지 확인 가능한 같은 31일을 사용하므로 개별 표시 범위와 다를 수 있습니다. 뉴스·실적과 기존 개별 뉴스 메뉴의 이전 분석 수치는 그때의 기준으로 유지합니다.</p>
+      <p><a href="article-catalog.csv" download>사건별 분류·근거·수익률 CSV</a></p>
+    </article>
     <article class="panel" id="cycle-method">
       <h3>5년 비교의 업황 기준과 분류</h3>
       <p>세계 반도체 매출이 전 분기 대비 2분기 +4.7%, 3분기 +6.3%로 두 분기 연속 늘었다고 SIA가 2023년 11월 1일(미국 현지 날짜) 발표했습니다. 국내 비교 경계는 11월 2일입니다. <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-4-7-in-q2-compared-to-q1/">2분기 발표</a> · <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-1-9-month-to-month-in-september/">3분기 발표</a></p>
