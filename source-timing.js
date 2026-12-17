@@ -1,127 +1,111 @@
 (() => {
-  const events = globalThis.sourceTiming;
+  const study = globalThis.cycleStudy;
+  const sources = new Map(globalThis.sourceTiming.map(event => [event.date, event]));
   const byId = id => document.getElementById(id);
-  const element = (tag, text, className) => {
+  const el = (tag, text, css) => {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
-    if (className) node.className = className;
+    if (css) node.className = css;
     return node;
   };
-  const percentage = value => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
-  const metric = (value, label) => {
-    const node = element('div', null, 'panel timing-metric');
-    node.append(element('strong', value), element('span', label));
-    return node;
-  };
-  const periods = [
-    ['최근 2년', events.filter(event => event.period === 'recent')],
-    ['이전 3년', events.filter(event => event.period === 'older')],
-    ['전체 5년', events]
-  ];
-  const links = new Set(events.flatMap(event => event.documents.map(doc => doc.url)));
-  const dated = events.filter(event => event.legacy);
-  const timed = events.filter(event => event.timed);
-  byId('timing-counts').append(
-    metric(`${links.size}건`, '공개 기사·공시 출처'),
-    metric(`${events.length}일`, '같은 날 문서를 묶은 발표일'),
-    metric(`${dated.length}일`, '날짜 기준 주가 방향 비교')
-  );
-  const archive = globalThis.sourceArchive;
-  const newsroom = archive.reduce((total, period) => total + period.newsroom, 0);
-  const kind = archive.reduce((total, period) => total + period.kind, 0);
-  byId('timing-coverage').textContent = `이전 3년 뉴스룸 게시물 ${newsroom.toLocaleString('ko-KR')}개와 거래소 공시 ${kind.toLocaleString('ko-KR')}건을 검토했습니다. 전체 ${timed.length}일은 공개 시각을 적용해 주가를 비교했습니다.`;
+  const horizons = [1, 3, 5, 10];
+  const number = (v, unit) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + unit;
+  const labels = {1:'호재','-1':'악재',0:'판정 보류'};
+  const metric = byId('cycle-metric');
 
   function renderComparison() {
-    const key = byId('timing-basis').value;
-    const horizon = byId('timing-horizon').value;
-    const relative = horizon === 'one' ? 'exOne' : 'exFive';
-    const panels = periods.map(([label, rows]) => {
-      const selected = rows.filter(event => event[key]);
-      const matches = selected.filter(event => event.sign * event[key][horizon] > 0).length;
-      const rising = selected.filter(event => event[key][horizon] > 0).length;
-      const withBenchmark = selected.filter(event => event[key][relative] != null);
-      const excess = withBenchmark.filter(event => event.sign * event[key][relative] > 0).length;
-      const docs = rows.flatMap(event => event.documents);
-      const verified = docs.filter(doc => doc.time).length;
-      const node = metric(`${selected.length}일 중 ${matches}일`, label);
-      node.append(element('small', `항상 상승 예상 · ${selected.length}일 중 ${rising}일`),
-        element('small', `업종 대비 방향 일치 · ${withBenchmark.length}일 중 ${excess}일`),
-        element('small', `시각 확인 출처 · ${docs.length}건 중 ${verified}건`));
-      return node;
-    });
-    byId('timing-comparison').replaceChildren(...panels);
-    const sameDate = timed.filter(event => event.sign * event.legacy[horizon] > 0).length;
-    const sameTime = timed.filter(event => event.sign * event.timed[horizon] > 0).length;
-    byId('timing-matched').textContent = `시각 비교가 가능한 같은 ${timed.length}일만 보면 날짜 기준 ${sameDate}일, 확인 시각 기준 ${sameTime}일이 일치했습니다. 두 결과는 같은 과거 표본에서 비교를 시작하는 날을 바꿔 계산했습니다.`;
-    renderEvent();
+    const unit = metric.value === 'ret' ? '%' : '%p';
+    const table = el('table', null, 'cycle-table');
+    table.setAttribute('aria-label', '업황 회복 확인 전후 호재와 악재 평균 수익률');
+    const header = el('tr');
+    for (const label of ['기간', ...horizons.map(n => n + '일')]) {
+      const cell = el('th', label);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const head = el('thead');
+    head.append(header);
+    const body = el('tbody');
+    for (const period of study.summary[metric.value]) {
+      const row = el('tr');
+      const title = el('th', period.name);
+      title.scope = 'row';
+      title.append(el('small', `${period.total}일 · 호재 ${period.positive} / 악재 ${period.negative}`));
+      row.append(title);
+      for (const n of horizons) {
+        const stats = period.horizons[n];
+        const cell = el('td');
+        cell.append(el('span', number(stats.means['1'], unit), 'cycle-positive'),
+          el('span', number(stats.means['-1'], unit), 'cycle-negative'));
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(head, body);
+    byId('cycle-comparison').replaceChildren(table);
   }
-  const filter = byId('timing-filter');
-  const picker = byId('timing-event');
-  const panel = byId('timing-event-panel');
-  const visible = {
-    all: () => true,
-    older: event => event.period === 'older',
-    recent: event => event.period === 'recent',
-    added: event => event.added,
-    multiple: event => event.documents.length > 1,
-    timed: event => Boolean(event.timed),
-    unknown: event => !event.first
-  };
-  const trailing = minutes => minutes == null ? '—' : minutes === 0 ? '기준' :
-    `${Math.floor(minutes / 60) ? Math.floor(minutes / 60) + '시간 ' : ''}${minutes % 60}분 뒤`;
 
+  const picker = byId('timing-event');
+  const filter = byId('timing-filter');
+  const panel = byId('timing-event-panel');
+  const eligibility = {
+    all: () => true,
+    positive: event => event.label === 1,
+    negative: event => event.label === -1,
+    hold: event => event.label === 0,
+    before: event => event.period === 'before',
+    after: event => event.period === 'after'
+  };
+  function lag(minutes) {
+    if (minutes == null) return '—';
+    if (minutes === 0) return '기준';
+    const hours = Math.floor(minutes / 60);
+    return `${hours ? hours + '시간 ' : ''}${minutes % 60}분 뒤`;
+  }
   function renderEvent() {
-    const event = events.find(row => row.date === picker.value);
+    const event = study.events.find(row => row.day === picker.value);
     if (!event) {
-      panel.replaceChildren(element('p', '해당하는 발표일이 없습니다.'));
+      panel.replaceChildren(el('p', '해당하는 발표일이 없습니다.'));
       return;
     }
-    const direction = event.sign > 0 ? '호재' : event.sign < 0 ? '악재' : '방향 미확정';
-    const header = element('div', null, 'timing-event-header');
-    header.append(element('p', `${event.category} · ${direction} · ${event.phase}`, 'evidence'),
-      element('h4', event.title), element('p', event.reason));
-    const summary = element('p', `가장 이른 확인 시각 · ${event.first ?? '시각 미확인'}`, 'evidence');
-    const selectedBasis = byId('timing-basis').value;
-    const selectedHorizon = byId('timing-horizon').value;
-    const result = event[selectedBasis];
-    if (result) {
-      summary.append(document.createTextNode(`　비교 시작 ${result.entry} · ${selectedHorizon === 'one' ? '1' : '5'}거래일째 ${percentage(result[selectedHorizon])}`));
-    } else if (event.sign && selectedBasis === 'timed') {
-      summary.append(document.createTextNode('　시각 기준 주가 비교 제외'));
-    }
-    header.append(summary);
-    const list = element('ul', null, 'timing-docs');
-    for (const doc of event.documents) {
-      const row = element('li');
-      const link = element('a', doc.title);
+    const source = sources.get(event.day);
+    const header = el('div', null, 'timing-event-header');
+    header.append(el('p', `${event.category} · ${labels[event.label]} · ${event.period === 'before' ? '회복 확인 이전' : '회복 확인 이후'}`, 'evidence'),
+      el('h4', event.title), el('p', event.reason));
+    const sample = event.entry ? `주가 비교 시작 ${event.entry} · ` + horizons.map(n => `${n}일 ${number(event.moves[n].ret,'%')}`).join(' / ') :
+      `5년 수익률 비교 제외 · ${event.excluded}`;
+    header.append(el('p', sample, 'evidence'), el('p', `가장 이른 확인 시각 · ${source.first ?? '시각 미확인'}`, 'evidence'));
+    const list = el('ul', null, 'timing-docs');
+    for (const doc of source.documents) {
+      const row = el('li');
+      const link = el('a', doc.title);
       const url = new URL(doc.url);
       if (['http:', 'https:'].includes(url.protocol)) {
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
       }
-      row.append(element('strong', doc.publisher), link,
-        element('span', `${doc.time ?? '시각 미확인'} · ${doc.basis}`, 'evidence'),
-        element('span', trailing(doc.minutes), 'timing-lag'));
+      row.append(el('strong', doc.publisher), link,
+        el('span', doc.time ? `${doc.time} · ${doc.basis}` : '시각 미확인', 'evidence'),
+        el('span', lag(doc.minutes), 'timing-lag'));
       list.append(row);
     }
     panel.replaceChildren(header, list);
   }
-
   function filterEvents(choose) {
-    const rows = events.filter(visible[filter.value]).slice().reverse();
+    const rows = study.events.filter(eligibility[filter.value]).slice().reverse();
     picker.replaceChildren(...rows.map(event => {
-      const option = element('option', `${event.date} · ${event.title}`);
-      option.value = event.date;
+      const option = el('option', `${event.day} · ${event.title}`);
+      option.value = event.day;
       return option;
     }));
-    if (rows.some(event => event.date === choose)) picker.value = choose;
+    if (rows.some(event => event.day === choose)) picker.value = choose;
     renderEvent();
   }
+
+  metric.addEventListener('change', renderComparison);
   filter.addEventListener('change', () => filterEvents(picker.value));
   picker.addEventListener('change', renderEvent);
-  filterEvents('2026-06-01');
-  byId('timing-basis').addEventListener('change', renderComparison);
-  byId('timing-horizon').addEventListener('change', renderComparison);
   renderComparison();
+  filterEvents('2026-06-01');
 })();

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <script src="research-data.js?v=26" defer></script>
 <script src="dashboard.js?v=29" defer></script>
 <script src="source-timing-data.js?v=28" defer></script>
-<script src="source-timing.js?v=28" defer></script>
+<script src="cycle-data.js?v=30" defer></script>
+<script src="source-timing.js?v=30" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -74,7 +75,7 @@
       <div id="study-sample-scope" class="sample-scope">
         <strong>초기 2년 표본 · 2024. 12. 7.~2026. 12. 6. · 32개 발표일</strong>
         <p>하이닉스 호재 20일과 악재 12일입니다. 같은 날짜에 발표가 여러 건 있으면 하루로 세고, 다음 거래일 시가부터 주가를 비교했습니다.</p>
-        <a href="#timing">이전 3년과 추가 자료를 포함한 5년 비교 보기 →</a>
+        <a href="#timing">같은 종목의 5년 사이클 비교 보기 →</a>
       </div>
       <div class="cards" id="study-cards"></div>
       <p id="comparison-reason" class="evidence"></p>
@@ -121,7 +122,7 @@
     <p class="evidence" id="direction-note"></p>
     <div class="controls">
       <label>측정 기간 <select id="direction-horizon"><option value="1">1거래일</option><option value="5">5거래일</option></select></label>
-      <label>수집 범위 <select id="scope"><option>전체</option><option>추가 수집</option><option>기존 사건</option></select></label>
+      <label>수집 범위 <select id="scope"><option>전체</option><option value="추가 수집">별도 선정</option><option>기존 사건</option></select></label>
     </div>
     <div class="plots"><article class="panel"><h3>평균 종가 수익률</h3><div id="returns-chart"></div><p class="evidence">발표 다음 거래일 시가 기준 · 두 기간에 같은 사건을 사용했습니다.</p></article>
     <article class="panel" id="price-ranges">
@@ -139,43 +140,36 @@
     </div>
   </section>
   <section id="timing" aria-labelledby="timing-title">
-    <div class="top"><div><small>SK하이닉스 5년 비교 · 2021. 12. 7.~2026. 12. 6.</small>
-      <h2 id="timing-title">5거래일 뒤 주가 방향은 57일 중 32일에 뉴스 방향과 같았습니다</h2>
-      <p class="evidence">발표 날짜 기준으로 매번 상승을 예상했을 때는 같은 57일 중 31일이 맞았습니다.</p></div>
-      <div class="timing-downloads"><a href="source-timing.csv" download>출처 CSV</a>
-      <a href="source-period-results.csv" download>수익률 CSV</a></div>
-    </div>
-    <div class="sample-scope">
-      <strong>보강한 5년 표본 · 초기 32일 + 같은 기간 추가 3일 + 이전 3년 22일 = 57일</strong>
-      <p>같은 날짜의 기사·공시는 하루로 묶었습니다. 방향이 불명확하거나 같은 발표를 되풀이한 날은 주가 비교에서 제외했습니다. 발행 시각을 적용한 비교는 시각을 검증할 수 있는 43일을 사용합니다.</p>
-      <a href="#direction" data-study="sk">뉴스·실적의 초기 2년 표본 32일 보기 →</a>
-    </div>
-    <div id="timing-counts" class="cards timing-counts"></div>
-    <p class="count-rule" id="timing-coverage"></p>
-    <article class="panel timing-compare">
-      <h3>뉴스 방향과 주가 방향이 같았던 날</h3>
-      <div class="controls timing-settings">
-        <label>비교 시작 <select id="timing-basis"><option value="legacy">발표 날짜 기준</option><option value="timed">확인 시각 기준</option></select></label>
-        <label>보유 기간 <select id="timing-horizon"><option value="one">1거래일</option><option value="five" selected>5거래일</option></select></label>
+    <div class="top"><div><small>SK하이닉스 · 2021. 12. 7.~2026. 12. 6.</small>
+      <h2 id="timing-title">5일 뒤 뉴스 방향과 주가 방향은 31일 중 17일 일치했습니다</h2>
+      <p class="evidence">같은 날에 매번 상승을 예상하면 31일 중 18일이 맞았습니다.</p>
+    </div></div>
+    <article class="panel cycle-panel">
+      <div class="chart-head"><div>
+        <h3>반도체 업황 회복 확인 전후의 주가 반응</h3>
+        <p class="evidence">2023. 11. 2. 기준 · 발표 다음 거래일 시가부터 각 거래일 종가까지</p>
       </div>
-      <div id="timing-comparison" class="timing-comparison" aria-live="polite"></div>
-      <p class="evidence" id="timing-matched"></p>
-      <p class="evidence">업종 대비는 같은 날의 KODEX 반도체 ETF 수익률을 뺀 값으로 방향을 확인합니다. 날짜 기준은 다음 거래일 시가, 시각 기준은 장전일 때 당일 시가를 사용합니다. 장중·장후·휴장일에는 이후 첫 거래일 시가를 사용합니다.</p>
+      <label>수익률 기준 <select id="cycle-metric"><option value="ret">하이닉스 수익률</option><option value="excess">반도체 ETF 대비</option></select></label></div>
+      <p class="cycle-key"><span>호재 뒤 평균</span><span>악재 뒤 평균</span></p>
+      <div id="cycle-comparison" aria-live="polite"></div>
+      <p class="evidence">같은 31일을 모든 구간에 사용했습니다. 회복 확인 이전에는 악재 표본이 1일이라 기간 차이는 탐색 결과로 해석합니다.</p>
     </article>
-    <article class="panel timing-inspector">
-      <h3>발표일별 출처와 보도 시간차</h3>
-      <div class="controls">
-        <label for="timing-filter">자료 보기</label>
-        <select id="timing-filter"><option value="all">전체 5년</option><option value="older">이전 3년</option><option value="recent">최근 2년</option><option value="added">추가 수집한 발표일</option><option value="multiple">여러 출처</option><option value="timed">시각 비교 가능</option><option value="unknown">시각 미확인</option></select>
-        <label for="timing-event">발표일 선택</label><select id="timing-event"></select>
-      </div>
-      <div id="timing-event-panel" aria-live="polite"></div>
-    </article>
-    <p class="evidence">출처 중 확인한 가장 이른 시각을 한국 시간으로 표시합니다. 실제 최초 공개는 더 빠를 수 있습니다. 여러 독립 사건을 같은 날짜로 묶은 경우 시간차와 시각 재계산에서 제외했습니다. 방향 미확정 보도는 수익률 집계에서 제외했습니다.</p>
+    <div class="cycle-links"><a href="#methods">사이클 기준과 표본 선정 방법 →</a><a href="#cases">발표별 판정과 원문 보기 →</a></div>
   </section>
 
   <section id="cases" aria-labelledby="cases-title" hidden>
-    <h2 id="cases-title">뉴스 발표 뒤 주가는 어떻게 움직였을까?</h2>
+    <h2 id="cases-title">발표별 분류와 기사 출처</h2>
+    <article class="panel timing-inspector">
+      <h3>5년간 SK하이닉스 발표일</h3>
+      <div class="controls">
+        <label for="timing-filter">자료 보기</label>
+        <select id="timing-filter"><option value="all">전체 발표일</option><option value="positive">호재</option><option value="negative">악재</option><option value="hold">판정 보류</option><option value="before">회복 확인 이전</option><option value="after">회복 확인 이후</option></select>
+        <label for="timing-event">발표일 선택</label><select id="timing-event"></select>
+      </div>
+      <div id="timing-event-panel" aria-live="polite"></div>
+      <p class="evidence">한국 시간 기준입니다. 보도 시간차는 같은 발표에서 확인한 가장 이른 시각을 기준으로 계산했습니다. 기사 사이의 시간차는 수익률 계산에 적용하지 않았습니다.</p>
+    </article>
+    <h3>기존 개별 뉴스 분석</h3>
     <div class="controls">
       <label>분석 대상 <select id="collection"><option value="main">기본 분석 41건</option><option value="hynix">별도 · SK하이닉스 5건</option><option value="industry">별도 · 반도체 업종 3건</option><option value="peers">별도 · 다른 기업 6건</option></select></label>
       <label>판정 <select id="case-label"></select></label>
@@ -207,6 +201,15 @@
   <section id="methods" hidden>
     <small>연구 질문</small>
     <h2>뉴스로 SK하이닉스의 주가 방향을 가늠할 수 있을까?</h2>
+    <article class="panel" id="cycle-method">
+      <h3>5년 비교의 업황 기준과 분류</h3>
+      <p>세계 반도체 매출이 전 분기 대비 2분기 +4.7%, 3분기 +6.3%로 두 분기 연속 늘었다고 SIA가 2023년 11월 1일(미국 현지 날짜) 발표했습니다. 국내 비교 경계는 11월 2일입니다. <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-4-7-in-q2-compared-to-q1/">2분기 발표</a> · <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-1-9-month-to-month-in-september/">3분기 발표</a></p>
+      <p>이 기준은 세계 반도체 업황의 회복을 확인한 시점입니다. 메모리 업종의 저점을 직접 추정한 날짜는 아닙니다. 전년 대비 매출 증가가 발표된 뒤인 2024년 1월 10일을 대체 경계로 써도 포함된 31일의 기간 구분은 같았습니다. <a href="https://www.semiconductors.org/global-semiconductor-sales-increase-5-3-year-to-year-in-november/">전년 대비 매출 발표</a></p>
+      <p>실제 양산·공급 개시, 고객 인증 완료, 신용등급 상향, 공식 지원·주주환원 결의, 규제 완화는 호재로 분류했습니다. 공식 규제 강화, 피해가 확인된 사고, 확정된 행정 조치는 악재로 분류했습니다. 샘플·투자 계획·신용 전망·소송 접수·예비 합의 등 방향이 불명확한 발표는 보류했습니다. 발표 이후 주가는 분류에 쓰지 않았습니다.</p>
+      <p>63개 발표일 중 31일의 방향을 보류했습니다. 방향을 분류한 32일 중 상장주식 수가 10거래일 안에 달라진 1일을 제외해, 모든 보유 기간에 같은 31일(호재 24일, 악재 7일)을 사용했습니다. KODEX 반도체 ETF 대비는 하이닉스 수익률에서 같은 시가·종가 구간의 ETF 수익률을 뺀 값입니다. 5일째 업종 대비 방향 일치는 31일 중 16일이었습니다.</p>
+      <p>수집한 출처, 개별 공개 시각과 보도 간격은 자료 확인용입니다. 5년 사이클 비교는 모든 표본을 다음 거래일 시가부터 동일하게 평가했습니다. 뉴스·실적 메뉴의 초기 2년 분석은 당시 분류와 표본 기준을 유지합니다.</p>
+      <p><a href="cycle-classification.csv" download>발표일별 재분류 CSV</a> · <a href="cycle-returns.csv" download>1·3·5·10거래일 수익률 CSV</a> · <a href="source-timing.csv" download>기사·공시 출처 CSV</a></p>
+    </article>
     <article class="panel"><h3>2년간 발표 전후 비교</h3>
       <p>2024년 12월 7일부터 2026년 12월 6일까지 반도체 관련 82개 기업의 거래소 공시 목록 12,993건과 SK하이닉스 뉴스룸 게시물 2,286개를 살폈습니다. 뉴스 또는 실적 분석에 포함된 기업은 72곳입니다.</p>
       <p>SK하이닉스는 초기 2년 분석에서는 21일에 호재 7일과 악재 4일을 더했습니다. 같은 날짜의 발표를 한 번만 세면 호재 20일, 악재 12일로 총 32일입니다. 5년 비교에는 같은 기간의 추가 발표일 3일과 이전 3년의 22일도 포함합니다.</p>
