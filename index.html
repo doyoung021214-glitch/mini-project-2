@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미니프로젝트 2 | 반도체 뉴스와 주가 반응</title>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <script src="research-data.js?v=26" defer></script>
 <script src="dashboard.js?v=29" defer></script>
 <script src="source-timing-data.js?v=28" defer></script>
 <script src="cycle-data.js?v=30" defer></script>
 <script src="source-timing.js?v=30" defer></script>
+<script src="matched-data.js?v=31" defer></script>
+<script src="matched-data-wide.js?v=31" defer></script>
+<script src="matched-study.js?v=31" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">분석으로 이동</a>
@@ -154,6 +157,18 @@
       <div id="cycle-comparison" aria-live="polite"></div>
       <p class="evidence">같은 31일을 모든 구간에 사용했습니다. 회복 확인 이전에는 악재 표본이 1일이라 기간 차이는 탐색 결과로 해석합니다.</p>
     </article>
+    <article class="panel cycle-panel" aria-labelledby="matched-title">
+      <div class="chart-head"><div>
+        <h3 id="matched-title">비슷한 날과 비교한 발표 후 주가 반응</h3>
+        <p class="evidence">같은 종목·업황 구간에서 발표 전 움직임이 가까운 날을 찾았습니다.</p></div>
+        <label>유사도 범위 <select id="matched-range"><option value="strict">기본 범위</option><option value="wide">허용폭 1.5배</option></select></label>
+      </div>
+      <p id="matched-note" class="count-rule"></p>
+      <p class="cycle-key"><span>윗줄 · 발표일 이후 평균</span><span>아랫줄 · 대조일 이후 평균</span></p>
+      <div id="matched-hynix" aria-live="polite"></div>
+      <div id="matched-others" aria-live="polite"></div>
+      <p class="evidence">발표일별로 수익률을 계산한 평균입니다. 유사한 대조일을 확보한 사례만 반영했고, 0건이면 ‘—’로 표시합니다.</p>
+    </article>
     <div class="cycle-links"><a href="#methods">사이클 기준과 표본 선정 방법 →</a><a href="#cases">발표별 판정과 원문 보기 →</a></div>
   </section>
 
@@ -168,6 +183,16 @@
       </div>
       <div id="timing-event-panel" aria-live="polite"></div>
       <p class="evidence">한국 시간 기준입니다. 보도 시간차는 같은 발표에서 확인한 가장 이른 시각을 기준으로 계산했습니다. 기사 사이의 시간차는 수익률 계산에 적용하지 않았습니다.</p>
+    </article>
+    <article class="panel timing-inspector" aria-labelledby="matched-case-title">
+      <h3 id="matched-case-title">기업별 판정과 대조일</h3>
+      <div class="controls">
+        <label for="matched-company">기업</label>
+        <select id="matched-company"><option value="000660">SK하이닉스</option><option value="005930">삼성전자</option><option value="000990">DB하이텍</option><option value="042700">한미반도체</option></select>
+        <label for="matched-date">발표일</label><select id="matched-date"></select>
+      </div>
+      <div id="matched-case-result" aria-live="polite"></div>
+      <p class="evidence">위의 유사도 범위에 맞춰 대조일과 수익률 차이를 표시합니다.</p>
     </article>
     <h3>기존 개별 뉴스 분석</h3>
     <div class="controls">
@@ -209,6 +234,14 @@
       <p>63개 발표일 중 31일의 방향을 보류했습니다. 방향을 분류한 32일 중 상장주식 수가 10거래일 안에 달라진 1일을 제외해, 모든 보유 기간에 같은 31일(호재 24일, 악재 7일)을 사용했습니다. KODEX 반도체 ETF 대비는 하이닉스 수익률에서 같은 시가·종가 구간의 ETF 수익률을 뺀 값입니다. 5일째 업종 대비 방향 일치는 31일 중 16일이었습니다.</p>
       <p>수집한 출처, 개별 공개 시각과 보도 간격은 자료 확인용입니다. 5년 사이클 비교는 모든 표본을 다음 거래일 시가부터 동일하게 평가했습니다. 뉴스·실적 메뉴의 초기 2년 분석은 당시 분류와 표본 기준을 유지합니다.</p>
       <p><a href="cycle-classification.csv" download>발표일별 재분류 CSV</a> · <a href="cycle-returns.csv" download>1·3·5·10거래일 수익률 CSV</a> · <a href="source-timing.csv" download>기사·공시 출처 CSV</a></p>
+    </article>
+    <article class="panel">
+      <h3>비슷한 날짜를 고른 기준</h3>
+      <p>같은 기업과 같은 업황 구간에서 발표일 기준 앞뒤 180거래일을 후보로 삼았습니다. 발표일과 대조일 각각의 전 거래일까지 계산한 종목·반도체 ETF의 5일과 20일 수익률을 비교했습니다. 허용 오차는 순서대로 종목 5일 4%p, ETF 5일 3%p, 종목 20일 10%p, ETF 20일 7%p입니다. 허용폭을 1.5배로 늘린 결과도 확인할 수 있습니다.</p>
+      <p>확인한 해당 기업의 발표 주변과, 거래소 공시에서 확인한 실적·공급계약·사고 등 주요 공시가 있는 비교 구간은 제외했습니다. 모든 언론 기사의 부재를 확인한 자료는 아닙니다. 조건에 맞는 날짜 중 수익률 차이가 가장 가까운 날짜를 한 날씩 짝지었고, 같은 기업의 대조 구간은 서로 겹치지 않게 했습니다. 발표 후 수익률은 짝을 고를 때 사용하지 않았습니다.</p>
+      <p>상대기업은 삼성전자·DB하이텍·한미반도체입니다. 뉴스와 공시에서 확인한 사례를 같은 기준으로 재검토했으며, 회사별 비교를 하이닉스 표본에 더하지 않았습니다. 종목별로 대조한 뒤 다른 기업을 요약한 표본 수의 단위는 기업·발표일입니다. 같은 정책 발표가 두 기업에 영향을 줄 수 있어 독립 사건 수로 해석할 수 없습니다.</p>
+      <p>주가 반응은 발표일과 대조일 모두 다음 거래일 시가에서 1·3·5·10거래일째 종가까지 계산했습니다. 관찰 범위 안에서 거래가 가능한 시세를 비교했으며 배당·체결 비용·미확인 뉴스는 반영하지 않았습니다. 대조 조건을 넓혔을 때 차이가 바뀌므로 뉴스의 인과 효과로 해석하기 어렵습니다.</p>
+      <p><a href="matched-classification.csv" download>기업별 재분류 근거 CSV</a> · <a href="matched-returns.csv" download>기본 범위 대조일·수익률 CSV</a> · <a href="matched-returns-wide.csv" download>허용폭 1.5배 대조 CSV</a></p>
     </article>
     <article class="panel"><h3>2년간 발표 전후 비교</h3>
       <p>2024년 12월 7일부터 2026년 12월 6일까지 반도체 관련 82개 기업의 거래소 공시 목록 12,993건과 SK하이닉스 뉴스룸 게시물 2,286개를 살폈습니다. 뉴스 또는 실적 분석에 포함된 기업은 72곳입니다.</p>

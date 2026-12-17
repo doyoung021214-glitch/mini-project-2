@@ -1,0 +1,106 @@
+﻿종목,기업,발표일,구간,재분류,카테고리,제목,판정 근거,원문,대조 상태
+000660,SK하이닉스,2021-12-15,before,0,샘플 공급,24Gb DDR5 샘플 출하,샘플 출하는 확인됐으나 외부 고객의 구매·인증이나 판매 개시가 확인되지 않았습니다.,https://www.dnews.co.kr/uhtml/view.jsp?idxno=202112151314320170271 | https://news.skhynix.co.kr/skhynix-24gb-ddr5-sample/,판정 보류
+000660,SK하이닉스,2021-12-22,before,1,인수 승인,중국 당국의 인텔 낸드 사업 인수 승인,인수 심사의 규제 승인으로 이미 추진하던 거래의 승인 제약이 해소됐습니다.,https://www.yna.co.kr/view/AKR20211222151900003 | https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20211222000765,대조 완료
+005930,삼성전자,2021-12-29,before,-1,가동 차질,시안 봉쇄로 낸드 공장 생산 조정,외부 봉쇄에 따른 제조 운영 조정을 회사가 공개했고 생산라인 축소가 동시대 보도로 확인됐습니다.,https://news.samsungsemiconductor.com/global/regarding-the-situation-in-xian-china/ | https://world.kbs.co.kr/service/news_view.htm?Seq_Code=166596&lang=e,대조 완료
+000660,SK하이닉스,2022-06-09,before,1,양산·공급,HBM3 양산 개시와 엔비디아 공급,HBM3 양산 시작과 고객 공급을 확인했습니다.,https://www.yna.co.kr/view/AKR20220609031900003 | https://news.skhynix.co.kr/mass-production-of-hbm3-dram/,대조 완료
+005930,삼성전자,2022-06-30,before,1,양산 개시,GAA 적용 3나노 생산 시작,회사가 3나노 공정의 실제 초기 생산 개시를 발표했습니다. 뒤이은 기념 출하 행사는 별도로 세지 않았습니다.,https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture,유사한 대조일 없음
+000660,SK하이닉스,2022-08-02,before,0,인수 완료,키파운드리 인수 완료,인수 완료는 확인됐으나 취득 비용과 향후 사업 효과를 함께 판단하기 어렵습니다.,https://www.yna.co.kr/view/AKR20220802103400003,판정 보류
+000990,DB하이텍,2022-09-26,before,0,사업 재편,설계사업 분사 검토 중단,분사 검토 중단은 확인됐으나 주주와 사업에 미치는 순효과는 불명확합니다.,https://www.yna.co.kr/view/AKR20220926149200003,판정 보류
+000660,SK하이닉스,2022-10-08,before,-1,수출 규제,미국의 중국 반도체 장비 수출통제 발표,실제 발표된 대중 장비 수출통제로 중국 생산시설에 장비 반입 제약이 생겼습니다.,https://www.yna.co.kr/view/AKR20221008019851003,유사한 대조일 없음
+005930,삼성전자,2022-10-08,before,-1,수출 규제,중국 반도체 공장 장비 반입 제한,미국의 공식 장비 수출통제 발표가 중국 공장에도 적용됐습니다. 하이닉스에도 해당한 공통 사건입니다.,https://www.yna.co.kr/view/AKR20221008019851003,유사한 대조일 없음
+000660,SK하이닉스,2022-10-12,before,1,규제 완화,중국 공장 장비 수출통제 1년 유예 확인,중국 공장에 대한 장비 반입 규제 유예가 확인됐습니다.,https://www.yna.co.kr/view/AKR20221012088953071,대조 완료
+005930,삼성전자,2022-10-12,before,1,규제 완화,중국 공장 장비 통제 1년 유예,규제 유예 확인으로 기존 생산시설의 장비 반입 제약이 완화됐습니다. 하이닉스에도 해당한 공통 사건입니다.,https://www.yna.co.kr/amp/view/AKR20221012088953071,대조 완료
+000660,SK하이닉스,2022-10-26,before,0,투자 축소,다음 해 설비 투자 50% 이상 축소 발표,설비 투자 축소는 확인됐으나 비용 절감과 성장 둔화 가능성이 함께 있고 동시 실적 발표의 영향도 분리하기 어렵습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20221026000005 | https://www.yna.co.kr/view/AKR20221026022452527 | https://www.yna.co.kr/view/AKR20221026078051003,판정 보류
+042700,한미반도체,2022-11-14,before,1,자사주 소각,주식 소각 결정,회사 이사회의 구체적 소각 결의가 확인됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20221114000182,유사한 대조일 없음
+000660,SK하이닉스,2023-01-10,before,0,내부 공정,웨이퍼 공정 예측 AI 양산 적용,내부 공정 적용은 확인됐으나 외부 공급 또는 재무 개선 효과가 확정되지 않았습니다.,https://news.skhynix.co.kr/panoptes_vm/,판정 보류
+000660,SK하이닉스,2023-01-12,before,1,고객 인증,서버 DDR5 메모리 인텔 호환성 인증,서버 DDR5의 인텔 호환성 인증 완료가 확인됐습니다.,https://www.yna.co.kr/view/AKR20230112054500003 | https://news.skhynix.co.kr/sk-hynix-ddr5-intel-certification/,대조 완료
+000660,SK하이닉스,2023-02-01,before,0,이전 발표 반복,투자 축소 계획 재확인,이미 공개된 투자 축소 계획을 재확인했습니다. 새로운 결정으로 세지 않았습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230201000006 | https://www.yna.co.kr/view/AKR20230201063551003,판정 보류
+000660,SK하이닉스,2023-02-03,before,0,신용 전망,S&P 신용등급 전망 부정적 하향,신용등급의 변경 없이 전망만 하향됐습니다. 전망 변경은 방향 집계에서 제외했습니다.,https://www.yna.co.kr/view/AKR20230203117300002,판정 보류
+000660,SK하이닉스,2023-03-29,before,0,신용 전망,무디스 신용등급 전망 부정적 하향,신용등급의 변경 없이 전망만 하향됐습니다. 전망 변경은 방향 집계에서 제외했습니다.,https://www.ebn.co.kr/news/articleView.html?idxno=1572329,판정 보류
+000660,SK하이닉스,2023-04-03,before,0,자금 조달,교환사채 발행 결정,발행 결정은 확인됐으나 자금 확보와 잠재 희석 효과가 함께 있습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230403000789,판정 보류
+005930,삼성전자,2023-04-07,before,0,감산,메모리 생산량 하향 발표,부진한 잠정 실적과 함께 자발적 생산 조정을 발표했습니다. 가격 안정과 판매 감소의 순효과는 불확실합니다.,https://www.yna.co.kr/view/AKR20230407027352527,판정 보류
+000660,SK하이닉스,2023-04-26,before,0,감산,적자 실적과 감산 관련 발표,의무 실적 공시와 자발적 생산 조정이 함께 공개됐습니다. 강제 가동 중단이 아니고 감산의 공급 가격 효과도 불확실해 방향을 보류했습니다.,https://irsvc.teletogether.com/hynix/pdf/hynix2023Q1_eng.pdf,판정 보류
+005930,삼성전자,2023-05-18,before,1,양산 개시,12나노급 DDR5 양산 시작,개발 발표와 구분되는 실제 양산 개시를 회사가 공개했습니다.,https://news.samsung.com/medialibrary/kr/photo/54482,대조 완료
+000660,SK하이닉스,2023-05-30,before,0,호환성 검증,1b DDR5 인텔 호환성 검증 착수,"호환성 검증 착수로, 인증을 통과했다는 발표가 아닙니다.",https://news.skhynix.co.kr/skhynix-1b-ddr5-certification/,판정 보류
+000660,SK하이닉스,2023-06-08,before,1,양산 개시,238단 4D 낸드 양산 돌입,238단 낸드 양산이 실제 시작됐습니다. 모바일 고객 인증은 진행 중이었습니다.,https://news.skhynix.co.kr/238-4d-nand-mass-production/,유사한 대조일 없음
+000990,DB하이텍,2023-06-20,before,0,경영권 소송,경영권 분쟁 소송 접수,소송을 제기한 단계로 손해·법적 책임이 확정되지 않았습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230620000110,판정 보류
+000660,SK하이닉스,2023-07-26,before,0,감산,낸드 추가 감산 발표,실적 발표에서 추가 감산 계획이 공개됐습니다. 일부 제품의 자발적 조정이며 공급 차질이나 순효과 확정과 구분했습니다.,https://news.skhynix.com/en/sk-hynix-reports-second-quarter-2023-financial-results/ | https://view.asiae.co.kr/en/article/2023072610375503724,판정 보류
+000660,SK하이닉스,2023-08-11,before,1,양산 개시,24GB LPDDR5X D램 양산 개시,24GB LPDDR5X의 실제 양산 시작을 확인했습니다.,https://news.skhynix.co.kr/mass-production-of-lpddr5x/,대조 완료
+000660,SK하이닉스,2023-08-21,before,0,샘플 공급,HBM3E 고객 샘플 공급,고객 샘플 제공은 확인됐으나 공급계약·고객 인증 완료나 양산 개시가 밝혀지지 않았습니다.,https://news.skhynix.co.kr/developed-hbm3e-dram/ | https://www.newsis.com/view/NISX20230821_0002420057,판정 보류
+042700,한미반도체,2023-09-01,before,1,공급계약,하이닉스에 HBM용 본더 공급계약,확정 계약으로 해당 공급사에 판매 기회가 확정됐습니다. 매수 기업의 설비 비용과 구분했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20230901000003 | https://www.yna.co.kr/amp/view/AKR20230901150600003,대조 완료
+000660,SK하이닉스,2023-09-08,before,0,사업 재편,솔리다임 한국 사무소 폐쇄 보도,사무소 폐쇄와 유통 방식 변경은 확인됐지만 생산시설 폐쇄가 아니며 본사에 미치는 순효과를 확정할 수 없었습니다.,https://view.asiae.co.kr/en/article/2023090718240054348 | https://www.newsis.com/view/NISX20230908_0002442723,판정 보류
+042700,한미반도체,2023-10-04,before,1,공급계약,하이닉스에 본더 추가 공급계약,9월 최초 수주와 별개로 거래소에 공시한 신규 계약입니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20231004000078,대조 완료
+000660,SK하이닉스,2023-10-09,before,1,규제 완화,미국의 중국 공장 반도체 장비 반입 허용,미국 장비 반입 허용 조치로 기존 중국 생산시설의 제약이 완화됐습니다. 첨단 장비 통제는 남았습니다.,https://www.yna.co.kr/view/AKR20231009049700003 | https://www.yna.co.kr/view/AKR20231013170852071,유사한 대조일 없음
+005930,삼성전자,2023-10-09,before,1,규제 완화,중국 공장 장비 반입 허용,이전 유예와 다른 미국 장비 반입 허용 조치가 확인됐습니다. 하이닉스에도 해당한 공통 사건입니다.,https://www.yna.co.kr/amp/view/AKR20231009049700003,대조 완료
+042700,한미반도체,2024-02-02,after,1,공급계약,반도체 제조장비 공급계약,판매계약 체결이 공시됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240202000122,대조 완료
+000660,SK하이닉스,2024-03-19,after,1,양산·공급,HBM3E 8단 제품 양산·납품,HBM3E 8단 양산과 고객 납품 시작을 확인했습니다.,https://www.yna.co.kr/view/AKR20240319056151003 | https://news.skhynix.co.kr/hbm3e-production-3/,대조 완료
+042700,한미반도체,2024-04-18,after,1,자사주 소각,주식 소각 결정,구체적인 자사주 소각을 결의했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240418000077,유사한 대조일 없음
+005930,삼성전자,2024-04-23,after,1,양산 개시,9세대 V낸드 양산 시작,개발 목표가 아니라 회사가 공개한 실제 양산입니다.,https://news.samsung.com/global/samsung-electronics-begins-industrys-first-mass-production-of-9th-gen-v-nand,유사한 대조일 없음
+000660,SK하이닉스,2024-04-24,after,0,시설 투자,청주 M15X D램 생산기지 투자 확정,시설 투자 결정은 확인됐으나 투자 비용과 향후 매출을 함께 판단하기 어렵습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240424000596 | https://www.yna.co.kr/view/AKR20240424144900003,판정 보류
+005930,삼성전자,2024-05-29,after,-1,안전사고,기흥캠퍼스 방사선 피폭 확인,반도체 사업장에서 직원 2명의 방사선 노출과 치료가 확인됐습니다. 생산 차질은 가정하지 않았습니다.,https://www.yna.co.kr/amp/view/AKR20240529141451017,대조 완료
+000660,SK하이닉스,2024-07-26,after,0,시설 투자,용인 클러스터 첫 생산시설 9.4조 원 투자 승인,시설 투자 결정은 확인됐으나 투자 비용과 향후 매출을 함께 판단하기 어렵습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240726000615 | https://news.skhynix.co.kr/yongin-cluster-invest-9-4-trillion-won/,판정 보류
+000660,SK하이닉스,2024-08-06,after,0,정부 지원,미국 인디애나 공장 보조금 예비 합의 보도,"정부 지원 예비 합의로, 최종 지원 확정과 구분했습니다.",https://www.yna.co.kr/view/AKR20240806145353009,판정 보류
+000660,SK하이닉스,2024-08-07,after,1,신용등급,S&P 신용등급 BBB로 상향,S&P가 장기 신용등급을 BBB로 실제 상향했습니다.,https://www.yna.co.kr/view/AKR20240807156100008,유사한 대조일 없음
+000660,SK하이닉스,2024-08-14,after,0,신용 전망,무디스 신용등급 전망 안정적으로 상향,신용등급은 유지되고 전망만 개선됐습니다. 전망 변경은 방향 집계에서 제외했습니다.,https://www.yna.co.kr/view/AKR20240814128600008,판정 보류
+000660,SK하이닉스,2024-09-26,after,1,양산 개시,12단 적층 HBM3E 양산 돌입,12단 HBM3E가 8단 제품에 이어 실제 양산에 들어갔습니다.,https://www.yna.co.kr/view/AKR20240926057200003 | https://news.skhynix.co.kr/12hi-hbm3e-production/,유사한 대조일 없음
+005930,삼성전자,2024-09-26,after,-1,행정 조치,기흥 피폭 사고 행정처분 의결,최초 사고 보도와 별도로 원자력안전위원회가 공식 처분을 의결했습니다.,https://www.nssc.go.kr/attach/namo/files/000002/20240926174645693_1E891JFD.pdf,유사한 대조일 없음
+000660,SK하이닉스,2024-11-21,after,1,양산 개시,321단 4D 낸드 양산 돌입,321단 4D 낸드 양산 돌입을 확인했습니다.,https://www.yna.co.kr/view/AKR20241121038700003 | https://news.skhynix.co.kr/mass-production-of-321-layer-nand/,유사한 대조일 없음
+000660,SK하이닉스,2024-12-02,after,-1,수출 규제,미국의 HBM 대중국 수출통제 공개,미국 상무부가 HBM 대중 수출통제 조치를 공개했습니다.,https://www.yna.co.kr/view/AKR20241202153852071 | https://media.bis.gov/sites/default/files/documents/FINAL%20DOC%20Nat%20Sec%20Action%20Rls%20Dec%202%2024.pdf | https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/169879/view,유사한 대조일 없음
+000660,SK하이닉스,2024-12-19,after,1,정부 지원,"미 상무부, 인디애나 공장에 최대 4억 5,800만 달러 지원 확정",미 상무부가 직접 지원을 최종 확정했습니다. 지급은 사업 진척에 달려 있습니다.,https://www.nist.gov/news-events/news/2024/12/biden-harris-administration-announces-chips-incentives-award-sk-hynix,대조 완료
+005930,삼성전자,2024-12-20,after,1,정부 지원,미국 텍사스 반도체 지원 확정,미 상무부의 직접 지원 최종 결정이 확인됐습니다.,https://www.nist.gov/news-events/news/2024/12/biden-harris-administration-announces-chips-incentives-award-samsung,대조 완료
+000990,DB하이텍,2024-12-30,after,0,자사주 취득,자사주 취득 신탁계약 결의,매입 신탁만으로 주식 소각이나 자금배분의 순효과를 확정할 수 없습니다.,https://kind.krx.co.kr/external/2024/12/30/000368/20241230000905/11334.htm,판정 보류
+042700,한미반도체,2025-01-14,after,1,공급계약,반도체 제조장비 공급계약,체결된 공급계약이 공시됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250114000153,유사한 대조일 없음
+005930,삼성전자,2025-02-18,after,1,자사주 소각,이사회 주식 소각 결정,구체적인 주주환원 결의를 공시했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250218000029,대조 완료
+000660,SK하이닉스,2025-03-19,after,0,제품 공급·양산,"SK하이닉스, 세계 최초 ‘HBM4’ 12단 샘플 공급",HBM4 고객 샘플 제공 단계입니다. 판매 또는 고객 인증 완료가 확인되지 않았습니다.,https://news.skhynix.co.kr/sk-hynix-hbm4-sample/ | https://www.yna.co.kr/view/AKR20250319052400003,판정 보류
+000660,SK하이닉스,2025-04-23,after,1,고객 인증,CXL 2.0 기반 96GB DDR5 모듈 고객 인증 완료,CXL 2.0 기반 DDR5 모듈의 고객 인증 완료를 확인했습니다.,https://news.skhynix.co.kr/customer-certification-cmm-ddr5/,대조 완료
+042700,한미반도체,2025-05-16,after,1,공급계약,반도체 제조장비 공급계약,계약 확정 사실을 공시했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250516000319,유사한 대조일 없음
+042700,한미반도체,2025-05-19,after,1,자사주 소각,주식 소각 결정,이사회 결의에 따른 자사주 소각입니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250519000046,유사한 대조일 없음
+005930,삼성전자,2025-07-28,after,1,공급계약,반도체 공급계약 공시,예정이나 전망 단계를 넘어 확정한 공급계약입니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250728000035,대조 완료
+000660,SK하이닉스,2025-08-25,after,1,제품 공급·양산,"SK하이닉스, 321단 QLC 낸드 양산 개시",321단 QLC 낸드의 실제 양산 시작을 확인했습니다.,https://news.skhynix.co.kr/mass-production-321-nand-qlc/ | https://www.yna.co.kr/view/AKR20250825024900003,대조 완료
+000660,SK하이닉스,2025-08-28,after,1,제품 공급·양산,"SK하이닉스, 업계 최초 개발 신소재 적용한  ‘고방열 모바일 D램’ 공급 개시",고방열 모바일 D램의 실제 공급 시작을 확인했습니다.,https://news.skhynix.co.kr/high-k-emc-2025/,대조 완료
+000660,SK하이닉스,2025-08-30,after,-1,수출 규제,"미국, SK하이닉스 중국 법인의 장비 반입 포괄 허가 철회 발표",미국이 중국 법인의 장비 반입 포괄 허가를 철회했습니다.,https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170864/view,유사한 대조일 없음
+005930,삼성전자,2025-08-30,after,-1,수출 규제,중국 법인 장비 포괄 허가 철회 발표,미국의 포괄 허가 철회가 확인됐습니다. 하이닉스에서 비교한 것과 같은 정책입니다.,https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170864/view,대조 완료
+000660,SK하이닉스,2025-09-11,after,1,제품 공급·양산,"SK하이닉스, ‘ZUFS 4.1’ 모바일 낸드 설루션 공급 개시",ZUFS 4.1 모바일 낸드 솔루션의 공급 시작을 확인했습니다.,https://news.skhynix.co.kr/zufs-4-1-ufs-solution/,대조 완료
+000660,SK하이닉스,2025-09-12,after,0,양산 준비,HBM4 개발 완료 및 양산 체제 구축,"개발 완료와 양산 체계 구축 발표로, 이 자료에는 실제 양산 개시나 고객 출하 확인이 없습니다.",https://news.skhynix.co.kr/mass-production-hbm-4/ | https://www.yna.co.kr/view/AKR20250912025700003 | https://www.yna.co.kr/view/AKR20250912025751003,판정 보류
+000990,DB하이텍,2025-09-15,after,1,자사주 소각,"자사주 894,000주 소각 결정",종목과 수량이 명시된 소각 결정이 확인됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250915000392,대조 완료
+042700,한미반도체,2025-10-28,after,0,특허 소송,TC본더 특허 소송 제기,특허 소송 접수 단계입니다. 확정 판결이나 생산·공급 제한과 구분했습니다.,https://www.yna.co.kr/view/AKR20251028151700003,판정 보류
+000660,SK하이닉스,2025-11-26,after,0,특허 소송,미국에서 HBM 설계 관련 특허 소송 2건 접수,소송 접수 사실은 확인됐으나 판결·배상·판매 제한은 미확정입니다.,https://dockets.justia.com/docket/texas/txedce/2%3A2025cv01176/242104 | https://www.ip-navi.or.kr/ipnavi/dispute/boardDetail.navi?boardCode=B00024&boardSeq=177582,판정 보류
+000660,SK하이닉스,2025-12-12,after,1,신용등급 상향,"무디스, SK하이닉스 신용등급 Baa2에서 Baa1로 상향",무디스가 장기 신용등급을 Baa2에서 Baa1로 상향했습니다.,https://www.investchosun.com/site/data/html_dir/2025/12/12/2025121280165.html,대조 완료
+000660,SK하이닉스,2025-12-18,after,1,제품 인증,"256GB 서버용 DDR5 모듈, 인텔 제온 6 호환성 인증 통과",서버 DDR5의 인텔 호환성 인증 통과를 확인했습니다.,https://news.skhynix.co.kr/32gb-256gb-ddr5-intel/,대조 완료
+005930,삼성전자,2025-12-23,after,0,기소,D램 공정 기술 유출 혐의 기소,혐의와 기소 사실은 확인되지만 피해 범위와 법원 판단은 확정되지 않았습니다.,https://www.yna.co.kr/view/AKR20251223081300004,판정 보류
+005930,삼성전자,2025-12-29,after,0,특허 조사,미국 국제무역위원회 D램 조사 시작,침해나 판매 제한이 확정되지 않은 조사 단계입니다.,https://www.usitc.gov/press_room/news_release/2025/er1229_67906.htm,판정 보류
+000660,SK하이닉스,2026-01-14,after,0,설비 발주,TC본더 공급계약 체결,설비 구매계약은 확인됐으나 비용 부담과 생산 확대의 순효과를 알 수 없습니다.,https://www.yna.co.kr/view/AKR20260114037400008 | https://www.yna.co.kr/view/AKR20260114063451003,판정 보류
+000660,SK하이닉스,2026-01-28,after,1,자사주 소각,주식 소각 결정,이사회에서 주식 소각을 결의해 주주환원 조치가 구체화됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260128000616,유사한 대조일 없음
+000660,SK하이닉스,2026-02-05,after,1,신용등급 상향,"S&P, SK하이닉스 신용등급 BBB에서 BBB+로 상향",S&P가 신용등급을 BBB에서 BBB+로 상향했습니다.,https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101669098,비교 기간 중 상장주식 수 변경
+005930,삼성전자,2026-02-12,after,1,양산·출하,HBM4 상업 출하 개시,시험품 출하와 달리 회사가 양산 및 상업 고객 공급을 확인했습니다.,https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing,대조 완료
+005930,삼성전자,2026-03-18,after,0,노사 분쟁,총파업 찬반투표 가결,투표 가결 자체만으로 실제 제조 가동 차질을 확정할 수 없습니다.,https://www.yna.co.kr/view/AKR20260318117151003,판정 보류
+000660,SK하이닉스,2026-03-26,after,0,특허 조사,"미 국제무역위원회, SK하이닉스 포함 낸드·D램 특허 조사 개시",특허 조사 개시는 확인됐으나 판결·제재·판매 제한은 미확정입니다.,https://www.usitc.gov/press_room/news_release/2026/er0326_68355.htm,판정 보류
+005930,삼성전자,2026-03-31,after,1,자사주 소각,이사회 주식 소각 결의,공시에서 수량이 특정된 주주환원 결정을 확인했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260331000004,유사한 대조일 없음
+000660,SK하이닉스,2026-04-08,after,1,제품 공급·양산,"SK하이닉스, ‘321단 QLC 낸드’ 기반 cSSD 공급 개시… AI PC 스토리지 리더십 공고히",321단 QLC 낸드 기반 PC용 SSD의 실제 공급 개시를 확인했습니다.,https://news.skhynix.co.kr/begin-supply-321-layer-qlc-nand-cssd/,유사한 대조일 없음
+000660,SK하이닉스,2026-04-20,after,1,제품 공급·양산,"SK하이닉스, SOCAMM2 192GB 본격 양산 개시, ‘AI 서버 메모리 성능의 새로운 기준 수립’",192GB SOCAMM2의 양산 시작을 확인했습니다.,https://news.skhynix.co.kr/mass-production-socamm2-192gb/,유사한 대조일 없음
+000660,SK하이닉스,2026-04-30,after,1,신용등급 상향,"피치, SK하이닉스 장기 신용등급 BBB에서 BBB+로 상향",피치가 신용등급을 BBB에서 BBB+로 상향했습니다.,https://newsroom.stockplus.com/breaking-news/14785 | https://assets.fitchratings.com/downloadFile?reportType=doddFrank&sfReport=false&slug=corporate-finance%2Ffitch-upgrades-sk-hynix-to-bbb-outlook-stable-30-04-2026,유사한 대조일 없음
+000660,SK하이닉스,2026-06-01,after,-1,안전사고,청주 4캠퍼스 가스룸 화재와 유독가스 누출,"화재와 가스 누출, 작업자 대피 및 병원 이송이 확인됐습니다. 생산 차질은 이 분류에 가정하지 않았습니다.",https://www.yna.co.kr/view/AKR20260601062700064 | https://www.yna.co.kr/view/AKR20260601062753064 | https://www.inews24.com/view/tp/1972941 | https://www.newspim.com/news/view/20260601000792,유사한 대조일 없음
+000660,SK하이닉스,2026-06-08,after,0,설비 발주,TC본더 추가 공급계약 442억 원,추가 장비 발주는 확인됐으나 비용과 증산 효과의 방향을 판단하기 어렵습니다.,https://www.yna.co.kr/view/AKR20260608112600003,판정 보류
+042700,한미반도체,2026-06-08,after,1,공급계약,하이닉스에 본더 공급계약,판매 측 계약이 확정돼 공시됐습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260608000436,유사한 대조일 없음
+000660,SK하이닉스,2026-06-10,after,0,기존 선별,청주 사업장 화학물질 누출과 미국 특허 조사 결정,같은 날의 안전사고와 특허 조사 결정을 함께 기록했습니다. 한 사건의 독립 반응으로 비교하기 어렵습니다.,https://www.hankookilbo.com/news/article/A2026061017510005018 | https://www.usitc.gov/press_room/news_release/2026/er0610_68723.htm,판정 보류
+000660,SK하이닉스,2026-06-12,after,-1,기존 선별,청주 M15X 가스룸 화재로 직원 부상 및 대피,별도의 청주 공장 화재로 부상과 대피가 확인됐습니다.,https://www.yna.co.kr/view/AKR20260612059851064 | https://zdnet.co.kr/view/?no=20260612114701,유사한 대조일 없음
+000660,SK하이닉스,2026-06-18,after,0,기존 선별,12단 HBM4E 샘플 주요 고객 공급,"고객 샘플 제공 단계로, 판매 계약 또는 고객 인증 완료가 확인되지 않았습니다.",https://news.skhynix.co.kr/12-layer-hbm4e-sample/ | https://www.yna.co.kr/view/AKR20260618033300003,판정 보류
+000660,SK하이닉스,2026-06-26,after,-1,안전사고,중대재해 발생,회사 공시에서 인명 피해를 수반한 중대재해 발생을 확인했습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260626001398,유사한 대조일 없음
+000660,SK하이닉스,2026-06-29,after,0,기존 선별,미국 D램 담합 의혹 집단소송 제기 보도,집단소송 제기 사실만 확인했습니다. 책임·배상·제재는 확정되지 않았습니다.,https://www.tomshardware.com/tech-industry/samsung-sk-hynix-and-micron-sued-over-alleged-dram-price-fixing-amid-record-memory-costs,판정 보류
+005930,삼성전자,2026-07-08,after,1,양산 개시,데이터센터용 PM1763 SSD 양산,회사가 실제 양산 개시를 공개했습니다.,https://news.samsung.com/global/samsung-begins-mass-production-of-pm1763-ssd-optimized-for-next-generation-ai-infrastructure,유사한 대조일 없음
+005930,삼성전자,2026-07-15,after,0,특허 조사,미국 국제무역위원회 추가 특허 조사,조사 개시만으로 판매 금지나 손해를 확정할 수 없습니다.,https://www.usitc.gov/press_room/news_release/2026/er0715_68924.htm,판정 보류
+000660,SK하이닉스,2026-07-29,after,0,양산 공급,HBM4 양산 공급 개시 사실 확인,"양산 공급은 확인됐으나 공급이 시작된 날의 최초 공개가 아닐 수 있고, 정기 실적 공개의 영향을 분리하기 어렵습니다.",https://www.yna.co.kr/view/AKR20260729060700003,판정 보류
+000660,SK하이닉스,2026-08-03,after,1,기존 선별,무디스 신용등급 Baa1에서 A3로 상향,무디스가 신용등급을 Baa1에서 A3로 상향했습니다.,https://ratings.moodys.com/ratings-news/470348,유사한 대조일 없음
+000660,SK하이닉스,2026-08-04,after,0,기존 선별,샌디스크와 첫 HBF 기술 규격 공개,기술 규격 공개 단계로 양산이나 고객 공급이 시작됐다는 사실이 없습니다.,https://news.skhynix.com/en/hbf-at-fms-2026/,판정 보류
+000660,SK하이닉스,2026-08-19,after,1,기존 선별,40조원 자기주식 매입·소각 이사회 결의,이사회가 구체적인 자사주 취득과 전량 소각을 결의했습니다. 이후 같은 프로그램의 정정은 별도로 세지 않았습니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260819000340 | https://www.yna.co.kr/view/AKR20260819129552003 | https://www.yna.co.kr/view/AKR20260819058051008 | https://news.skhynix.com/en/share-buyback-and-retirement/,유사한 대조일 없음
+000990,DB하이텍,2026-09-09,after,0,공정 검증,8인치 SiC 공정 검증 완료,공정 자체의 검증 결과입니다. 외부 고객 인증이나 실제 판매를 확인하지 못했습니다.,https://www.yna.co.kr/view/AKR20260909050300003,판정 보류
+000660,SK하이닉스,2026-09-20,after,-1,기존 선별,고용노동부 하이닉스 청주·이천 안전감독 결과 발표,감독 결과와 도급승인 취소 조치가 공식 발표됐습니다. 사고 보도와 구분되는 정부 조치입니다.,https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19976,유사한 대조일 없음
+042700,한미반도체,2026-09-22,after,1,공급 개시,FC본더 고객 첫 출하,장비 개발 발표와 구분되는 첫 실제 출하입니다.,https://www.yna.co.kr/view/AKR20260922054000003,유사한 대조일 없음
+000660,SK하이닉스,2026-09-28,after,0,기존 선별,TSMC와 HBM5 패키징 기술 공동 검증 공개,공동 검증 공개 단계입니다. 인증 완료·공급 확정과 구분했습니다.,https://biz.chosun.com/it-science/ict/2026/09/28/IPUEM6PFA5FNNMOVVTUIJQJQFI/?outputType=native,판정 보류
+000660,SK하이닉스,2026-10-08,after,0,기존 선별,미 텍사스 연방법원에 하이닉스 상대 특허 소송 접수,소송 접수 사실만 확인했습니다. 판결·배상·판매 제한은 미확정입니다.,https://dockets.justia.com/docket/texas/txedce/2:2026cv00916/250019,판정 보류
+000660,SK하이닉스,2026-10-23,after,0,기존 선별,솔리다임 기업공개 검토 중단,IPO 검토 중단은 확인됐으나 대체 조달 여부와 모회사에 미치는 순효과가 불확실합니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261023000002,판정 보류
+000660,SK하이닉스,2026-10-28,after,0,기존 선별,SK하이닉스 2026년 3분기 잠정 실적 발표,실적 개선은 확인됐으나 시장 예상 대비 차이를 확인하지 않은 정기 실적입니다. 뉴스 표본과 별도로 봅니다.,https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261028000036,판정 보류
+000660,SK하이닉스,2026-11-04,after,0,기존 선별,미국의 다롄 공장 증설용 장비 수출허가 지연 보도,수출 허가 지연 보도이며 공식 불허나 생산 차질이 확인되지 않았습니다.,https://www.yna.co.kr/view/AKR20261104006700072 | https://world.kbs.co.kr/service/news_view.htm?Seq_Code=205330&lang=e,판정 보류
+000990,DB하이텍,2026-11-18,after,0,자사주 소각,"자사주 592,000주 소각 일정 공시",수량이 명시된 소각 결정 자료입니다. 선행 원결의 시점과 겹칠 가능성이 있어 주가 비교에서는 제외했습니다.,https://kind.krx.co.kr/external/2026/11/18/000582/20261026000706/61131.htm,판정 보류
+005930,삼성전자,2026-11-20,after,0,수출 규제 보도,일부 중국 고객 출하 중단 통보 보도,인용 보도에 근거하며 실제 중단 범위와 공식 금지 조치가 확인되지 않았습니다.,https://www.yna.co.kr/view/AKR20261120012400009,판정 보류
+000660,SK하이닉스,2026-12-04,after,0,투자 보도,미국 뉴욕 낸드 공장 철회 보도,철회 보도가 있었으나 회사는 구체적으로 확정된 사항이 없다고 밝혔습니다.,https://www.yna.co.kr/view/AKR20261204175000072 | https://star.news1.kr/articles/?6377000= | https://www.yna.co.kr/view/AKR20261204175051072 | https://search.newspim.com/news/view/20261205000007,판정 보류

@@ -358,3 +358,11 @@ main{padding-top:20px}
   .cycle-table th small { font-size: .67rem; }
   .cycle-table td { white-space: nowrap; }
 }
+
+.matched-table { margin-bottom: .9rem; }
+.matched-table th[scope=row] { max-width: 190px; }
+.matched-control { color: #58657a; margin-top: .25rem; }
+#matched-hynix h4, #matched-others h4 { margin: .65rem 0 .3rem; }
+@media(max-width: 620px) {
+  .matched-table th[scope=row] { max-width: 80px; }
+}
