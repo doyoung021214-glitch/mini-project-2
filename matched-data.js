@@ -4,7 +4,7 @@ globalThis.matchedStudy = {
     {
       "period": "전체",
       "label": "호재",
-      "total": 25,
+      "total": 24,
       "pairs": 13,
       "days": 13,
       "horizons": {
@@ -136,7 +136,7 @@ globalThis.matchedStudy = {
     {
       "period": "회복 확인 이후",
       "label": "호재",
-      "total": 18,
+      "total": 17,
       "pairs": 8,
       "days": 8,
       "horizons": {

@@ -44,9 +44,15 @@
     const current=dataset();
     renderRows(byId('matched-hynix'),'SK하이닉스',current.hynix);
     renderRows(byId('matched-others'),'다른 반도체 기업 · 삼성전자·DB하이텍·한미반도체',current.others);
-    byId('matched-note').textContent=range.value==='wide' ?
-      '허용폭을 넓히면 회복 확인 이전 하이닉스 악재 1일을 대조할 수 있었습니다. 한 사건의 결과입니다.' :
-      '기본 범위에서는 하이닉스 호재 13일을 대조했습니다. 악재는 비슷한 대조일을 찾지 못했습니다.';
+    const overall = label => current.hynix.find(item => item.period === '전체' && item.label === label);
+    const good = overall('호재');
+    const bad = overall('악재');
+    const scope = range.value === 'wide' ? '허용폭을 1.5배로 넓히면' : '기본 범위에서는';
+    const negative = bad.pairs
+      ? `악재 ${bad.total}일 중 ${bad.pairs}일에 대조일을 찾았습니다.`
+      : `악재 ${bad.total}일은 대조일을 찾지 못했습니다.`;
+    byId('cycle-matched-note').textContent =
+      `${scope} 하이닉스 호재 ${good.total}일 중 ${good.pairs}일에 대조일을 찾았습니다. ${negative}`;
   }
   range.addEventListener('change',render);
   render();
